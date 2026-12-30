@@ -1,0 +1,171 @@
+name: daily-bulletin
+# The long bulletin on GitHub runners, started by generate.py. desk=codex: scrape only, then ChatGPT writes the script on
+# the owner's computer and a second run (date=ID) voices and renders it. desk=gemma: an open model writes it here.
+# Everything lives in the release bulletin-ID: dossier.tgz (material and script), then the MP4 and its YouTube package.
+# Git only keeps each day's story list, so that the next days do not repeat a story. No paid service.
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "News window: 12 (two editions a day, -am/-pm) or 24"
+        default: "12"
+      desk:
+        description: "Who writes: gemma (open model, here) or codex (scrape only; generate.py goes on)"
+        type: choice
+        options: [gemma, codex]
+        default: gemma
+      date:
+        description: "Voice and render the bulletin with this id, already scraped and written (YYYY-MM-DD[-am|-pm])"
+        required: false
+        default: ""
+      audio_run:
+        description: "With date: reuse the voice audio of this earlier run id and only render"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: daily-bulletin
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    outputs:
+      date: ${{ steps.date.outputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: date
+        env:
+          GIVEN: ${{ inputs.date }}
+          HOURS: ${{ inputs.hours }}
+        run: |   # same ids as run_daily_news.sh: 12 h -> broadcast date + am/pm, 24 h -> broadcast morning
+          if [ "$HOURS" = 12 ]; then ID=$(TZ=Asia/Kathmandu date -d '+3 hours' +%Y-%m-%d-%P); else ID=$(TZ=Asia/Kathmandu date -d '+8 hours' +%Y-%m-%d); fi
+          echo "date=${GIVEN:-$ID}" >> "$GITHUB_OUTPUT"
+      - if: inputs.date == ''
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - if: inputs.date == ''
+        name: System tools
+        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg poppler-utils tesseract-ocr tesseract-ocr-nep fonts-noto-core
+      - if: inputs.date == ''
+        name: Python env and browsers
+        env: { DESK: "${{ inputs.desk }}" }
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+          if [ "$DESK" = gemma ]; then
+            .venv/bin/pip install -q llama-cpp-python --only-binary=:all: --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu \
+              || .venv/bin/pip install -q llama-cpp-python
+          fi
+          .venv/bin/crawl4ai-setup || echo "::warning::crawl4ai browser setup failed (JS tier unavailable)"
+          .venv/bin/scrapling install || echo "::warning::scrapling browser setup failed (stealth tier unavailable)"
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - if: inputs.date == '' && inputs.desk == 'gemma'
+        name: Disk for the open-desk model (13.6 GB)
+        run: sudo mkdir -p /mnt/hf && sudo chown "$USER" /mnt/hf
+      - id: run
+        if: inputs.date == ''
+        name: Scrape, verify, plan (and write)
+        env:
+          DESK: ${{ inputs.desk }}
+          DATE: ${{ steps.date.outputs.date }}
+          HOURS: ${{ inputs.hours }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HOME: /mnt/hf
+        run: news_24h/run_daily_news.sh
+      - if: inputs.date == ''
+        name: Dossier into the release, story list into git
+        env:
+          DATE: ${{ steps.date.outputs.date }}
+        run: |
+          tar czf dossier.tgz -C news_24h/dossiers "daily-$DATE"
+          gh release view "bulletin-$DATE" >/dev/null 2>&1 || gh release create "bulletin-$DATE" --prerelease --title "bulletin-$DATE (being made)" --notes "The day's material. The video follows."
+          gh release upload "bulletin-$DATE" dossier.tgz --clobber
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "news_24h/dossiers/daily-$DATE"
+          git commit -q -m "Story list $DATE" || exit 0
+          for _ in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desk-logs
+          path: |
+            logs/
+            news_24h/dossiers/daily-${{ steps.date.outputs.date }}/facts/error_and_gap_log.md
+
+  voice:
+    needs: desk
+    if: inputs.audio_run == '' && (inputs.desk == 'gemma' || inputs.date != '')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DATE: ${{ needs.desk.outputs.date }}
+      D: news_24h/dossiers/daily-${{ needs.desk.outputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Dossier from the release
+        run: gh release download "bulletin-$DATE" --pattern dossier.tgz --output - | tar xz -C news_24h/dossiers
+      - name: Microsoft neural voice (edge-tts)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          pip install -q edge-tts==7.4.2 numpy==2.5.5
+      - name: Voice every beat
+        run: python news_24h/scripts/voice_open.py "$D" --engine edge
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-0
+          path: ${{ env.D }}/production/audio/
+
+  render:
+    needs: [desk, voice]
+    if: always() && needs.desk.result == 'success' && (needs.voice.result == 'success' || inputs.audio_run != '')
+    # ubuntu-latest (26.04) ships ffmpeg 8.0.1, whose filter graph buffered one beat to 15 GB and got the runner killed
+    # (run 48289077483); the same render peaks at 1.5 GB on ffmpeg 7.1 (laptop)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    env:
+      DATE: ${{ needs.desk.outputs.date }}
+      D: news_24h/dossiers/daily-${{ needs.desk.outputs.date }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Dossier from the release
+        run: gh release download "bulletin-$DATE" --pattern dossier.tgz --output - | tar xz -C news_24h/dossiers
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-noto-core
+      - run: pip install -q numpy==2.5.5 pillow==13.0.0 nepali-datetime==1.0.8.5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audio-*
+          merge-multiple: true
+          run-id: ${{ inputs.audio_run || github.run_id }}
+          github-token: ${{ github.token }}
+          path: ${{ env.D }}/production/audio
+      - name: Verify, render, package
+        run: |
+          ffmpeg -version | head -1
+          # resource trace: the runner was shut down 18-35 s into the render twice (run 48280814742)
+          (while sleep 3; do echo "MON mem $(free -m | awk 'NR==2{print $3"/"$2}')MB disk $(df -m / | awk 'NR==2{print $4}')MB-free top: $(ps -eo rss=,comm= --sort=-rss | head -3 | awk '{printf "%s:%dMB ", $2, $1/1024}')"; done) &
+          python scripts/verify_dossier.py --mode daily_news "$D"
+          python news_24h/scripts/render_bulletin.py "$D"
+          python news_24h/scripts/package_youtube.py "$D"
+      - name: Everything into the release
+        run: |
+          P="$D/production"
+          cp "$P/narration_script_ne.txt" script.txt
+          tar czf dossier.tgz --exclude='*.mp4' --exclude='production/audio' -C news_24h/dossiers "daily-$DATE"
+          gh release upload "bulletin-$DATE" "$P"/news_savy_*.mp4 "$P"/{thumbnail.png,youtube_title.txt,youtube_description.md,REVIEW.md} script.txt dossier.tgz --clobber
+          gh release edit "bulletin-$DATE" --prerelease=false --latest --title "$(cat "$P/youtube_title.txt")" --notes-file "$P/youtube_description.md"

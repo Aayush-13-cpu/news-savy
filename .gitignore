@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+logs/
+output/
+.agents/
+news_24h/.cache/
+dossier.tgz
+# a dossier lives in its release; git keeps only the story list, so that no story is told twice
+news_24h/dossiers/*/*
+!news_24h/dossiers/*/facts/
+news_24h/dossiers/*/facts/*
+!news_24h/dossiers/*/facts/breaking_24h_segmented.json
