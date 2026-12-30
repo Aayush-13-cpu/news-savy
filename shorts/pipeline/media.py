@@ -3,6 +3,7 @@ import hashlib
 import re
 import time
 from functools import lru_cache
+from io import BytesIO
 from pathlib import Path
 
 import requests
@@ -17,6 +18,21 @@ BAD = re.compile(r"blood|stretcher|ambulance|hospital|morgue|injur|wounded|victi
 
 # "Singapore" alone also finds cakes and people: a search for just a place has to show the place.
 VIEW = re.compile(r"\b(skyline|cityscape|panorama|aerial|view|street|avenue|boulevard|square|building|palace|parliament|bridge|port|harbou?r|waterfront|malecon|downtown|station|border|airport|tower|stadium|mosque|cathedral|city hall)s?\b", re.I)
+
+
+def open_photo(url: str) -> Image.Image:
+    """A photo from a news article: only over https, not huge, and large enough for a post."""
+    if not url.startswith("https://"):
+        raise ValueError("not https")
+    with http.get(url, timeout=30, stream=True) as r:
+        r.raise_for_status()
+        data = r.raw.read(15_000_001, decode_content=True)
+    if len(data) > 15_000_000:
+        raise ValueError("the photo is too large")
+    picture = Image.open(BytesIO(data))
+    if picture.width < 600 or picture.height < 338 or picture.width * picture.height > 60_000_000:
+        raise ValueError(f"unusable size {picture.size}")
+    return picture.convert("RGB")
 
 
 def text(meta: dict, key: str) -> str:

@@ -209,17 +209,34 @@ def test_a_plain_logo_card_is_not_footage(tmp_path):
     assert flat(tmp_path / "a.jpg") and not flat(tmp_path / "b.jpg")
 
 
-def test_every_day_has_five_to_ten_posts():
-    def day(n, stat):
-        beat = {"text": "Russia admits 41 mistakes.", "red": ["admits"]} | ({"stat": {"value": 1234.5, "decimals": 1, "prefix": "$", "suffix": " million"}} if stat else {})
-        story = {"headline": "Russia : a breach", "strap": "", "source": "BBC", "url": "https://bbc.com/x", "countries": ["FI", "RU"], "beats": [beat]}
-        cards = [{"kind": "news", "src": "/work/clips/0_0", "frames": 90, "credit": "@A / X · 28 DEC", "by": "@a on X"}, {"kind": "news", "src": "/work/photos/0_0.jpg", "credit": "FILE 2020 · B", "by": "B, CC BY 4.0"}]
-        return posts.posts({"stories": [{"beats": [{"cards": cards}]}] * n}, {"stories": [story] * n})
-    assert len(day(4, False)) == 5 and len(day(7, True)) == 10
-    cover, first, *_, number = day(4, True)
-    assert cover["pictures"] == ["/work/clips/0_0/still.jpg"] * 3 and number["number"] == "$1,234.5 million" and number["src"] == "/work/photos/0_0.jpg"
-    assert first["title"] == "Russia: a breach" and [p["name"] for p in first["places"]] == ["Russia", "Finland"]  # the country in the headline comes first
-    assert "https://bbc.com/x" in posts.caption(first) and "@a on X" in posts.caption(first) and "#NewsSavy" in posts.caption(first)
+def test_five_posts_and_pictures_of_the_event_first(tmp_path, monkeypatch):
+    monkeypatch.setattr(posts, "WORK", tmp_path / "work")
+    monkeypatch.setattr(posts, "ROOT", tmp_path)
+    monkeypatch.setattr(posts, "open_photo", lambda url: Image.new("RGB", (1200, 675)) if "good" in url else (_ for _ in ()).throw(ValueError("gone")))
+    for f in ("work/clips/0_0/still.jpg", "work/photos/0.jpg"):
+        (tmp_path / f).parent.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (9, 9)).save(tmp_path / f)
+    clip = {"kind": "news", "src": "/work/clips/0_0", "frames": 90, "credit": "@A / X", "by": "@a on X"}
+    file = {"kind": "news", "src": "/work/photos/0.jpg", "credit": "FILE 2020", "by": "B, CC BY 4.0"}
+
+    def day(kinds):
+        story = {"headline": "Russia : a breach", "strap": "", "source": "BBC", "url": "https://bbc.com/x", "countries": ["RU"], "beats": [{"text": "Russia admits it."}]}
+        photo = {"p": {"url": "https://good/1.jpg", "source": "BBC", "page": "https://bbc.com/x"}, "gone": {"url": "https://bad", "source": "BBC", "page": ""}}
+        return posts.posts({"stories": [{"beats": [{"cards": [file, clip] if k != "file" else [file]}]} for k in kinds]}, {"stories": [story | {"photo": photo.get(k)} for k in kinds]})
+    assert [p["n"] for p in day(["file", "p", "clip", "file", "p", "clip", "p"])] == [1, 2, 4, 5, 6]  # five, and no file photos while there are real ones
+    first, second, third = day(["p", "gone", "file"])
+    assert first["src"] == "/work/posts/0.jpg" and second["src"] == "/work/clips/0_0/still.jpg" and third["credit"] == "FILE 2020"  # each falls back to the next best
+    assert first["title"] == "Russia: a breach" and first["file"] == "post-1.jpg" and "https://bbc.com/x" in posts.caption(first) and "#NewsSavy" in posts.caption(first)
+
+
+def test_the_model_can_refuse_every_article_photo(monkeypatch):
+    monkeypatch.setattr(write, "open_photo", lambda url: Image.new("RGB", (1200, 675)))
+    group = {"items": [{"image": "https://a", "source": "BBC", "url": "u"}, {"source": "CNA", "url": "v"}, {"image": "https://b", "source": "DW", "url": "w"}]}
+    story = {"headline": "Fire", "beats": [{"text": "A fire."}]}
+    monkeypatch.setattr(write, "ask", lambda *a, **k: {"seen": "", "pick": 2})
+    assert write.event_photo(group, story) == {"url": "https://b", "source": "DW", "page": "w"}
+    monkeypatch.setattr(write, "ask", lambda *a, **k: {"seen": "logos", "pick": 0})
+    assert write.event_photo(group, story) is None
 
 
 def test_no_smiles_over_the_dead(monkeypatch):
@@ -251,9 +268,3 @@ def test_every_clip_gives_a_still(tmp_path, best):  # the last moment once gave 
     source = tmp_path / "a.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=10:duration=4", str(source)], check=True)
     assert cut(source, tmp_path / "out", False, None, best) > 90 and Image.open(tmp_path / "out/still.jpg").width == 320
-
-
-def test_one_missing_picture_costs_one_post():
-    assert not posts.ready({"file": "a", "src": "/work/nothing.jpg"})
-    cover = {"file": "b", "pictures": ["/work/nothing.jpg", "/channel.json"]}
-    assert posts.ready(cover) and cover["pictures"] == ["/channel.json"]

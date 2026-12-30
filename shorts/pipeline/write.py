@@ -17,9 +17,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
-from PIL import Image
+from PIL import Image, ImageOps
 
 from .clips import clips, posts, search
+from .media import open_photo
 from .scrape import STOP
 from .common import CACHE, ROOT, WORK, countries, fetch, locate, plain
 
@@ -342,6 +343,39 @@ def looks_right(post: dict, told: str) -> dict | None:
     return {"title": v["title"].strip() or "Video", "best": (v["best"] - 1) / 2}
 
 
+EVENT = """These {n} pictures, numbered from left to right and top to bottom, are the lead photos of news articles about this story:
+{story}
+
+pick: the number of the best real press photo for a news post about it, or 0 if none will do. It has to be a photograph of this event, its place now, or the people who act in it.
+Never pick a picture with text, a logo or a graphic on it, a collage, a drawing, a symbol photo such as coins or a keyboard, or one that shows blood, a body, or wounded or grieving people."""
+
+
+def event_photo(group: dict, story: dict) -> dict | None:
+    """The newsrooms' own photo of the event, looked at by the model."""
+    found = []
+    for item in group["items"]:
+        try:
+            if item.get("image") and item["image"] not in [i["image"] for i, _ in found]:
+                found.append((item, open_photo(item["image"])))
+        except (requests.RequestException, OSError, ValueError) as e:
+            print("  article photo failed:", item["url"], str(e)[:80])
+    if not found:
+        return None
+    sheet = Image.new("RGB", (1300, 440 * ((len(found) + 1) // 2)))
+    for i, (_, picture) in enumerate(found):
+        sheet.paste(ImageOps.fit(picture, (640, 430)), (660 * (i % 2), 440 * (i // 2)))
+    data = io.BytesIO()
+    sheet.save(data, "JPEG", quality=88)
+    try:
+        pick = ask(EVENT.format(n=len(found), story=story["headline"] + "\n" + " ".join(b["text"] for b in story["beats"])), obj(seen=text(200), pick={"type": "integer", "minimum": 0, "maximum": len(found)}), 150,
+                   image="data:image/jpeg;base64," + base64.b64encode(data.getvalue()).decode())
+    except (requests.RequestException, json.JSONDecodeError, KeyError) as e:
+        print("  article photos not looked at, so not used:", str(e)[:100])
+        return None
+    print("  photo:", len(found), pick)
+    return {"url": found[pick["pick"] - 1][0]["image"], "source": found[pick["pick"] - 1][0]["source"], "page": found[pick["pick"] - 1][0]["url"]} if 1 <= pick["pick"] <= len(found) else None
+
+
 def choose(groups: list[dict]) -> list[int]:
     """The order of the stories: the model's pick first, then the rest by rank as a reserve."""
     listed = "\n".join(f"{i}. [{g['newsrooms']} newsrooms] " + " / ".join(x["title"] for x in g["items"][:2]) for i, g in enumerate(groups))
@@ -392,6 +426,7 @@ def main() -> None:
                 shown.add(story["countries"][0])
                 story["clips"] = pick(story, found, used)
                 print("  clips:", [(c["title"], c["url"]) for c in story["clips"]])
+                story["photo"] = event_photo(groups[i], story)
                 stories.append(story)
             if len(stories) == WANTED:
                 break

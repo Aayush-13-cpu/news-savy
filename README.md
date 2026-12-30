@@ -1,6 +1,6 @@
 # News Savy: the daily world news videos
 
-One command makes the long bulletin (8 to 20 minutes, 1920×1080) and the daily reel (1080×1920) with 5 to 10 news posts, all from the last hours of world news.
+One command makes the long bulletin (8 to 20 minutes, 1920×1080) and the daily reel (1080×1920) with five news posts, all from the last hours of world news.
 
 ```bash
 python3 generate.py                      # the long bulletin and the reel with its posts, side by side
@@ -8,6 +8,7 @@ python3 generate.py long --hours 24      # only the bulletin (12 hours by defaul
 python3 generate.py long --redo ID       # voice and render an existing bulletin again
 python3 generate.py short                # only the reel and posts
 python3 generate.py short --redo TAG     # render a reel and its posts again
+python3 generate.py review TAG           # download and review a finished release, for example after a restart
 python3 generate.py short --story F      # render the hand-written story shorts/stories/F
 ```
 

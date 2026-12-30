@@ -11,7 +11,7 @@ ChatGPT writes the script on the owner's computer (`WRITER=codex`), and GitHub's
 | Clips | `pipeline/clips.py`, `accounts.json` | Real footage of each event: a Bluesky search plus official and newsroom accounts on X, Telegram and Bluesky. The model marks every post, then looks at the best ones and drops text cards, studio talk and graphics |
 | Build | `pipeline/build.py`, `audio.py`, `media.py` | Kokoro voice, word timings, sounds, map crops, flags, freely licensed photos |
 | Faces | `pipeline/people.py` | Openly licensed Wikipedia portraits of leaders, cut out, that pop up when they are named |
-| Posts | `pipeline/posts.py`, `engine/post.html` | 5 to 10 branded pictures (1080×1350) from the same stories: a cover, one for each story, and the big numbers, with captions to paste |
+| Posts | `pipeline/posts.py`, `engine/post.html` | Five minimal pictures (1080×1350), one for each of the first stories: the newsroom's photo of the event and the title, with captions to paste |
 | Render | `render.mjs`, `engine/` | three.js in headless Chrome, on 16 machines at once |
 | Release | `../.github/workflows/news-short.yml` | Joins the parts, checks the length, creates the release with sources and photo credits |
 

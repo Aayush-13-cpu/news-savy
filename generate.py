@@ -6,6 +6,7 @@ python3 generate.py long [--hours 24]    only the bulletin (12 hours by default)
 python3 generate.py long --redo ID       voice and render an existing bulletin again, such as 2026-12-30-pm
 python3 generate.py short [--story F]    only the reel and posts; F is a hand-written file in shorts/stories/
 python3 generate.py short --redo TAG     render a reel and its posts again, such as news-2026-12-30-0618
+python3 generate.py review TAG           download a finished release and look at it again, for example after a restart
 
 Everything ends up in a GitHub release; a copy is downloaded to output/<release>/. If codex cannot write (limit, no login),
 the open models on GitHub write instead, so no day is lost.
@@ -214,7 +215,11 @@ def review(kind: str, folder: Path) -> str:
 
 
 def make(kind: str, a: argparse.Namespace) -> None:
-    tag = long(a.hours, a.redo) if kind == "long" else short(a.story, a.redo)
+    deliver(kind, long(a.hours, a.redo) if kind == "long" else short(a.story, a.redo))
+
+
+def deliver(kind: str, tag: str) -> None:
+    """The finished release onto this computer, then the last look."""
     folder = ROOT / "output" / tag
     folder.mkdir(parents=True, exist_ok=True)
     for name in json.loads(gh("release", "view", tag, "--json", "assets", "--jq", "[.assets[].name]")):
@@ -230,13 +235,19 @@ def make(kind: str, a: argparse.Namespace) -> None:
 
 def main() -> int:
     args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    args.add_argument("what", nargs="?", choices=["all", "long", "short"], default="all")
+    args.add_argument("what", nargs="?", choices=["all", "long", "short", "review"], default="all")
+    args.add_argument("tag", nargs="?", default="", help="with review: the release")
     args.add_argument("--hours", choices=["12", "24"], default="12", help="news window of the long bulletin")
     args.add_argument("--redo", default="", help="bulletin id or reel release to render again")
     args.add_argument("--story", default="", help="a file in shorts/stories/")
     a = args.parse_args()
     if a.redo and a.what == "all" or a.story and a.what != "short":
         args.error("--redo goes with long or short, --story goes with short")
+    if bool(a.tag) != (a.what == "review"):
+        args.error("review needs a release, such as bulletin-2026-12-30")
+    if a.tag:
+        deliver("long" if a.tag.startswith("bulletin-") else "short", a.tag)
+        return 0
     bad = 0
     with ThreadPoolExecutor(2) as pool:  # both at the same time, and one that fails does not stop the other
         for kind, job in [(k, pool.submit(make, k, a)) for k in (["long", "short"] if a.what == "all" else [a.what])]:
