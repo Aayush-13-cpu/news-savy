@@ -1,0 +1,1981 @@
+{
+  "contract_version": 1,
+  "generated_at_npt": "2026-12-30T11:43:37.339080+05:45",
+  "window": {
+    "hours": 24.0,
+    "start_npt": "2026-12-29T11:43:37.339080+05:45",
+    "end_npt": "2026-12-30T11:43:37.339080+05:45",
+    "timezone": "Asia/Kathmandu (UTC+05:45)"
+  },
+  "feeds": {
+    "polled": 56,
+    "ok": 53,
+    "dead": [
+      {
+        "id": "yt_reuters",
+        "error": "FetchError: all fetch tiers failed: tier1: blocked (HTTP 503); tier2: FetchError: crawl4ai: Blocked by anti-bot protection: HTTP 503 with HTML content (1632 bytes); tier3: blocked (HTTP 503)"
+      },
+      {
+        "id": "yt_ap",
+        "error": "FetchError: all fetch tiers failed: tier1: blocked (HTTP 503); tier2: FetchError: crawl4ai: Blocked by anti-bot protection: HTTP 503 with HTML content (1632 bytes); tier3: blocked (HTTP 503)"
+      },
+      {
+        "id": "yt_bbc_news",
+        "error": "FetchError: all fetch tiers failed: tier1: blocked (HTTP 503); tier2: FetchError: crawl4ai: Blocked by anti-bot protection: HTTP 503 with HTML content (1632 bytes); tier3: blocked (HTTP 503)"
+      }
+    ],
+    "entries": 1857,
+    "undated_dropped": 0,
+    "outside_window_dropped": 627,
+    "in_window": 1230,
+    "unclassified_dropped": 0,
+    "not_news_dropped": 0,
+    "disabled": [
+      {
+        "id": "nrb_notices",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "nrb_main",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "mof",
+        "reason": "feed endpoint HTTP 404 (and broken TLS chain) on 2026-12-01"
+      },
+      {
+        "id": "lawcommission",
+        "reason": "no RSS/Atom endpoint (HTTP 404 on 2026-11-30)"
+      },
+      {
+        "id": "ciaa",
+        "reason": "no RSS/Atom endpoint (HTTP 404 on 2026-11-30)"
+      },
+      {
+        "id": "nepalitimes",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "recordnepal",
+        "reason": "/feed redirects to /not-found (HTTP 200 HTML) on 2026-12-01"
+      },
+      {
+        "id": "himal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "cijnepal",
+        "reason": "TLS certificate does not match cijnepal.org.np or www. host on 2026-12-01"
+      },
+      {
+        "id": "onlinekhabar",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "onlinekhabar_en",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "setopati",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "ratopati",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bbc_nepali",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "rising_nepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bizmandu",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "arthasarokar",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "khabarhub",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "khabarhub_en",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "newsofnepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "kathmandupress",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "hamrokhelkud",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "kathmandupost",
+        "reason": "RSS items carry no dates, so the strict 24h window drops them; covered by gn_kathmandupost"
+      },
+      {
+        "id": "ekantipur",
+        "reason": "no RSS endpoint (HTTP 404 on 2026-11-30); covered by gn_ekantipur"
+      },
+      {
+        "id": "merolagani",
+        "reason": "endpoint returns no entries; covered by gn_share_market"
+      },
+      {
+        "id": "sharesansar",
+        "reason": "no RSS endpoint (HTTP 404 on 2026-11-30); covered by gn_share_market"
+      },
+      {
+        "id": "investing_markets",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "bbc_sport",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "bbc_cricket",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "bbc_football",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "espncricinfo",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_politics",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_economy",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_market",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_sports",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ekantipur",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "gn_en_nepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "gn_kathmandupost",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "gn_share_market",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "yt_nepal_television",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_news_of_nepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_yoho",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_kantipur_tv",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_bbc_nepali",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_onlinekhabar",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bsky_breaknlinks",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bsky_nepalnews",
+        "reason": "no posts since 2025-03-26 (checked 2026-12-01)"
+      },
+      {
+        "id": "bsky_nepalfactcheck",
+        "reason": "no public posts (checked 2026-12-01)"
+      },
+      {
+        "id": "guardian_sport",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "politico_eu",
+        "reason": "HTTP 403, needs a 2-minute browser fetch (2026-12-30)"
+      },
+      {
+        "id": "gn_nepal_foreign",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "arab_news",
+        "reason": "article pages HTTP 403 to the first fetch tier (2026-12-30)"
+      }
+    ]
+  },
+  "repeats_dropped": [],
+  "stale_dropped": [
+    {
+      "headline": "Why has the US struck Cuba and what do we know so far?",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+      "article_published_npt": "2026-12-28T14:41:46.575000+05:45"
+    }
+  ],
+  "buckets": [
+    {
+      "segment": "world",
+      "scope": "international",
+      "segment_label_ne": "विश्व",
+      "scope_label_ne": "विश्व भूराजनीति",
+      "stories": [
+        {
+          "story_id": "wor-int-1",
+          "rank": 1,
+          "headline": "Google says hacker stole code of two Gemini AI models in data breach",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/business/2026/12/30/tech/google-hacker-gemini-ai-data-breach/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2026-12-30T06:16:00+05:45",
+          "latest_update_npt": "2026-12-30T06:16:00+05:45",
+          "velocity_score": 5,
+          "outlet_count": 5,
+          "corroborating_outlets": [
+            "CNA",
+            "Dawn",
+            "Reuters",
+            "South China Morning Post",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The rogue actor exploited a vulnerability \"involving an employee credential\" to break into a cloud testing environment hosting the models last week.",
+          "related": [
+            {
+              "title": "Google says hacker stole code of two Gemini AI models in data breach",
+              "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPTl9XaktTYjRCMlNwZ3Y4LXdkREFPTXpUY0tjYWQycjlrc3A2S1gyd0JDM29QbmdJUWJPMUMxMTJtb1lfVVZnQlZreXJUMUIyTGlMSXNjLTA5VkhmLW9OOE1qQ2E1emJ4Sjc4dG5EMy0xekpObzFpVEkwZVljV1pKS3NjTnJ4b2wwSDExZV9kYkFSeGhUSVhTQTBWVTAzWnpwTG9YZlZnN2NFZDRjUHNqREhLSVRReTM5R2ZJMGpLdEdmTEZy?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T03:58:28+05:45"
+            },
+            {
+              "title": "Google says hacker stole code from 2 Gemini AI models in data breach",
+              "url": "https://www.scmp.com/news/world/united-states-canada/article/3379731/google-says-hacker-stole-code-two-gemini-ai-models-data-breach",
+              "outlet": "South China Morning Post",
+              "tier": 3,
+              "published_npt": "2026-12-30T02:41:01+05:45"
+            },
+            {
+              "title": "Google says hacker stole code of two Gemini AI models in data breach",
+              "url": "https://www.dawn.com/news/2054590/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach",
+              "outlet": "Dawn",
+              "tier": 3,
+              "published_npt": "2026-12-29T23:12:37+05:45"
+            },
+            {
+              "title": "Google says hacker stole code of two Gemini AI models in data breach",
+              "url": "https://www.channelnewsasia.com/world/google-hacker-stole-code-gemini-ai-models-data-breach-6741601",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-29T20:06:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-1.txt",
+          "text_chars": 948,
+          "text_excerpt": "WASHINGTON – A hacker stole software code from two of Google’s recently released artificial intelligence models, Gemini 4 Hydrogen and Gemini 4 Carbon, the Alphabet-owned company said on Tuesday, in what experts said is the first disclosed theft of AI technology from a major Silicon Valley firm.\nIn a blog post, Google said the rogue actor exploited a vulnerability “involving an employee credential” to break into a cloud testing environment hosting its Gemini models and obtain the code on Thursday and Friday. The company did not detail the scope of the theft, and it did not respond to requests for comment about the breach.\nAlphabet shares were down nearly 2%, falling more than the S&P 500 and Nasdaq, before paring their losses by early afternoon.\nWith your current subscription plan you can comment on stories. However, before writing your first comment, please create a display name in the Profile section of your subscriber account page.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-c2dc3fdc1fa47c73b0ba38e88cc266341732030b85e0a2e122401507962ccf9f"
+          ],
+          "news_value": 6,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-2",
+          "rank": 2,
+          "headline": "Trump likely violates Constitution with Truth Social posts fed first to Wall Street, says Judge",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/trump-likely-violates-constitution-with-truth-social-posts-fed-first-to-wall-street-says-judge/article71870410.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-30T10:26:29+05:45",
+          "latest_update_npt": "2026-12-30T10:26:29+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "AP News",
+            "South China Morning Post",
+            "The Guardian",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Judge J. Paul Oetken cited a federal appeals court decision from 40 years ago that referenced the \"evils inherent in allowing government to create a monopoly over the dissemination of public information in any form\"",
+          "related": [
+            {
+              "title": "Judge says Trump likely violates Constitution with Truth Social posts fed first to Wall Street",
+              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQR294THNrZzE4RFBKelhJRGNNNVlVSmtyU1RIdnI4bzBLVXFjWkxVdldDdVJMTjJ5dW1iVi1yRTZfR25sQ3IyaFRGWW5fYm1iS1FTMWN4dmNISDFCQjZFQ2tFVlB2WEpEak5RNjhTUjltc1BtWXZVWkEyUTk0elRyRWdOOXBLdDdXTTYwMEVXUmJENnNQSEYtVEg2UFVXNG90?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2026-12-30T07:54:00+05:45"
+            },
+            {
+              "title": "Trump likely violating constitution with Truth Social posts fed to Wall Street, judge finds",
+              "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street",
+              "outlet": "The Guardian",
+              "tier": 3,
+              "published_npt": "2026-12-30T03:44:52+05:45"
+            },
+            {
+              "title": "Judge says Trump likely violates US Constitution with paid early access to Truth Social posts",
+              "url": "https://www.scmp.com/news/world/united-states-canada/article/3379732/trump-probably-violates-constitution-early-truth-social-feed-wall-street-judge",
+              "outlet": "South China Morning Post",
+              "tier": 3,
+              "published_npt": "2026-12-30T03:35:12+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-2.txt",
+          "text_chars": 3946,
+          "text_excerpt": "President Donald Trump is likely violating the Constitution by letting Wall Street firms pay $1,00,000 a month to receive market-moving posts on his Truth Social platform sooner than the general public, a federal judge has said.\nIn a written ruling on Tuesday (December 29, 2026), Judge J. Paul Oetken cited a federal appeals court decision from 40 years ago that referenced the \"evils inherent in allowing government to create a monopoly over the dissemination of public information in any form\".\nJudge Oetken likened the exclusive service offered by Mr. Trump — the largest shareholder in Trump Media & Technology Group, the parent company of Truth Social — to exactly what the appeals court sought to prohibit.\nThe Judge rejected arguments that letting Wall Street firms receive the information just milliseconds ahead of others was a harm too negligible to inflict irreparable harm.\nThe defendants, Judge Oetken wrote, \"are mistaken\".\nThe decision came in a lawsuit brought by The Intercept Media Inc. and Freedom of the Press Foundation against Mr. Trump, Natalie J. Harp, Daniel Scavino, the Executive Office of the President and the White House Office.\nMessages seeking comment were left Tuesday (December 29, 2026) with lawyers on both sides of the case.\nThe Securities and Exchange Commission, through a spokesperson, declined to comment.\nSeth Stern, chief of advocacy at Freedom of the Press Foundation, said in a release that \"Judge Oetken was exactly right to reject Trump's attempt to tu",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-d4c9577084c4789d8ed165880c861e55edc4ac107287a2adb765ae97cb0238ca"
+          ],
+          "news_value": 5,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-3",
+          "rank": 3,
+          "headline": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/news/2026/12/30/world/trump-israeli-intelligence-cuba-drone/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2026-12-30T06:20:00+05:45",
+          "latest_update_npt": "2026-12-30T09:33:50+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "Middle East Eye",
+            "Reuters",
+            "The Hindu",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "U.S. President Donald Trump has justified Monday's airstrikes by arguing that the country's drone program posed a danger to the United States.",
+          "related": [
+            {
+              "title": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:33:50+05:45"
+            },
+            {
+              "title": "EXCLUSIVE: Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:33:50+05:45"
+            },
+            {
+              "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
+              "url": "https://www.thehindu.com/news/international/trump-was-briefed-on-israeli-intelligence-asserting-a-cuba-drone-threatsources-say/article71870412.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2026-12-30T05:04:03+05:45"
+            },
+            {
+              "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat: Report",
+              "url": "https://www.middleeasteye.net/live-blog/live-blog-update/reuters-trump-was-briefed-israeli-intelligence-asserting-cuba-drone",
+              "outlet": "Middle East Eye",
+              "tier": 3,
+              "published_npt": "2026-12-30T04:29:23+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-3.txt",
+          "text_chars": 1285,
+          "text_excerpt": "U.S. President Donald Trump received information last year from Israeli intelligence that indicated Iran had delivered drones to Cuba, which could use them to attack the United States, according to three people with direct knowledge of the matter.\nTwo of the people said that the intelligence suggested that one of the targets could be Trump’s Mar-a-Lago residence in Florida. Members of Trump’s national security team informed him of the Israeli intelligence over the summer of 2025 during a series of Oval Office meetings that included Cabinet members and other officials, they added. All of the people spoke on condition of anonymity.\nTrump and his aides have justified Monday’s airstrikes against Cuban military facilities by arguing that the country’s drone program posed a danger to the United States and especially Florida, which at its closest point is about 90 miles (145 kilometers) from Cuba. Experts and lawmakers familiar with U.S. intelligence have cast doubt on that supposed national security threat, saying that Cuba’s drone technology appears to be rudimentary and outdated.\nWith your current subscription plan you can comment on stories. However, before writing your first comment, please create a display name in the Profile section of your subscriber account page.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-1649794525ac67f07f2a650c9f9792f7d52e0b93c33f865f4b5454b47e25e5a5"
+          ],
+          "news_value": 5,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-4",
+          "rank": 4,
+          "headline": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxNYjV3dHpLZ1g2OVdYcElnTktCY2RiVnB1U1JhbGk4MnVDaEFzR1VKTm9iUjIzSnRpX0dUTjdvRUVLQV9KXzItOWd2RzNoajM0U21Qc2tRVXE0QXEzR1hRSHowYlRYYWVtV0dtcmlESWFkU2N0R3k2Q2NlSFpwdEhzSmZqTzdRdHg1WjNZeXQ0YktYcnZYdEt6NVdWSzZJNXhZcUdJMGFHR1dwNzZXbjhVRmhxZnFSTW9GUVJPNVVpSHZ1NG5xc3VIb2I3RC1JanRxVkF4WFVKZzlOS2pHTTkxMDk5UHlQb1NTTWk1VnVBMmV6OHo3aTNvRDFUTVhRWUU?oc=5",
+          "outlet": "The Journal Gazette",
+          "tier": 3,
+          "published_npt": "2026-12-30T03:30:00+05:45",
+          "latest_update_npt": "2026-12-30T03:30:00+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "AP News",
+            "Los Angeles Times",
+            "Sentinel Colorado",
+            "The Journal Gazette"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire The Journal Gazette",
+          "related": [
+            {
+              "title": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire",
+              "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQd0RWR3NPdmNZLUV4LUNyZENZakJMTHFyNFNlaTZLUkZ6c0l6WUNyNTRCMWxyV0pWZHdxS1BQSjlJRzZPTlZUUjE1MTJWYkFSR0JqeF9YdjNlLWFESUlSekNaMllfMkVTTndVaEhTN1lab1JvMGdWVjBIUzRxY09DdlpEQS1FV1NyQ3BCLXdoNHVJRlVpRkM0ZDdmOW5JX3dYajByQXdnSkRSTkR1d1VXNDkxNm5wd1JNSWc4S253SlpRTjc4azBqZlBOTlVxRHRfdGFlc2d3?oc=5",
+              "outlet": "Sentinel Colorado",
+              "tier": 3,
+              "published_npt": "2026-12-30T03:23:35+05:45"
+            },
+            {
+              "title": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire",
+              "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNdGdKSTZWRVplcDV3Y2RPUWt2ejhUdmRYYXdtZFJKTnZTcndzUjA4UTJJTXk2MFgtRGwxaUVTU1RFSjE4UWRzNHByMDl5U2dHSElrQmM5bnZrZEMzZmZQTXk2NEZsQVdOYm1sOTd0aFBJbnpkZ2xNcnlLZ1ZlTHY4ODBkNlNRM0ktQ1dod2VpOTNtdXFPSjJVWERORjVmaFdCeWtJa01QUGRFZTNva3l5dzR3WmxzMGxvUzVEZ0dMSlNtSHZKbjczeWtpa2p1bXlpUFJmM0VxVEZkbnM?oc=5",
+              "outlet": "Los Angeles Times",
+              "tier": 3,
+              "published_npt": "2026-12-30T01:56:00+05:45"
+            },
+            {
+              "title": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQ1FDRmQ1X3ljeS1GOE5faTVfNHNyTmpMSkRreHB0Z1pUcURGSnBEdjdpaE9QT3BxeHJJWUJpZHVWd2JQUl9IRDRkTmJlV25RT1R0OERzN1FRaWNQS3g2aWlOZ0tRUC1xamt5R01uc3ZVOFRaSmNyd2h2RjZYd1hJVVFmNDdhdUNnSDFMRTFNSW1IWXprZnN3cw?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2026-12-29T21:38:00+05:45"
+            },
+            {
+              "title": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQ1FDRmQ1X3ljeS1GOE5faTVfNHNyTmpMSkRreHB0Z1pUcURGSnBEdjdpaE9QT3BxeHJJWUJpZHVWd2JQUl9IRDRkTmJlV25RT1R0OERzN1FRaWNQS3g2aWlOZ0tRUC1xamt5R01uc3ZVOFRaSmNyd2h2RjZYd1hJVVFmNDdhdUNnSDFMRTFNSW1IWXprZnN3cw?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2026-12-29T21:38:00+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire The Journal Gazette",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-5",
+          "rank": 5,
+          "headline": "Trump hails 'extremely good' Cuba talks as world warns against more strikes",
+          "lang": "en",
+          "url": "https://www.dawn.com/news/2054744/trump-hails-extremely-good-cuba-talks-as-world-warns-against-more-strikes",
+          "outlet": "Dawn",
+          "tier": 3,
+          "published_npt": "2026-12-30T11:30:08+05:45",
+          "latest_update_npt": "2026-12-30T11:30:08+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "CNA",
+            "Dawn",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "President Donald Trump on Tuesday hailed “extremely good talks” with Cuba following US airstrikes on the communist-ruled island, as world powers warned Washington against further military action. In Havana, residents went about their business but voiced anxiety following Monday’s bombardment of a naval shipyard in the capital. Washington insisted its attack had been justified, and that Cuba posed a military threat to the United States — a claim rejected by Havana and questioned by analysts. At his Mar-a-Lago estate in Florida, where he hosted a group of Latin American leaders, Trump said Secre",
+          "related": [
+            {
+              "title": "Trump hails 'extremely good' Cuba talks as world warns against more strikes",
+              "url": "https://www.channelnewsasia.com/world/united-states-cuba-trump-good-talks-strikes-6742406",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-30T10:03:00+05:45"
+            },
+            {
+              "title": "Trump hails ‘extremely good’ Cuba talks as world warns against more strikes",
+              "url": "https://www.japantimes.co.jp/news/2026/12/30/world/politics/trump-cuba-talks-strikes/",
+              "outlet": "The Japan Times",
+              "tier": 3,
+              "published_npt": "2026-12-30T08:16:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-5.txt",
+          "text_chars": 4866,
+          "text_excerpt": "President Donald Trump on Tuesday hailed “extremely good talks” with Cuba following US airstrikes on the communist-ruled island, as world powers warned Washington against further military action.\nIn Havana, residents went about their business but voiced anxiety following Monday’s bombardment of a naval shipyard in the capital.\nWashington insisted its attack had been justified, and that Cuba posed a military threat to the United States — a claim rejected by Havana and questioned by analysts.\nAt his Mar-a-Lago estate in Florida, where he hosted a group of Latin American leaders, Trump said Secretary of State Marco Rubio, a Cuban-American, had held “extremely good talks” with unnamed figures in Havana.\n“Secretary Rubio has been dispatched to deliver our terms and he’s been speaking to them on a daily basis, an hourly basis,” Trump added.\nThe New York Times reported that Rubio had spoken to Raul Guillermo Rodriguez Castro, the grandson of former Cuban leader Raul Castro.\nTrump again insisted Cuba was producing “very powerful” weapons at the shipyard, adding: “Some were new technology, and we’re looking into where that came from — could have been Iran.”\nZachary Kallenborn, a drone expert and researcher at King’s College London, told AFP they appeared to be “fairly small, somewhat unsophisticated” unmanned aerial vehicles, although they had potential for “fairly significant consequences”.\nCuban officials said one person was injured in Monday’s attack.\n‘Who can live like this?’\nThe ",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-855caa5b395e1d72337d7245ca1d31a0f396c2f243f8df73f275a861a31b49d5"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-6",
+          "rank": 6,
+          "headline": "Sudan: WFP reaches fewer people as funding falls short",
+          "lang": "en",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1169086",
+          "outlet": "UN News",
+          "tier": 2,
+          "published_npt": "2026-12-29T17:45:00+05:45",
+          "latest_update_npt": "2026-12-30T10:23:26+05:45",
+          "velocity_score": 3,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AllAfrica",
+            "UN News"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Funding shortfalls forced the UN World Food Programme (WFP) to slash assistance to 900,000 people in wartorn Sudan last month, including in areas at risk of famine, it said on Tuesday.",
+          "related": [
+            {
+              "title": "Sudan: WFP Reaches Fewer People As Funding Falls Short",
+              "url": "https://allafrica.com/stories/202612300001.html",
+              "outlet": "AllAfrica",
+              "tier": 3,
+              "published_npt": "2026-12-30T10:23:26+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-6.txt",
+          "text_chars": 3229,
+          "text_excerpt": "Funding shortfalls forced the UN World Food Programme (WFP) to slash assistance to 900,000 people in wartorn Sudan last month, including in areas at risk of famine, it said on Tuesday.\nNovember marked WFP's lowest monthly reach in the country in 2026, down from 3.4 million people in October, according to its latest brief.\nIn addition to cash shortfalls, the disruption caused by ongoing heavy fighting between government forces and rival paramilitaries also contributed to the dramatic drop in assistance.\nKeep up with the latest headlines on WhatsApp | LinkedIn\nThe development comes amid intensified fighting across the Kordofans and Blue Nile state, a surge in drone strikes affecting both civilian areas and critical infrastructure, on top of a third consecutive month of rising food prices.\nImpact on civilians\nA woman called Aziza who lives in a displacement site in River Nile state was among people affected by the cuts.\n\"We used to receive flour, lentils, oil and salt but that has stopped about three months ago,\" she told WFP.\nAziza was displaced by conflict in El Fasher, North Darfur state, and took weeks to reach safety. She has not heard from her husband for months and does not know if he is alive.\n\"Thankfully, WFP had not neglected us. But since the assistance stopped, it has become very difficult for us,\" she said. \"I truly hope the support returns as soon as possible.\"\nFood, cash and nutrition support\nDespite the challenges and dangers of working in a war zone, WFP reached",
+          "extraction_via": "trafilatura",
+          "img_ids": [],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-7",
+          "rank": 7,
+          "headline": "Death toll from Bangladesh unrest over Hasina rises to 17",
+          "lang": "en",
+          "url": "https://www.dawn.com/news/2054694/death-toll-from-bangladesh-unrest-over-hasina-rises-to-17",
+          "outlet": "Dawn",
+          "tier": 3,
+          "published_npt": "2026-12-30T10:13:55+05:45",
+          "latest_update_npt": "2026-12-30T10:13:55+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Dawn",
+            "Reuters",
+            "South China Morning Post"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "DHAKA: The death toll from violence around ousted Bangladeshi Prime Minister Sheikh Hasina’s failed return from India has risen to at least 17 people, authorities said on Tuesday, with one of the nation’s most feted cricketers among scores arrested. The unrest, which spread across a quarter of Bangladesh’s 64 districts, has raised fears of a wider campaign of reprisals against Hasina supporters in the nation of 170 million people where she tried to return on Monday. After the 79-year-old’s aborted attempt to walk across the border, clashes erupted between Awami League supporters, rival politic",
+          "related": [
+            {
+              "title": "Deaths from Bangladesh unrest over Hasina rise to 17, ex-cricketer held",
+              "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQc2szVU9IMTM2eEx6bVBkQVBPMFFxSjhiaTZHNmR5YVhONjI2UEt0R1ZIaHVjd0xBbHo2REtvZl9JakNEeEV5bEFSSWlPQlBJcFJiRmlZSEhRdTlBcGRaYW5wZmFXZ1FUTm5tRlZuZ1ZUeE9hbEdCMDFQdUxYd1lYNjdkRVpsOU53eUtZRXZsTS1hQlhBTklUREVsdHllYTlOVTRoRXVRdzJwUl9nY3pwdmMtekZkeE90SnNLSGdvTEk?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-29T21:02:48+05:45"
+            },
+            {
+              "title": "Deaths rise to 17 from Bangladesh unrest over Hasina’s failed return",
+              "url": "https://www.scmp.com/news/asia/south-asia/article/3379713/deaths-rise-17-bangladesh-unrest-over-hasinas-failed-return",
+              "outlet": "South China Morning Post",
+              "tier": 3,
+              "published_npt": "2026-12-29T20:36:06+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-7.txt",
+          "text_chars": 2995,
+          "text_excerpt": "DHAKA: The death toll from violence around ousted Bangladeshi Prime Minister Sheikh Hasina’s failed return from India has risen to at least 17 people, authorities said on Tuesday, with one of the nation’s most feted cricketers among scores arrested.\nThe unrest, which spread across a quarter of Bangladesh’s 64 districts, has raised fears of a wider campaign of reprisals against Hasina supporters in the nation of 170 million people where she tried to return on Monday.\nAfter the 79-year-old’s aborted attempt to walk across the border, clashes erupted between Awami League supporters, rival political activists and security personnel. Several offices of Hasina’s Awami League party and homes of its leaders were vandalised and set ablaze, according to authorities and media.\nAt least nine people were killed and nearly 100 injured, many with gunshot wounds, near Gopalganj, Hasina’s political stronghold, hospital authorities said on Tuesday. Eight more people died in other districts, police said. More than 200 people were arrested in Dhaka alone.\nAwami League HQ destroyed\nIn Dhaka, protesters partially demolished the Awami League headquarters with a bulldozer on Monday evening before setting fire to remaining sections. The office of its former ally, the Jatiya Party, was also attacked.\nHasina tried to cross the border on Monday but Indian security forces escorted her back as crowds approached from the Bangladeshi side. Anti-Hasina protesters detonated three homemade bombs on the Banglad",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-314b73847148bd2c37dc7ac1eaab8849aaebbafc0018ad4b061a4d204884e847"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-8",
+          "rank": 8,
+          "headline": "At least 41 killed in truck crash in central Nigeria",
+          "lang": "en",
+          "url": "https://www.aljazeera.com/video/newsfeed/2026/12/30/at-least-41-killed-in-truck-crash-in-central-nigeria?traffic_source=rss",
+          "outlet": "Al Jazeera",
+          "tier": 3,
+          "published_npt": "2026-12-30T09:50:12+05:45",
+          "latest_update_npt": "2026-12-30T09:50:12+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Al Jazeera",
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "At least 41 people have been killed after a truck carrying livestock, goods and more than 100 people crashed.",
+          "related": [
+            {
+              "title": "Truck crash kills at least 41 in Nigeria",
+              "url": "https://www.thehindu.com/news/international/truck-crash-kills-at-least-41-in-nigeria/article71868066.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2026-12-29T14:12:11+05:45"
+            },
+            {
+              "title": "Truck crash kills at least 41 in Nigeria",
+              "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZHVlUWQyTTFUeWxHWWFHNG5odlMzTGhCejRvWm94ODRFM3cxMmNBLU9vYm9NWnlkTUp4WEMycmhacXRkdWxZZS15WFNOdmtnNUpMeU1LQVlsRkZEZEp3X1JHMHB6MXU2NWFXMXJ4OWhrZk1HeWxxZUlENUFMNmw5eUZMRVNROTM1dHow?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-29T13:10:03+05:45"
+            },
+            {
+              "title": "Truck crash kills at least 41 in Nigeria",
+              "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZHVlUWQyTTFUeWxHWWFHNG5odlMzTGhCejRvWm94ODRFM3cxMmNBLU9vYm9NWnlkTUp4WEMycmhacXRkdWxZZS15WFNOdmtnNUpMeU1LQVlsRkZEZEp3X1JHMHB6MXU2NWFXMXJ4OWhrZk1HeWxxZUlENUFMNmw5eUZMRVNROTM1dHow?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-29T13:10:03+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-8.txt",
+          "text_chars": 312,
+          "text_excerpt": "At least 41 killed in truck crash in central Nigeria\nAt least 41 people have been killed and more than 70 injured after a truck carrying livestock, goods and more than 100 people crashed in Niger state, Nigeria. The accident happened on Monday, with preliminary findings pointing to speeding and loss of control.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-e046b188d730da1c3b4aba0470afb7214e770416faa5ab55644e12153725ed27"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-9",
+          "rank": 9,
+          "headline": "U.S. and Cuban diplomats spar at United Nations over airstrikes",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/us-and-cuban-diplomats-spar-at-united-nations-over-airstrikes/article71870263.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-30T02:13:13+05:45",
+          "latest_update_npt": "2026-12-30T09:48:00+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "AP News",
+            "The Hindu",
+            "seMissourian"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Anti-war protesters have taken to the streets, and leaders, including some longstanding international partners, rebuked the American President’s actions ahead of the meeting of the Security Council",
+          "related": [
+            {
+              "title": "US and Cuban diplomats spar at United Nations over airstrikes",
+              "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOVUNTQ19BSTlhamJIMTZqVnQtZkR4eTNRUFNLSlpjcWFvS1FRS0JxSGJlQlRvRS1JaFk5eVc5TWRBeWxzNVBkZWNmV2MyUFB3dE9TS3YxLWFHZEhydHdNM1o4VzVnV3VlNjF0bDNjTVcxUkIyWXBtNl84VmhldjEtWFpmeW8ydDdRRHRpVmwzc0kzMzdqRUpqd1F3bmRDZnhM?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:48:00+05:45"
+            },
+            {
+              "title": "US and Cuban diplomats spar at United Nations over airstrike...",
+              "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUUo1NXVEcGRBXy1DcEJadWJpU3J6TzlOVWcyLU5SZV84MWtKZWhJZUV0U0JIZ0FJLUl4ZGtzcGZOUGVZYjZaVjlQc2JDb3hvckl4Um93cGVfYzZKV0w2NnBvYUJxY0VuaHFMRFhwcEQ4czRSQUpOWmd6UVd1ZDBBbE5sYVlYWlVWUnBOLTl6ZHlVdUFrb1hpeW9KajZTVWFGOW5LblF2NjltLUQwUE1oWkZnWVd1cnJsSUJucUc5cUtlVHNSYU9PQ0Nldi14SjRaUGdiTjZ3?oc=5",
+              "outlet": "seMissourian",
+              "tier": 3,
+              "published_npt": "2026-12-30T03:01:52+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-9.txt",
+          "text_chars": 7886,
+          "text_excerpt": "A top Cuban diplomat on Tuesday (December 29, 2026) forcefully rejected claims that his country posed a direct threat to the U.S. homeland, drawing a rebuke at an emergency United Nations meeting from a senior Trump administration official who said: “I will not be lectured.”\nThe verbal sparring unfolded against the backdrop of mounting global criticism of U.S. airstrikes on a naval shipyard in Cuba’s capital, the latest use of force by President Donald Trump aimed at reshaping the Western Hemisphere and asserting American dominance further afield.\nThe attacks have been condemned by some U.S. allies and divided a Republican Party that endured sweeping midterm election losses last month attributed in part to voter fatigue over a monthslong war in Iran.\nIn the face of that pushback, Mr. Trump and his administration have offered multiple justifications for the predawn airstrikes, including that they targeted a missile and drone program that the president claimed, without evidence, posed a “direct threat” to the U.S.\nMike Waltz, the U.S. representative to the U.N., echoed those arguments at an emergency meeting of the U.N. Security Council convened to discuss a response to the attack. The council ended the meeting without taking any action.\nHe told his counterparts that Cuba had stockpiled drone technology that threatened his home state of Florida. He displayed maps, charts and photos that he said supported the U.S. position, including images of what he said were drone boats desig",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-c21f96529dde1f2ad16e755570ea58d3dd835b7fa5ce5938a4304c279ad1d10c"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-10",
+          "rank": 10,
+          "headline": "Four dead after storms in US northeast as West Coast braces for severe weather",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-30T08:13:36+05:45",
+          "latest_update_npt": "2026-12-30T08:13:36+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC News Science and Environment",
+            "BBC News US and Canada",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
+          "related": [
+            {
+              "title": "Four dead after storms in US northeast as West Coast braces for severe weather",
+              "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News US and Canada",
+              "tier": 3,
+              "published_npt": "2026-12-30T08:13:36+05:45"
+            },
+            {
+              "title": "Four dead after storms in US northeast as West Coast braces for severe weather",
+              "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Science and Environment",
+              "tier": 3,
+              "published_npt": "2026-12-30T08:13:36+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-10.txt",
+          "text_chars": 4885,
+          "text_excerpt": "- Published\nAt least four people have died after a powerful nor'easter intensified into a bomb cyclone, pummelling the US East Coast with wind, rain and snow.\nIn Virginia and West Virginia, three people were killed by falling trees. A fourth person died near New York City after a tree fell on a vehicle, causing a crash.\nThe weather left 600,000 temporarily without power - a number that has dropped as the storm weakened through Tuesday - and had millions under adverse weather warnings.\nThe US West Coast was gearing up its own storms, with the National Weather Service (NWS) warning of relentless rain and snow that will impact the region for days - including during celebrations for the new year.\nIn Virginia, one of the worst-hit states, Governor Abigail Spanberger declared a state of emergency over the snowfall, dangerous cold and prolonged power outages.\nNearly 100,000 customers in the state were still without power as of Tuesday night, according to PowerOutage.us. Some parts of Virginia and West Virginia recorded more than 2ft (61cm) of snow, leaving travellers stranded on dangerous roads.\nSeveral major highways in West Virginia shuttered when the storm hit, dumping feet of snow, which led to long traffic delays.\nFifteen counties were under a state of emergency declared by West Virginia Governor Patrick Morrisey on Monday, and the state's National Guard was deployed to assist recovery efforts.\nA highway employee working to clear roads in the state was struck and killed on Tues",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-063d74f0b570ad4a31f585a8abe8dbc738e29313ae79bb63425e78c34ccef09d"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-11",
+          "rank": 11,
+          "headline": "South Korea approves expanded naval mission near Hormuz, drawing Iranian ire",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/news/2026/12/30/asia-pacific/politics/south-korea-navy-hormuz-iran/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2026-12-30T07:21:00+05:45",
+          "latest_update_npt": "2026-12-30T07:21:00+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Lawmakers attached nonbinding conditions calling for the Cheonghae naval unit to stay out of wars and prioritize troop safety.",
+          "related": [
+            {
+              "title": "South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire",
+              "url": "https://www.channelnewsasia.com/east-asia/south-korea-approve-expanded-naval-mission-hormuz-6742151",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-30T05:16:00+05:45"
+            },
+            {
+              "title": "South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWWxBVkNDWXl3STU2UFpXUklxdUNhai1mc3loSlRGeXpNWlVxaGNlV1lDR05IR1Y2MHNJbWhpMS05Zmp5cERiNThXOTRpUTYyd296MjZqUE9nUGlOOEpHWGFzdDFzNHcwMnhPcDJqWXhTYkVzN2xmRDAwRHk0elJjWVZ3TF9HU1VJQWJ5WUx2UW00U0F1eVVaWEFJT2F1YVdNeTFtcTVWZWROZlg0ZWJnelU5Q21wQU16WmdBbHowOA?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T03:33:15+05:45"
+            },
+            {
+              "title": "South Korean parliament approves expanded naval mission near Hormuz, draws Iranian ire",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWWxBVkNDWXl3STU2UFpXUklxdUNhai1mc3loSlRGeXpNWlVxaGNlV1lDR05IR1Y2MHNJbWhpMS05Zmp5cERiNThXOTRpUTYyd296MjZqUE9nUGlOOEpHWGFzdDFzNHcwMnhPcDJqWXhTYkVzN2xmRDAwRHk0elJjWVZ3TF9HU1VJQWJ5WUx2UW00U0F1eVVaWEFJT2F1YVdNeTFtcTVWZWROZlg0ZWJnelU5Q21wQU16WmdBbHowOA?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T03:33:15+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-11.txt",
+          "text_chars": 2920,
+          "text_excerpt": "SEOUL – South Korea’s parliament on Tuesday approved an extension of the deployment of its Cheonghae naval unit and a widening of its area of operations to waters south of Oman, closer to the Strait of Hormuz.\nPassed with 215 votes in favor, 14 against and 5 abstentions among 234 lawmakers present, the move followed months of pressure from U.S. President Donald Trump for Seoul to contribute to the U.S.-Israeli war with Iran, including criticism of what he has called insufficient South Korean support.\n“This is absolutely not a back-door troop deployment, much less a deployment to the Strait of Hormuz,” ruling Democratic Party lawmaker Kim Byung-joo said in presenting the motion, dismissing concerns that the expansion could draw South Korea into the Iran war.\nThe government said in its motion that Iran’s blockade of the strait had diverted coalition forces from anti-piracy operations around Somalia, contributing to a surge in piracy and requiring greater surveillance and mine-response capabilities.\nIran’s Foreign Ministry said South Korea’s move “violates international law and contributes to U.S. belligerency.”\n“Participation in a crisis caused by the U.S.’s unlawful ’war of choice’ cannot be disguised as ’neutral’ under the banner of ’maritime security,’” Foreign Ministry spokesperson Esmaeil Baghaei said on X.\n“The South Korean government will be held responsible for the consequences of this shortsighted decision,” Baghaei said.\nThe Cheonghae unit, based in the Gulf of Aden s",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-12ffc2682688a1569601ee54618f5ccdd494ef0ce2e0b07ef52048a013ce22aa"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-12",
+          "rank": 12,
+          "headline": "Yemen’s Houthis say they attacked energy facilities across Saudi Arabia",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia/article71871095.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-30T05:37:09+05:45",
+          "latest_update_npt": "2026-12-30T05:37:09+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Middle East Eye",
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Fighting between Saudi Arabia and the Houthis has intensified since the ‌Iran-aligned group captured strategic areas along Yemen’s Red ‌Sea ⁠coast in September",
+          "related": [
+            {
+              "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
+              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVUdSSkk2elVkYTRmY29uYjdSQ3ZON0FWdWJ0RFhWRmNpZ0RhODRyVmpla1U0TWNNLWt0R1FpNVBEdml5aWwwcmczTzVySm9oT0V4bXNOQi1qOFR2bXJrR21udnBEY3hMNTJ2YlpIbGY4SGV4LWNwcUZOUmkwVTNiUXVxME5JbTRydjhQQ1prWDNaRmNhNFc3RHMybUlwaVV3Skk5dngwM1RCcHIzZU40dnUzSVhQUlhyNkZ0bWw5N2Y5UQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T05:25:15+05:45"
+            },
+            {
+              "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
+              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVUdSSkk2elVkYTRmY29uYjdSQ3ZON0FWdWJ0RFhWRmNpZ0RhODRyVmpla1U0TWNNLWt0R1FpNVBEdml5aWwwcmczTzVySm9oT0V4bXNOQi1qOFR2bXJrR21udnBEY3hMNTJ2YlpIbGY4SGV4LWNwcUZOUmkwVTNiUXVxME5JbTRydjhQQ1prWDNaRmNhNFc3RHMybUlwaVV3Skk5dngwM1RCcHIzZU40dnUzSVhQUlhyNkZ0bWw5N2Y5UQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T05:25:15+05:45"
+            },
+            {
+              "title": "Yemen's Houthis say they attacked energy facilities across Saudi Arabia",
+              "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemens-houthis-say-they-attacked-energy-facilities-across-saudi-arabia",
+              "outlet": "Middle East Eye",
+              "tier": 3,
+              "published_npt": "2026-12-30T03:04:15+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-12.txt",
+          "text_chars": 2157,
+          "text_excerpt": "Yemen’s Houthis said late on Tuesday (December 29, 2026) they had attacked energy facilities in the southern Saudi regions ‌of Najran and Jazan and an Aramco pumping station east of Yanbu, the kingdom’s key Red Sea oil export hub, warning that all Saudi ports should be evacuated.\nThere was no immediate Saudi ‌confirmation of the Houthi statements.\nFighting between Saudi Arabia and the Houthis has intensified since the ‌Iran-aligned group captured strategic areas along Yemen’s Red ‌Sea coast in September, advancing towards the Bab el-Mandeb Strait on the western side of the Arabian Peninsula.\nRed Sea access is essential for Gulf oil producers as an alternative to the Strait of ‌Hormuz on the other side of the peninsula.\nThe Houthis called for the immediate evacuation of all Saudi ports on the Red Sea, according to ‌a notice issued by the Houthi-run Humanitarian Operations Coordination Centre.\nThe warning covered seven Saudi ports: Jeddah, King Abdullah Port, Yanbu Commercial Port, King Fahd Industrial Port in Yanbu, Rabigh, Jazan and the Port of NEOM.\nThe group also urged ‌international shipping companies to cancel voyages to the Saudi ports, warning that vessels failing to comply could be targeted.\nThe Houthis said the warning was in response to what they described as “Saudi attacks on Yemeni ports and the targeting of civilian commercial vessels ‌at Yemen’s Ras Isa port.”\nThe Saudi-led coalition fighting the Houthis in Yemen has previously said it takes all necessary measure",
+          "extraction_via": "trafilatura",
+          "img_ids": [],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-14",
+          "rank": 14,
+          "headline": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-29T19:37:30+05:45",
+          "latest_update_npt": "2026-12-29T19:37:30+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC News Africa",
+            "BBC News Europe",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "One survivor was recovered after the plane came down on Monday, authorities say.",
+          "related": [
+            {
+              "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
+              "url": "https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Africa",
+              "tier": 3,
+              "published_npt": "2026-12-29T19:37:30+05:45"
+            },
+            {
+              "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
+              "url": "https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Europe",
+              "tier": 3,
+              "published_npt": "2026-12-29T19:37:30+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-14.txt",
+          "text_chars": 4185,
+          "text_excerpt": "- Published\nFour people, including a Ukrainian pilot, have been killed after a plane crashed while approaching an airport in south-eastern Nigeria, authorities say.\nThe aircraft, operated by Nigerian airline XEJet, was flying from the capital, Abuja, to Owerri when it came down on Monday. It was carrying five crew members and was due to pick up passengers in Owerri, according to the Federal Airports Authority of Nigeria (FAAN).\nNigeria's aviation minister said two cabin crew members and a flight engineer were killed alongside the pilot, while the co-pilot was the sole survivor.\nXEJet said it was working closely with aviation authorities and shared its condolences with the families of those who died.\nAn eyewitness near the site of the crash told the BBC that she heard a loud noise and felt the ground shake before seeing flames not far from her home.\n\"I heard a noise like a storm, the earth shook, and I saw fire. The sound was like gunshots. I thought there was a war,\" Antonia Oriaku said.\n\"When I came out, I was shocked. My neighbour said it was a plane crash. I had never seen one before. People began to gather.\"\nAviation Minister Festus Keyamo said the Embraer ERJ-145 aircraft had been cleared to land at 21:53 local time (20:53 GMT) before air traffic controllers lost contact with it.\n\"It was later discovered that it came down at Afiogu Village, near Owerri in Imo state while on approach to the runway,\" Keyamo said in a statement.\nThe cabin crew and flight engineer were women",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-352576fb498eb3c77769dde1612287bab6054c8f1c791a08d4a1e0d25e1d5870"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-15",
+          "rank": 15,
+          "headline": "Hong Kong train station partially closed after bomb squad called in over suspicious luggage",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/east-asia/hong-kong-kowloon-tong-train-station-mtr-suspicious-luggage-bomb-squad-6742521",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-30T11:35:54+05:45",
+          "latest_update_npt": "2026-12-30T11:35:54+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "South China Morning Post"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Images circulating online showed parts of the station cordoned off as bomb disposal officers examined the unattended luggage.",
+          "related": [
+            {
+              "title": "Kowloon Tong station partly closed over suspicious luggage, bomb squad called",
+              "url": "https://www.scmp.com/news/hong-kong/society/article/3379767/kowloon-tong-station-partly-closed-over-suspicious-luggage-bomb-squad-called",
+              "outlet": "South China Morning Post",
+              "tier": 3,
+              "published_npt": "2026-12-30T10:20:38+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-15.txt",
+          "text_chars": 1131,
+          "text_excerpt": "Hong Kong train station partially closed after bomb squad called in over suspicious luggage\nImages circulating online showed parts of the station cordoned off as bomb disposal officers examined the unattended luggage.\nHong Kong's Kowloon Tong MTR station was partially closed on Wednesday (Dec 30) after suspicious luggage was found in the concourse, with bomb disposal officers called to the scene.\nThe Hong Kong Police Force said it received a report about the unattended item at around 11.35am, local media reported.\nAt least three exits were temporarily closed, with commuters advised to use alternative exits, the South China Morning Post reported.\nImages circulating online showed parts of the station cordoned off as bomb disposal officers examined the unattended luggage.\nAccording to local news outlet Sing Tao Headline, officers from the Explosive Ordnance Disposal Bureau used a bomb disposal robot to carry out a controlled detonation. A loud noise was reportedly heard, and fragments were seen flying.\nAt around 1pm, MTR cleaning staff were allowed to clear the debris.\nThis is a developing story. Refresh for updates.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-724229ea99b40a33962e4b17393c7ccd55bcb93ff8aead2ffbbcfe3739974520"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-16",
+          "rank": 16,
+          "headline": "North Korea's Kim calls US strike on Cuba 'barbaric' but he has 'good feelings' toward Trump",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-condemns-us-cuba-strike-trump-good-feelings-6742111",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-30T07:43:00+05:45",
+          "latest_update_npt": "2026-12-30T11:10:21+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Kim Jong Un condemned US strikes on Cuba as a breach of sovereignty, but said North Korea can still “get along well” with Washington if hostility ends.",
+          "related": [
+            {
+              "title": "North Korea's Kim calls US Cuba strike 'barbaric' despite 'good feelings' for Trump",
+              "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWnptMDFja1FrNzBCRVdka2RWMi1MdV9udU03bUctcWw5amFSTEE3NXp1SUJ4RG9yXzRPRXhmSE1iWGF0REN1Nl9XQ2l5TEJPZEpwV2hfOThRdnI2bnNTWElNTmxidW5ZWWVTNTNGRkVHTE1aX3JlS0I5eWdlVEZXTm9FaUp0ODZrTGhWVTEzZGVvT3RfekljMVNibER5dzVWalppSkdYN3MxdkdyeEpJQ2N3eTRBX1VaS1dwa2NjenZDQmlMXzBFdnVLMA?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T11:10:21+05:45"
+            },
+            {
+              "title": "North Korea's Kim calls US strike on Cuba 'barbaric' but he has 'good feelings' toward Trump",
+              "url": "https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-condemns-us-cuba-strike-trump-good-feelings-6742111",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-30T07:43:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-16.txt",
+          "text_chars": 4962,
+          "text_excerpt": "North Korea's Kim calls US strike on Cuba 'barbaric' but he has 'good feelings' toward Trump\nKim Jong Un condemned US strikes on Cuba as a breach of sovereignty, but said North Korea can still “get along well” with Washington if hostility ends.\nSEOUL: North Korean leader Kim Jong Un said on Tuesday (Dec 29) the US military strike on Cuba was \"barbaric\" but also said he retained \"good feelings\" towards US President Donald Trump, state media reported on Wednesday.\n\"The United States once again crossed the line in international relations that it should not,\" he said in a speech to the Supreme People's Assembly. \"The aggressive and barbaric violation of sovereignty by the United States can never be tolerated on any grounds.\n\"If the United States respects our state's present status as stipulated in the Constitution and withdraws its hostile policy toward the DPRK, there is no reason why we cannot get along well with it,\" he said, referring to North Korea by its formal name, the Democratic People's Republic of Korea.\n\"Trump has mentioned our country's possession of nuclear weapons several times and expressed the view that it was a good thing for the United States to maintain good relations with a country that has considerable nuclear capabilities,\" Kim said.\n\"I also agree that it is not a bad thing for two countries with dangerous and tremendous capabilities to make efforts to avoid confrontation and showdown and for their top leaders to maintain good relations,\" he said.\nTrump sai",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-6e4e10f83a8faee970d99ef1a8a87c9e186b575c910a0c1c2d465d52d8aa1397"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-17",
+          "rank": 17,
+          "headline": "Nigeria: Tinubu Acknowledges Nigeria Borrowed More Under His Administration, Pledges to Reduce Debt in 2027",
+          "lang": "en",
+          "url": "https://allafrica.com/stories/202612300069.html",
+          "outlet": "AllAfrica",
+          "tier": 3,
+          "published_npt": "2026-12-30T10:59:36+05:45",
+          "latest_update_npt": "2026-12-30T10:59:36+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AllAfrica",
+            "Premium Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "[Premium Times] \"As of June 2026, total public debt stood at one hundred and sixty-six point seven nine trillion naira, about thirty five point five per cent of GDP. In dollar terms, it has risen by less than ten billion US dollars since I assumed office in May 2023.\"",
+          "related": [
+            {
+              "title": "Tinubu acknowledges Nigeria borrowed more under his administration, pledges to reduce debt in 2027",
+              "url": "https://www.premiumtimesng.com/news/headlines/935560-tinubu-acknowledges-nigeria-borrowed-more-under-his-administration-pledges-to-reduce-debt-in-2027.html",
+              "outlet": "Premium Times",
+              "tier": 3,
+              "published_npt": "2026-12-30T01:46:46+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-17.txt",
+          "text_chars": 4772,
+          "text_excerpt": "\"As of June 2026, total public debt stood at one hundred and sixty-six point seven nine trillion naira, about thirty five point five per cent of GDP. In dollar terms, it has risen by less than ten billion US dollars since I assumed office in May 2023.\"\nPresident Bola Tinubu has acknowledged that Nigeria's public debt has increased since he assumed office in May 2023, but pledged to reduce the country's debt burden in 2027.\nThe president, however, noted that the country's debt-to-GDP ratio remains moderate despite the increased borrowing requests his administration has consistently submitted to the National Assembly for approval.\nHe stated this in his address while presenting the 2027 budget proposal to a joint session of the National Assembly on Tuesday.\nKeep up with the latest headlines on WhatsApp | LinkedIn\nMr Tinubu said Nigeria's total public debt stood at ₦166.79 trillion as of June 2026, representing about 35.5 per cent of the country's Gross Domestic Product (GDP). He added that, in dollar terms, the debt had increased by less than $10 billion since he assumed office.\n\"Distinguished Senators and Honourable Members, I understand Nigerians' legitimate concerns about public borrowing.\n\"As of June 2026, total public debt stood at one hundred and sixty-six point seven nine trillion naira, about thirty five point five per cent of GDP. In dollar terms, it has risen by less than ten billion US dollars since I assumed office in May 2023,\" he said.\nMr Tinubu maintained that alt",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-5e45ae719ab8cfb07e2618640f801370c96457a182f76e4b29b4022f3b2bfadb"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-18",
+          "rank": 18,
+          "headline": "2 Taiwanese military jets catch fire after colliding on the ground at Tucson International Airport",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/two-military-jets-catch-fire-after-colliding-on-ground-at-tucson-international-airport/article71871099.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-30T10:22:22+05:45",
+          "latest_update_npt": "2026-12-30T10:22:22+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AP News",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Taiwan's air force said on December 30 that no personnel were injured and the two planes were undergoing standard training exercises when the incident occurred.",
+          "related": [
+            {
+              "title": "2 Taiwanese military jets catch fire after colliding on the ground at Tucson International Airport",
+              "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPLXNXNnExSTVLejA2NFNpaHFiTF84ZkZOdVY5b2Z3UktaRll1WHYxampHaGI2UVRhLUw4czFUTDlzRXZFUGFBa0RYYXV0OWRYZTdYblFzVmFtdkwyQ1lhRUpvWTlRQWExZ09fTXdTakVLS0NBcTJ6emthaFZPZ3A4UTlVZmlYdGJwTVRUU2xOcVl1TEFYZE5lOTl4Rlo?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:54:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-18.txt",
+          "text_chars": 1449,
+          "text_excerpt": "Two F-16 jets belonging to Taiwan's air force collided on the ground on Tuesday (December 29, 2026) at Tucson International Airport, causing fires on both aircraft but no injuries. The Federal Aviation Administration said the collision occurred after an air traffic controller instructed an F-16 to stop while it was taxiing.\nIt was then that the plane was rear-ended by another F-16.\nTaiwan's air force said on Wednesday (December 30, 2026) that no personnel were injured and the two planes were undergoing standard training exercises when the incident occurred. It said that the cause of the collision was under investigation by the U.S. side.\nTaiwan purchased its fleet of F-16 jets from the U.S. and is currently awaiting the full delivery of an order for 66 F-16V jets, a later generation. The pilots receive training on the jets in the U.S.\nEmergency personnel at the airport extinguished the fires.\nThe Arizona National Guard said both jets were assigned to the 162nd Wing, a pilot training unit.\nPublished - December 30, 2026 05:25 am IST\nYou are logged in\nLoading...\nYou don’t have any Active Subscription.\nSubscribe now\nSubscribed with another email? Logout and Login with that one.\nYour active subscription(s)\nAccount subscription benefits alongside Premium Stories, Editorials, Opinions and more. Unlock these with Subscription\nProducts you've access to\nAdditional Subscription Benefits\nAccount Settings\nNeed help with your subscription?",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-9effd64b97f6d286cd371c5ee0029221d6eccf6a7029e4f267cfc758d40206c1"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-19",
+          "rank": 19,
+          "headline": "China holds naval, air patrols around disputed Scarborough Shoal",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/china-holds-naval-air-patrols-around-disputed-scarborough-shoal/article71871271.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-30T10:05:06+05:45",
+          "latest_update_npt": "2026-12-30T10:05:06+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "\"Such patrols are aimed at further ⁠enhancing control and management over relevant waters ‌and airspace, and serve as an effective countermeasure against all sorts of illegitimate and provocative acts,\" ‌the Southern Command ​said on Wechat",
+          "related": [
+            {
+              "title": "China holds naval, air patrols around disputed Scarborough Shoal",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHVULXVob2RxczYwV25XLXJfQVFOek1QLWU1b3YxenJ0MENJbV9IeDRlVnMxQmx6MWNMNFNiSlVVQU5UY2Q0RXdqZmR0LXJXYjd2SW5zNmgwenRyd0NUVnB1SmFxajBpWXpkSTBYN1BuY00wVWlQSlFJWExPYmlXZ2FnaTFKdDdIUTJYMXFvZkRCcWwxbG9lcTRaRmthTVhHRXVnUThEdDVITjR1SUFTUg?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T08:08:10+05:45"
+            },
+            {
+              "title": "China holds naval, air patrols around disputed Scarborough Shoal",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMHVULXVob2RxczYwV25XLXJfQVFOek1QLWU1b3YxenJ0MENJbV9IeDRlVnMxQmx6MWNMNFNiSlVVQU5UY2Q0RXdqZmR0LXJXYjd2SW5zNmgwenRyd0NUVnB1SmFxajBpWXpkSTBYN1BuY00wVWlQSlFJWExPYmlXZ2FnaTFKdDdIUTJYMXFvZkRCcWwxbG9lcTRaRmthTVhHRXVnUThEdDVITjR1SUFTUg?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T08:08:10+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-19.txt",
+          "text_chars": 1189,
+          "text_excerpt": "China conducted naval and air patrols ‌around the Scarborough Shoal in the South China Sea on Wednesday (December 30, 2026), its Southern Theater ‌Command said on social media.\nScarborough, ‌which China ‌calls \"Huangyan Dao\", is one of Asia's most highly disputed maritime sites, where some diplomats and ‌analysts fear long-running frictions and confrontations over the atoll could degenerate ‌into armed conflict.\n\"Such patrols are aimed at further enhancing control and management over relevant waters ‌and airspace, and serve as an effective countermeasure against all sorts of illegitimate and provocative acts,\" ‌the Southern Command said on Wechat.\nThe Philippine embassy in Beijing did not immediately respond to a request for comment.\nPublished - December 30, 2026 09:50 am IST\nYou are logged in\nLoading...\nYou don’t have any Active Subscription.\nSubscribe now\nSubscribed with another email? Logout and Login with that one.\nYour active subscription(s)\nAccount subscription benefits alongside Premium Stories, Editorials, Opinions and more. Unlock these with Subscription\nProducts you've access to\nAdditional Subscription Benefits\nAccount Settings\nNeed help with your subscription?",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-49001ff0fe35933edbdfa3bb0067af0f49dad5e7c909509f198a302921c262c5"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-20",
+          "rank": 20,
+          "headline": "Las Cruces rally calls for U.S. hands off Cuba, urges end to sanctions and embargo",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPLWhqaHZrVlpJS1ladHpVbm9jMWR3ZjJnWmtDQXp0MkpNRFlXMDNESFVQb2tkeUMwQm56Q2JGbVpmZEd3R1FPMDN4TE1Tb1RxMG9SZUZ1NndlSERjREdEUGNvTUxhMUlfV1hIeWtsTXdRUjBmYy1WMVJBUGY0TmljcFVtYnhpMW1DbWJXaTl6V29TR2xkZU5FUzd1X2dfdF9XTjJSQXptV2Qxc2hSamtiT0ltUDN3WENxbHY3QkdvZDllb2NY?oc=5",
+          "outlet": "KDBC",
+          "tier": 3,
+          "published_npt": "2026-12-30T09:49:57+05:45",
+          "latest_update_npt": "2026-12-30T09:49:57+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "KDBC",
+            "KFOX"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Las Cruces rally calls for U.S. hands off Cuba, urges end to sanctions and embargo KDBC",
+          "related": [
+            {
+              "title": "Las Cruces rally calls for U.S. hands off Cuba, urges end to sanctions and embargo",
+              "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOS1NYOFgyQm53YjhCTzJLRTRST0tOaXRKU1VaMjlWVWZadmhFWXFsTmNJY05RSWVzMjBLSG1rYnpmSGhZbjc1eUhmc04zaS1xRnYwMHMxZDdyWFRhOVZ0ZUhIVUcyNmxzRTNwRHB5VzZhS2ZrR3FwSXBidXhJN1RpVEQyVFBlaU1nSDNiaElQOVFVelc3V0MyVGIxOHhBRE5Qd0JuLUhpRWNkbGh2NHZFZktB?oc=5",
+              "outlet": "KDBC",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:49:20+05:45"
+            },
+            {
+              "title": "Las Cruces rally calls for U.S. hands off Cuba, urges end to sanctions and embargo",
+              "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZVFGWHhfaktUYXI0amgxWlQycXd5MHVCajhxaGkwNHRWcXVYTWFXTTROMG0yNm1RNWtJM3BJN2JpQmtCVEpWcXlhWVcwTVlHWWRfZ1I5aC1MdEpkYTJVZXVnZkxXLUhEWEctQVFaNHZDaWwzSkQ5RzRsTVdWbGl6dnk1U1AxU1FLLWpkYXNXNjdrWmRSSjNITDN4a2VpYmlZSHdVdXlJSldrNzZVRlE?oc=5",
+              "outlet": "KFOX",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:47:09+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Las Cruces rally calls for U.S. hands off Cuba, urges end to sanctions and embargo KDBC",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-21",
+          "rank": 21,
+          "headline": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/business/musk-altman-among-ai-bosses-face-us-congress-democrats-seek-regulation-6741771",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-29T22:01:00+05:45",
+          "latest_update_npt": "2026-12-30T09:45:51+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "",
+          "related": [
+            {
+              "title": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation",
+              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:45:51+05:45"
+            },
+            {
+              "title": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation",
+              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTEd1ZGJyaTBFdUxJMlFyZVBPWE9SNDAxWTAtbHlmdXF0X1FXVE5ZT0VDRllQS2FzXzRGMnFzYmpIdENnazlUSzFJdTg4NW1PQW0wRmNxWm5BaDZNa0tlYTNLQ3dUVVpWZ1JPbmpOMFpGQ0laNkVsc3RLbTRmN0FIbjhzY1lUZlZrOW9Dd3BKRWk0a3RUYnVTaDRjYjdNUDMtUzZYVXBkR3Y?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:45:51+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-21.txt",
+          "text_chars": 4587,
+          "text_excerpt": "Elon Musk, Sam Altman and Dario Amodei are among the CEOs of leading US AI companies who will testify before Congress on Feb 9, in an early test of how aggressively the incoming Democratic majority intends to regulate the industry.\nAlphabet's Sundar Pichai and Meta's Mark Zuckerberg will also testify before the House Energy and Commerce Committee, incoming chairman Frank Pallone Jr said on Tuesday. The hearing will be among the first held by the new Congress.\nDemocrats swept November's midterm elections after campaigning heavily on tighter AI regulation, setting the stage for increased scrutiny of an industry that has faced relatively little federal oversight.\nCongress has so far largely left the fast-moving industry unregulated, while US President Donald Trump has favored a light-touch approach and opposed state-level AI laws.\n\"The American people want Congress to establish rules of the road for AI, and we are ready to deliver strong, enforceable guardrails,\" said Pallone, a New Jersey Democrat.\nSeparately on Tuesday, incoming Senate Health, Education, Labor and Pensions Committee Chairman Bernie Sanders said he would invite the five executives, along with Microsoft CEO Satya Nadella, to testify about AI's potential risks to jobs, public health and society.\nSanders, an independent senator from Vermont, warned in a letter to the executives that unchecked AI could destroy millions of jobs, undermine privacy and potentially threaten humanity's existence.\nMeta declined to commen",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-a033ad6b47e017e66f4dfa5d05bdf9a559bbdbd8166128fdf3cdbb9189da3aaf"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-22",
+          "rank": 22,
+          "headline": "Who’s who among Cuba’s most powerful figures",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/world/cuba-powerful-figures-us-military-strike-castro-brothers-son-grandson-diaz-canel-6742416",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-30T09:37:00+05:45",
+          "latest_update_npt": "2026-12-30T09:37:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "US strikes on Cuba have put the spotlight on the island's political elite, from members of the Castro family to those who oversee its security forces and economy.",
+          "related": [
+            {
+              "title": "Who's who among Cuba's most powerful figures",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdkctWmhiNWs0SVJvamI4SzlFRUV4cFlXc3dxN0NFVnlLY3pPdnp3RVNKM3lWVFZKckw5YmF1YU9NLUpEWEp3MDhfV3JhYzJpcDRManBybXdhY0M0Yzl2VHNEOHNSNHhsdGhFN3F2MG5PR0J2SkZUemh2cmRqUHJXYnBISG1JSl9rSDlBUldkNl8tNWJoUGNvXw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T06:55:58+05:45"
+            },
+            {
+              "title": "Who's who among Cuba's most powerful figures",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdkctWmhiNWs0SVJvamI4SzlFRUV4cFlXc3dxN0NFVnlLY3pPdnp3RVNKM3lWVFZKckw5YmF1YU9NLUpEWEp3MDhfV3JhYzJpcDRManBybXdhY0M0Yzl2VHNEOHNSNHhsdGhFN3F2MG5PR0J2SkZUemh2cmRqUHJXYnBISG1JSl9rSDlBUldkNl8tNWJoUGNvXw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T06:55:58+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-22.txt",
+          "text_chars": 5135,
+          "text_excerpt": "Who’s who among Cuba’s most powerful figures\nUS strikes on Cuba have put the spotlight on the island's political elite, from members of the Castro family to those who oversee its security forces and economy.\nUS strikes on Cuban military facilities on Monday (Dec 28) marked a dramatic escalation of Washington's campaign against the Communist-run island, whose leaders have vowed to defend the country despite mounting economic pressure.\nThe Trump administration has openly pushed for political change in Cuba, including potentially ousting its leadership, but has not named possible successors.\nHere are some of Cuba's key players:\nRAUL CASTRO\nCuba's 95-year-old former leader succeeded his brother Fidel Castro as president in 2008. A commander in the 1959 guerrilla war that toppled a US-backed dictator and Cuba's long-time defence minister, he stepped down from the presidency in 2018.\nIn May, the US charged Castro with murder over the 1996 shooting of two airplanes operated by a group of Cuban exiles that were flying from Florida toward northern Havana.\nHe is retired, but he and his family have continued to wield political influence, analysts and government officials say. He retains the military rank of army general.\nRAUL GUILLERMO RODRIGUEZ CASTRO\nCastro's grandson is widely seen as one of his grandfather's closest confidants and has served as one of his bodyguards, sometimes dressed in the military uniform of the Interior Ministry. He holds no formal government office.\nIn July, as",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-c7ca9a17201bcaf15e0c7f0542410f7e95f30f4c5c8b154f7efd386f5e95e0a0"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-23",
+          "rank": 23,
+          "headline": "Google says cutting-edge AI code stolen in Christmas hack",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-30T09:28:45+05:45",
+          "latest_update_npt": "2026-12-30T09:28:45+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "BBC Business",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
+          "related": [
+            {
+              "title": "Google says cutting-edge AI code stolen in Christmas hack",
+              "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC Business",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:28:45+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-23.txt",
+          "text_chars": 4137,
+          "text_excerpt": "- Published\nGoogle said on Tuesday that hackers have stolen copies of the code behind two of its cutting-edge artificial intelligence (AI) models after a cyber-security breach over Christmas.\nThe tech giant says a hacker broke into a testing platform to obtain the codes of one of its latest AI systems called Gemini 4 Hydrogen and its most advanced model Gemini 4 Carbon.\nGoogle says it is working with the Federal Bureau of Investigation (FBI) to \"investigate the incident and identify the attacker\". The FBI declined to comment.\nThe latest breach adds to a recent wave of cyber-attacks around the world that have been linked to the rise of sophisticated new AI systems that can carry out huge hacking campaigns.\nThe firm experienced a \"cyber intrusion\" on 24 and 25 December into a digital testing environment hosting its Gemini models, Google's Vice President of Security Engineering Heather Adkins and Google Cloud's information security chief Chris Betz said in a blog post.\nThe attacker exploited a vulnerability involving an employee's credential - such as a password - to obtain copies of Gemini 4 Hydrogen and Carbon code, according to the post.\nThe two models were released in November, though the codes were kept secret by Google, which is part of technology group Alphabet.\nThey specialise in carrying out autonomous tasks on behalf of users, with Carbon the more advanced of the two.\nThe incident is believed to be the first publicly disclosed attack where code has been stolen from a m",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-501dbd24aa7f5d415b87f11aa03ebc30c24f0c83c4613a188bdcd2a84d5aa7e0"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-24",
+          "rank": 24,
+          "headline": "U.S. Marine Landing Troops Use Small Drones To Hit Harder In Raids",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPYm42V2U5S1RFQXpBcm91MjNzUTZwUEg1My1pN1BWYU5sM2hnTEpOOGQtcGhMNk02bFg4Y3QxYkxhem9KVV9XaVUzSFVRWEpJdF94RFdhaFlDbmdxZXhNQnp5Y3RGdW9EVUk3LUdpVGVKOVhxNnhsWjYyNzV4cDhzX1NUODhFNDFCQXNJN01jOEpaZVpuS1dyRzJadlhFY1BKN044UjZqSEVLaV8yZkhCRXhyazR3bFBnTUdCN3lqS2JaMkhmNkE?oc=5",
+          "outlet": "Forbes",
+          "tier": 3,
+          "published_npt": "2026-12-30T09:10:27+05:45",
+          "latest_update_npt": "2026-12-30T09:10:27+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Forbes",
+            "Yahoo News Singapore"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "U.S. Marine Landing Troops Use Small Drones To Hit Harder In Raids Forbes",
+          "related": [
+            {
+              "title": "U.S. Marine Landing Troops Use Small Drones To Hit Harder In Raids",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5NWnpnaENLY0VFb1pHcklYT2lqbEpkZXh4T2V5eGI4Y1E1amJaU19JdTE4Q3NlWV9aQjZDUG90ajA0TWFqdTdBMDVWTjMzLThvVXZPVExuaFk0MHdVc1N0Ulp5aFZpREN1VjBDZEpfa2xvdUFjdkhLNzh3?oc=5",
+              "outlet": "Yahoo News Singapore",
+              "tier": 3,
+              "published_npt": "2026-12-30T09:10:00+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "U.S. Marine Landing Troops Use Small Drones To Hit Harder In Raids Forbes",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-25",
+          "rank": 25,
+          "headline": "From Monroe to Donroe: Trump revives an old U.S. doctrine",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/news/2026/12/30/world/politics/monroe-donroe-trump-us-doctrine/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2026-12-30T09:04:00+05:45",
+          "latest_update_npt": "2026-12-30T09:04:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The U.S. president's strikes on Cuba have brought renewed attention to his vision of American dominance in the Western Hemisphere.",
+          "related": [
+            {
+              "title": "From Monroe to Donroe: Trump revives an old US doctrine",
+              "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcDhMYXdvV3ZRVzFwUHZuZ3h2ZF93TzNPUkRCMWFSSFNtRUR0N1ZOUExfeHI4em1iNmxYNnh0Vy1GclBoZVA3cWI4RkxSWWpCSzFFMHF0UnF0Y0pkU1NUUFBMazdnTTRXUDJhaEJjQVQyYnlnYXZpd0UwcmdURDV2OFd2ZHB6bGY3bWhULWhCMDczRmlZTXpEaUlGX3FGdw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T03:15:59+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-25.txt",
+          "text_chars": 849,
+          "text_excerpt": "U.S. President Donald Trump’s strikes on Cuba have brought renewed attention to his vision of American dominance in the Western Hemisphere, which he has dubbed the “Donroe Doctrine,” a play on his first name and a 200-year-old U.S. foreign policy principle.\nHere is what Trump’s doctrine means, how he is putting it into practice and how it compares with earlier assertions of U.S. power in the Americas.\nU.S. President James Monroe proclaimed the doctrine in 1823. Buried in a routine annual message to Congress, it warned European powers against further colonization or interference in the Americas, where several countries had recently won independence.\nWith your current subscription plan you can comment on stories. However, before writing your first comment, please create a display name in the Profile section of your subscriber account page.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-4bdfab18d6fbd0ca5a9502d116b3a2d884e9a8b53ee2c21aa798b59916c1580f"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-26",
+          "rank": 26,
+          "headline": "North Korea stole record US$7 billion in cryptocurrency in 2026: Seoul",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/east-asia/north-korea-stole-record-us7-billion-in-cryptocurrency-in-2026-seoul-6740896",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-30T08:34:00+05:45",
+          "latest_update_npt": "2026-12-30T08:34:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "",
+          "related": [
+            {
+              "title": "North Korea stole record US$7 billion in cryptocurrency in 2026: Seoul",
+              "url": "https://www.channelnewsasia.com/east-asia/north-korea-stole-record-us7-billion-in-cryptocurrency-in-2026-seoul-6740896",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-30T08:34:00+05:45"
+            },
+            {
+              "title": "North Korea stole record $7 billion in cryptocurrency in 2026: Seoul",
+              "url": "https://www.thehindu.com/news/international/north-korea-stole-record-7-billion-in-cryptocurrency-in-2026-seoul/article71871154.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2026-12-30T08:06:46+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-26.txt",
+          "text_chars": 3540,
+          "text_excerpt": "SEOUL: North Korea stole a record US$7 billion in cryptocurrency from overseas virtual asset firms, including Binance, Seoul's spy agency said.\nThe amount, equivalent to 9.3 trillion won, marks North Korea's \"highest-ever cryptocurrency haul,\" it said in a statement released on Tuesday (Dec 29).\nThe announcement comes after Binance released in November a detailed investigation into a US$6 billion hack of its cryptocurrency platform.\nThe attack, carried out over about four hours on Oct 29, was attributed by the US Federal Bureau of Investigation (FBI) to North Korea-affiliated hackers.\nNorth Korea has, separate from the Binance hack, \"aggressively (targeted) individuals in the cryptocurrency and Web3 sectors through deceptive social engineering tactics\", the FBI said.\nPyongyang has denied the allegations, with the powerful sister of leader Kim Jong Un calling the claim \"absurd rhetoric\".\n\"We do not regard the 'Binance' hacking incident as any accidental and sudden case or isolated private scheme, but as an extension of Washington's invariable hostile policy toward (North Korea),\" Kim Yo Jong said last month.\n\"Clearly, the US malicious attempt to get a political and strategic profit by abusing the case is producing a political side effect.\"\nSeoul's spy agency said in its Tuesday report that North Korea \"has been found to consistently exploit hacking as a key method to circumvent international sanctions and secure foreign currency\".\nThe agency said it is understood that the \"inc",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-f19bce9ba48b733270b273f68bd86d1109267929b8b9b52c61b476670e8bac28"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-27",
+          "rank": 27,
+          "headline": "Two Arizona Air National Guard fighter jets collide on Tucson tarmac",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/world/two-arizona-air-national-guard-fighter-jets-collide-tucson-tarmac-6742146",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-30T08:17:59+05:45",
+          "latest_update_npt": "2026-12-30T08:17:59+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "",
+          "related": [
+            {
+              "title": "Two Arizona Air National Guard fighter jets collide on Tucson tarmac",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUVFFQndlUXdrenNRcEtrSWtrS1RTTzR6T0dJeWNTX0NiWWFZNWQyVlUwZEVXM1BRX1NPUENDNkkyNHJOWnpIN01xcUVJYUtLTEo4NnlkbGl5ZUdROU9nMHNCeFBxTUxLdjB0V2dXdm9sT2hNNnNySTBIWlJKSVc4X2JRQlVQUUFaZHNCZnZ1SGxsMmQwREpYZ0tVR2p1QkhPWGJ0YVJPT05zcExSVzdvV0xZbFM?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T04:26:01+05:45"
+            },
+            {
+              "title": "Two Arizona Air National Guard fighter jets collide on Tucson tarmac",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUVFFQndlUXdrenNRcEtrSWtrS1RTTzR6T0dJeWNTX0NiWWFZNWQyVlUwZEVXM1BRX1NPUENDNkkyNHJOWnpIN01xcUVJYUtLTEo4NnlkbGl5ZUdROU9nMHNCeFBxTUxLdjB0V2dXdm9sT2hNNnNySTBIWlJKSVc4X2JRQlVQUUFaZHNCZnZ1SGxsMmQwREpYZ0tVR2p1QkhPWGJ0YVJPT05zcExSVzdvV0xZbFM?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T04:26:01+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-27.txt",
+          "text_chars": 1179,
+          "text_excerpt": "Two F-16 fighter jets collided on the taxiway at Tucson International Airport in Arizona on Tuesday (Dec 29), but both pilots escaped with no apparent injuries, a US Air Force spokesperson said.\nEmergency crews extinguished fires following the collision, local news station KVOA reported. Unverified images on social media show two F-16s on the airport's tarmac coated in what appears to be firefighting foam.\nThe jets are part of the 162nd Wing, a unit of the Arizona Air National Guard based at Morris Air National Guard Base, which is connected to the Tucson airport.\n\"An air traffic controller instructed the lead F-16 to stop for another aircraft and the trailing F-16 struck its tail,\" said the Federal Aviation Administration, which is investigating the incident and expects to publish a preliminary accident report as early as Wednesday.\nThe pilots are undergoing further medical evaluation, the Air Force spokesperson said.\nAfter the incident, Southwest Airlines warned that flights to and from Tucson International Airport could face delays or cancellations. The airline advised customers to avoid the airport until further notice and said it was monitoring operations.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-8711b2774c34bb85283640f27a584d5bbc611e38b29b768793a118093d1efa2d"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-28",
+          "rank": 28,
+          "headline": "Mexico would consider refuge for Cuban officials, sources say",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/mexico-would-consider-refuge-for-cuban-officials-sources-say/article71871132.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-30T08:17:56+05:45",
+          "latest_update_npt": "2026-12-30T08:17:56+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "A Mexican ​government official pointed to the ‌country's longstanding diplomacy with Cuba and said Mexico \"has always offered asylum to anyone who requests it\"",
+          "related": [
+            {
+              "title": "Mexico would consider refuge for Cuban officials, sources say",
+              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObHdhZzdDcVlpQVltUF92cDBkNzYteF9rWkZrc1VIZUlWMVl6MkE2OGxBRzN6RmZYWjE4MFczb1hMN1hJcEZYZ3duaTRTQlh1NU5WejNfZkF6WXFGeVhWa3pWaGRRWWs4bHNVYVpuU011RGdpLUJBa2Uwell6dnRxcmw4cWtjVVlvQVVmU0t1QWk5TEhkREZoZ2RFSUcwOXRMdU95Z3ZxNHlaQVE?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T06:19:51+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-28.txt",
+          "text_chars": 3080,
+          "text_excerpt": "Mexico would be open to offering refuge to Cuban officials if it would help resolve the crisis following U.S. military strikes on the island, Mexican government sources said, although no such requests have come yet.\nTwo officials in President Claudia Sheinbaum's administration, ‌who spoke on the condition of anonymity, said Mexico would consider receiving Cuban officials seeking refuge as part of efforts to reach ‌a peaceful resolution.\nHowever, the two government sources said any such arrangement would ‌depend on an understanding with Washington, underscoring Mexico's balancing act between longstanding ties with Cuba and a delicate relationship with the U.S., its largest trading partner. Neither official was aware of any discussions with Cuban officials about a possible refuge arrangement.\nA third Mexican government official pointed to the ‌country's longstanding diplomacy with Cuba and said Mexico \"has always offered asylum to anyone who requests it.\"\nThe U.S. strikes followed a year-long campaign of economic pressure on Cuba aimed at dislodging its communist leadership and installing a government more ‌aligned with Washington.\nMexico has maintained close relations with communist-run Cuba for decades, dating back to the revolution led by Fidel Castro, who spent time in exile in Mexico before launching his successful campaign to overthrow Cuban autocrat Fulgencio Batista in 1959.\nMexico was the most notable Latin American country to maintain diplomatic relations with Havana ",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-13a3a1ea7996c5328bc6da847f768f2cc58d08399b5df97923a10caed9b32a8d"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-29",
+          "rank": 29,
+          "headline": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-30T07:52:07+05:45",
+          "latest_update_npt": "2026-12-30T07:52:07+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "BBC News Asia",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The Dalai Lama publicly recognised the child as the latest in the Bogd lineage in 2023.",
+          "related": [
+            {
+              "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+              "url": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Asia",
+              "tier": 3,
+              "published_npt": "2026-12-30T07:52:07+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-29.txt",
+          "text_chars": 3421,
+          "text_excerpt": "- Published\nAn 11-year-old US-born boy has become the highest-ranking Buddhist leader in Mongolia, after a ceremony at a monastery in the capital, Ulaanbaatar.\nHe was enthroned on Tuesday as the 10th reincarnation of Jebtsundamba Khutuktu, a major Tibetan Buddhist figure widely known as the Bogd in Mongolia - a country where Tibetan Buddhism is the dominant religion.\nThe Dalai Lama, the spiritual leader of Tibetan Buddhists, publicly recognised the child as the latest in the Bogd lineage in 2023.\nThe recognition angered China, which governs Tibet and has long denounced the political legitimacy of the exiled Dalai Lama, whom Beijing regards as a dangerous separatist.\nThe Dalai Lama confirmed last year that his own successor would be appointed by the trust he founded, setting up an inevitable showdown with Beijing, which has long claimed that the next Dalai Lama would be from inside China and must be approved by the government.\nNow, the recognition of such a key figure in Tibetan Buddhism outside of China is another challenge to Beijing's quest to control the succession plans of the religion's highest spiritual leader.\nIn a warning on Tuesday, Beijing urged Mongolia to respect China's position and \"resist interference\".\nThe boy, who was born in May 2015 and has been publicly identified only as A. Altannar, is one of twin boys born in the United States to a prominent Mongolian family.\nHe was first recognised as the 10th Bogd by the Dalai Lama during a visit to Mongolia in 2016, ",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-c643fd545adb918e0a548426f1a94ac432e09b15955c0922a8626de704afcd47"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-30",
+          "rank": 30,
+          "headline": "Finland shoots down nuclear-capable Russian missile in first since WWII amid Putin warning",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQYnVoVkRBbGVjc2h4Smd4TkprcjdwVHZhc3ItVEVHTmVZQnlpc0UtUUltaVpMVHBYQmJacEdFa3JheFFodlMyV3N2bmhTRm9ZUUxDeHpVRG1UYkxxb2pMdkRGcXRCUDV1VXE3UU56dGpuUXpHUlpWZld2VGFOcFlzbFdXUkJoTF9VVzRfZDFmRWI2Rnl3cWRVNHl4Z2x5NTRLZzNtcWVtUXRJOU42UkhBVmFBdUZGLWVLNllpNUJqZjkySVNaNUNr?oc=5",
+          "outlet": "WFIW",
+          "tier": 3,
+          "published_npt": "2026-12-30T07:48:48+05:45",
+          "latest_update_npt": "2026-12-30T07:48:48+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Fox News",
+            "WFIW"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Finland shoots down nuclear-capable Russian missile in first since WWII amid Putin warning WFIW",
+          "related": [
+            {
+              "title": "Finland shoots down nuclear-capable Russian missile in first since WWII amid Putin warning",
+              "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSzkzdlRjZUl3ci01d1R1di1fWEhITzBhNFRLZElRakZteFpmekJwYU1tdW0tZzZuc2R1ZDF4N3NvS1JwVFJlbkN5bE9sQko2eldqQ3R0bjU0T0Q3VEhxNWV4YXp2cVBuMVVsQThvdG9EV3doNmctbW40VVZkUlIyVjRkSlVOQ1JKSzIzRm82eHVoOHd2SWdIT0h5ZllLdHNrckRJ0gGoAUFVX3lxTFBKUW1MeHBYUXY1MU9zVEZUaDA3TG8zWC1uRFhVM2hhajhTd1ZacWZQMWQ4MjA0TnFTaXBpV2JXSDZRV2FpcW85TDU2MlZ2QkV6Z1IxRW9JUHdsaWRZOU9KdTlwMDR3VlE3YWpxcVhNd3I3YUhNZmFub29RM1hWakQ2R3FIZFYxc1ZKWmlONjh4NTA4Wi1JOTh1c2FmQllndk5wSWthVU5hcQ?oc=5",
+              "outlet": "Fox News",
+              "tier": 3,
+              "published_npt": "2026-12-30T07:07:47+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Finland shoots down nuclear-capable Russian missile in first since WWII amid Putin warning WFIW",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-31",
+          "rank": 31,
+          "headline": "Trump says he wants ‘a free Cuba’; not clear if the country has a leader who agrees with him",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/trump-says-he-wants-a-free-cuba-not-clear-if-the-country-has-a-leader-who-agrees-with-him/article71871104.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-30T07:19:41+05:45",
+          "latest_update_npt": "2026-12-30T07:19:41+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AP News",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "President Donald Trump started the week with a news conference announcing the U.S. attack on communist Cuba",
+          "related": [
+            {
+              "title": "Trump says he wants 'a free Cuba.' It's not clear if the country has a leader who agrees with him",
+              "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVzEwbDZnUjlhN21GaTVGdW85U2FlY1poNjNsQUJHa1ZJYmRsLUl2LUlpSXdkTF9CNWJCdV84aHI5VEVJZERoYmdRR1YwZlJEUEhmRnYteEs5UXhTd19qc2szenlpWC01dlFydHMtSlpiMEVzT1FUbV9BY281TXNYRUFhbmxDSGlLZTBrUzJVN0RSX3lUV2Y2TnAwVkIyWU9vUmk0aXZhOA?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2026-12-30T05:17:51+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-31.txt",
+          "text_chars": 7879,
+          "text_excerpt": "During his news conference announcing the U.S. strike on Cuba, it took less than 10 minutes for President Donald Trump to bring up the special forces capture of Venezuelan President Nicolás Maduro almost a year ago.\nHe then hinted that a similar change at the top could be in store for communist Cuba, saying, “I think it’ll play out fairly quickly.”\nBut it’s not clear what would happen if the current Cuban leadership was removed. U.S. officials who spoke to The Associated Press on condition of anonymity said attempts to find someone who would be willing and able to lead the country and cooperate with the U.S. have been unsuccessful so far.\nA reporter asked Mr. Trump if the U.S. had identified a Cuban version of Delcy Rodríguez, the Venezuelan vice president who took over after Maduro’s capture.\n“We have a lot of interesting people that we’re talking to, right? What can you say?” the Republican President said on Monday (December 28, 2026).\nCuban officials have denounced this week's strike on a naval supply yard, which Trump administration officials said targeted drones and other weapons, and have maintained they have no intention of attacking the U.S. They also have remained defiant about maintaining the country's independence. Ernesto Soberón Guzmán, Cuba’s representative to the United Nations, told an emergency meeting of the body's Security Council on Tuesday that his country \"will not relinquish its sovereign right to defend itself and to take all legitimate measures to tha",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-ca07e1065bfe90f43032e1b50c44bcacac117963188e915419c43167b3612501"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-32",
+          "rank": 32,
+          "headline": "U.S. eases some restrictions on flights over Cuba but flight disruptions persist",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/us-eases-some-restrictions-on-flights-over-cuba-but-flight-disruptions-persist/article71871125.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-30T07:19:29+05:45",
+          "latest_update_npt": "2026-12-30T07:19:29+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AP News",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Flight cancellations and delays have piled up in Cuba and at major U.S. gateways to the island, including Miami, since the U.S. launched airstrikes on a Cuban naval shipyard on Dec. 28, 2026",
+          "related": [
+            {
+              "title": "US eases some restrictions on flights over Cuba but flight disruptions persist",
+              "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOaDljWWJRSnp6SlFkWjRsNHFpWXRzSWVtdUZkekpXeGQ5QldSR1dfdDUyYmpNRUc0TG81VUxJWl9YSzRhLVE0V3lHN2gxbUMyalQ1QUNYOFhTTXhGOG5NeWJwRXFkRXk0TGZXQjJuaGNiREJaV2dtR3lLX2tCUl9pMFU4ZE5vS1FwQS1BNnFUQXNNYzdUdkFVN3JkX2tRMlB1M1pqNQ?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2026-12-30T06:42:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-32.txt",
+          "text_chars": 4057,
+          "text_excerpt": "The Federal Aviation Administration has eased some limits on U.S. flights over Cuban airspace while keeping restrictions in place over the eastern part of the island, as the fallout from U.S. military strikes continued to disrupt flights across the Caribbean.\nFlight cancellations and delays have piled up in Cuba and at major U.S. gateways to the island, including Miami, since the U.S. launched airstrikes on a Cuban naval shipyard early on Monday (December 28, 2026). The flight disruptions come at the height of holiday travel and amid severe weather that is already snarling flights across much of North America.\nThe FAA first barred U.S. flights from crossing Cuban-controlled airspace early Monday, citing safety risks “associated with ongoing military activity.” That broader flight ban had been set to expire on Tuesday (December 29, 2026) afternoon before the FAA replaced it with the narrower restriction, which covers an area including Santiago de Cuba and Guantanamo Bay, until 2 p.m. EST Wednesday.\nThe agency also continued to reroute flights elsewhere in the region, including recommending that planes headed to Cancun, Mexico, travel through airspace managed by Houston controllers because of the restrictions affecting Cuba.\nFlight-tracking service Flightradar24 said the first U.S.-registered aircraft to cross Cuban airspace after the FAA eased its restrictions was a business jet traveling late in the afternoon from Miami to Kingston, Jamaica.\nAbout 65% of the flights scheduled",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-edca0f28eb222caa14d5aa27a703be472f052982951c55462a0d88ae5ac45aca"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-33",
+          "rank": 33,
+          "headline": "Mongolia enthrones boy as Buddhist leader, risking China ire",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/news/2026/12/30/asia-pacific/politics/mongolia-buddhist-leader-china/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2026-12-30T07:05:00+05:45",
+          "latest_update_npt": "2026-12-30T07:05:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Dawn",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The Dalai Lama recognized the boy as Mongolia's highest Buddhist spiritual leader during a visit in 2016.",
+          "related": [
+            {
+              "title": "Mongolia enthrones boy as Buddhist leader, risking China’s ire",
+              "url": "https://www.dawn.com/news/2054690/mongolia-enthrones-boy-as-buddhist-leader-risking-chinas-ire",
+              "outlet": "Dawn",
+              "tier": 3,
+              "published_npt": "2026-12-30T05:15:19+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-33.txt",
+          "text_chars": 3004,
+          "text_excerpt": "Ulaanbaatar – Mongolia enthroned on Tuesday an 11-year-old boy as the country’s highest Buddhist spiritual leader in a ceremony with deep historical significance and diplomatic sensitivities with China.\nThe boy was made the 10th Jebtsundamba Khutuktu, or the Bogd, and was seated on the traditional Lion Throne at Gandantegchinlen Monastery in Ulaanbaatar, dressed in vivid red Buddhist robes.\nRows of monks in maroon, saffron and gold robes gathered as devotees laid ceremonial scarves on the throne and presented Buddhist scriptures and other religious offerings.\nThe Dalai Lama recognized the 10th Bogd as the reincarnation of the ninth Jebtsundamba during a visit by the exiled Tibetan spiritual leader to Mongolia in 2016.\nThe recognition was made public in March 2023.\nThis angered China, which sees the Dalai Lama — who fled Tibet in 1959 and has been in exile in India ever since — as a separatist.\nFollowing his 2016 visit, China reportedly took punitive measures against Mongolia, including postponing bilateral meetings and stopping border crossings of trucks.\nBorn on May 4, 2015, in the United States as one of two twin boys, the 10th Jebtsundamba continues a lineage dating back to the 17th century.\nThe first Bogd, Zanabazar (1635-1723), was a prominent religious leader, sculptor and cultural figure who created the traditional Soyombo script.\nThe second was also born in Mongolia, while subsequent reincarnations were identified in Tibet.\nThe ceremony was led by the head of the Cent",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-e583bd3257948dfada4cf3b8e31bcf732fb8edf383d336e53de23edb7607630c"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-34",
+          "rank": 34,
+          "headline": "Poland warns of Russian attempts to divide NATO over airspace incursions",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/news/2026/12/30/world/politics/poland-russia-nato-airspace/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2026-12-30T06:35:00+05:45",
+          "latest_update_npt": "2026-12-30T06:35:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Russia expressed regret toward Finland over an airspace violation but denied a Russian drone had crashed in Poland, Warsaw highlighted.",
+          "related": [
+            {
+              "title": "Poland warns of Russian attempts to divide NATO over airspace incursions",
+              "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMWlYb1FZVVRQTWlVRGRhRDJQQnRCSE51S2xDQ0lfSExJeXN1emVwUU9MSW1WNUNQNUQ2RXh5eDVZNUhfaXNmTG9yNG5QMFltTGtyMjgzOXVfRXZpRTE2STZhajVrM1JQUWhXbzJncWgxUHRBaGRpejhURm5aNGFVTmFRNDg3akFQRWFEaHM4VUd2TVpBOGxkbHdLaS1HWjJwVk00THVYOFVrbnB6?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-29T18:19:03+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-34.txt",
+          "text_chars": 1934,
+          "text_excerpt": "WARSAW – Polish Prime Minister Donald Tusk warned on Tuesday that Moscow was trying to divide NATO allies by treating them differently, after Russian President Vladimir Putin expressed regret to Finland over an airspace violation while denying that a Russian drone had crashed in Poland.\nTusk said Polish investigators have confirmed that a drone that fell in Poland over Christmas was Russian, rejecting Putin’s assertion that Warsaw’s claims of an airspace violation were untrue.\n“I want to state clearly and firmly that our services ... have confirmed again today, unequivocally, that the drone which fell onto our territory is a Russian drone,” Tusk said ahead of a government meeting.\nHe showed photographs that he said confirmed the drone’s origin.\nHe contrasted Russia’s expression of regret toward Finland with its stance toward Poland.\n“Later today, I will also inform the leaders of NATO member states about the dangers posed by the Russian authorities’ attempts to divide and differentiate among NATO members,” Tusk said.\n“Naturally, given the planned attacks on Ukraine and Russia’s increasingly aggressive behavior in the region, this is a cause for concern.”\nTusk also warned that Poland must work to ensure the United States remained engaged in European security, amid concerns that Washington’s military action against Cuba could signal a shift in its focus toward the Western Hemisphere.\n“For Poland, it is vital that the Americans remain present in Europe — above all in Poland — an",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-8cb389176d33cfe0b9c19613f7be9e708a5c38e09a2a6309b9e844c3135a6e99"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-35",
+          "rank": 35,
+          "headline": "US arrests Venezuelan businessman with Maduro ties on money laundering charges",
+          "lang": "en",
+          "url": "https://www.scmp.com/news/world/united-states-canada/article/3379737/us-arrests-venezuelan-businessman-maduro-ties-money-laundering-charges-doj-says",
+          "outlet": "South China Morning Post",
+          "tier": 3,
+          "published_npt": "2026-12-30T05:34:42+05:45",
+          "latest_update_npt": "2026-12-30T05:34:42+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "South China Morning Post"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The ⁠US Justice ⁠Department said on Tuesday that ⁠a Homeland Security task force arrested a Venezuelan businessman with ties to the government of ousted Venezuelan President Nicolas Maduro on money laundering charges involving Venezuelan food ‌contracts and oil. Walid Badih El Hage, 38, appeared in federal court in Miami to face charges that he “participated in a scheme to corruptly exploit a Venezuelan public welfare programme intended to provide food to vulnerable populations”, the Justice...",
+          "related": [
+            {
+              "title": "US arrests Venezuelan businessman with Maduro ties on money laundering charges",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSGJEal94ZVRRdWlMd3p2aHlzTmJ0aHZCTWFhLVN4RjUtZzdMbFNKOHFUU2pNRklDWjI1TUlIRzJjdXA4ajBReDBzYk5fQnNqVDB2N1d4N3puOVJ0eWNfSWFfbkMtNUJ3RWswQ3BDLXFuUHV2YU5VRVdBdmFONDRpSUdudkxES18xb1FpQWx4T0VGeGJQbFI3RlBlbVJhaTE4eVk1NFFFa19iU3U3eHYwTnF2QTMwSGYy?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T01:11:15+05:45"
+            },
+            {
+              "title": "US arrests Venezuelan businessman with Maduro ties on money laundering charges",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSGJEal94ZVRRdWlMd3p2aHlzTmJ0aHZCTWFhLVN4RjUtZzdMbFNKOHFUU2pNRklDWjI1TUlIRzJjdXA4ajBReDBzYk5fQnNqVDB2N1d4N3puOVJ0eWNfSWFfbkMtNUJ3RWswQ3BDLXFuUHV2YU5VRVdBdmFONDRpSUdudkxES18xb1FpQWx4T0VGeGJQbFI3RlBlbVJhaTE4eVk1NFFFa19iU3U3eHYwTnF2QTMwSGYy?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T01:11:15+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-35.txt",
+          "text_chars": 1197,
+          "text_excerpt": "US arrests Venezuelan businessman with Maduro ties on money laundering charges\nWalid Badih El Hage is accused of siphoning off hundreds of millions of dollars from a public welfare food programme\nThe US Justice Department said on Tuesday that a Homeland Security task force arrested a Venezuelan businessman with ties to the government of ousted Venezuelan President Nicolas Maduro on money laundering charges involving Venezuelan food ‌contracts and oil.\nWalid Badih El Hage, 38, appeared in federal court in Miami to face charges that he “participated in a scheme to corruptly exploit a Venezuelan public welfare programme intended to provide food to vulnerable populations”, the Justice Department said in a statement.\nThe Justice Department alleges that El Hage and ‌others, including former Venezuelan minister Alex Saab, bribed officials to secure lucrative contracts to import food into ‌Venezuela as part of a government programme to provide food to needy people but used shell companies, fraudulent invoices and other fabricated documents to siphon off ‌hundreds of millions of dollars. Portions of the illicit proceeds were allegedly spent or concealed ‌through bank ‌accounts in the US.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-673d1c5ed8c85533163aa894b3a602de8070e8a59375602592bd324f382aabb7"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-36",
+          "rank": 36,
+          "headline": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+          "lang": "en",
+          "url": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike?traffic_source=rss",
+          "outlet": "Al Jazeera",
+          "tier": 3,
+          "published_npt": "2026-12-30T05:09:49+05:45",
+          "latest_update_npt": "2026-12-30T05:18:49+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Al Jazeera",
+            "Euronews"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Ukraine says Moscow has about 70 missiles ready before a New Year truce as Kyiv urges residents to stock up on water.",
+          "related": [
+            {
+              "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+              "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPWWtmRkM4d3lfazJlUjhEUzdvd1gxNEx5a0J6Nl8wLWxrQnhYd0ZrVXgzbUVPaWlwSWt5Um9WQlBtT2lEYnRnTFNjbDVsVUM3aUJRY2lGYjE1VU9SdmRLazhjWHdYazc1SzhoeUFlMGc4QUUwWGpaLVJOSnNueDY1N1Boamt5bzI0WE4zV3lKWnJ0NHBmZU43QzdmTjlQcE9DTVZmYUdyTWpJR20wdFNB0gG0AUFVX3lxTE1ORjl0SHhNeVpZTnN4R0QzSTU0V2RqTmNUcVJMNDhuZVBMRWM1OVN2XzdlN0NneDQtay1OQkpIM1J0VTlKaVRtX2dGamVOenFrcko2WmpIOFloUkR6aEJtSW5fUDRKcXBGMElFNjZrVW1xS0MyYzVOMGpiZVVhd1FlclYtTzlxeVROYjRwRVVBRGZ3U0Jjcmk4RUZpMHpuM19wakRNRGYtaTBjLXlwVk56VUltSg?oc=5",
+              "outlet": "Al Jazeera",
+              "tier": 3,
+              "published_npt": "2026-12-30T05:18:49+05:45"
+            },
+            {
+              "title": "Russia planning massive attack before New Year truce, Zelenskyy warns",
+              "url": "https://www.euronews.com/2026/12/29/russia-planning-massive-attack-before-new-year-truce-zelenskyy-warns",
+              "outlet": "Euronews",
+              "tier": 3,
+              "published_npt": "2026-12-29T21:26:53+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-36.txt",
+          "text_chars": 2288,
+          "text_excerpt": "Ukrainian President Volodymyr Zelenskyy has warned that Russia is preparing a massive missile attack on Ukrainian cities within 24 hours, just before a United States-brokered New Year truce.\nZelenskyy said on Tuesday that Moscow had about 70 missiles ready to launch, citing Ukrainian intelligence without elaborating, before the 48-hour ceasefire was due to start at 21:01 GMT on Wednesday.\n“Russia is preparing another massive strike against our cities and communities, just ahead of the New Year and the second phase of the ceasefire,” Zelenskyy said on social media.\nIn an evening video address, he urged Ukrainians to “stay safe, heed missile alerts, and be sure to help those around you”. He accused Russian President Vladimir Putin of revelling in violence, saying he “gets a kick out of destruction” and “personally enjoys seeing people suffer”.\nThe warning followed Russian attacks across Ukraine, including on Kyiv, that killed at least 20 people hours before a Christmas truce took effect.\nTensions mount before holidays\nThe US brokered three 48-hour ceasefires, covering Christmas, New Year and Orthodox Christmas in early January. Both sides confirmed a 700-for-700 prisoner exchange would run from Wednesday to Thursday under agreements reached in Abu Dhabi.\n“Another 700 heroes will be able to celebrate the New Year at home,” Ukrainian negotiator David Arakhamia wrote on Telegram. Kremlin aide Vladimir Medinsky confirmed the swap, according to Russia’s Interfax news agency.\nHowever",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-a8e6116c6a9f0608c10f9eff8bf3a07c616736927fb05614b86ab59c832f6bf4"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-37",
+          "rank": 37,
+          "headline": "Over 5,700 migrants died trying to reach Spain in 2026",
+          "lang": "en",
+          "url": "https://www.dawn.com/news/2054693/over-5700-migrants-died-trying-to-reach-spain-in-2026",
+          "outlet": "Dawn",
+          "tier": 3,
+          "published_npt": "2026-12-30T05:15:19+05:45",
+          "latest_update_npt": "2026-12-30T05:15:19+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Dawn",
+            "South China Morning Post"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "MADRID: More than 5,700 migrants died trying to reach Spain this year, almost double the figure for 2025 as deaths on the Atlantic route from The Gambia soared, a Spanish migration rights group said on Tuesday. Caminando Fronteras (W­a­­­­­l­­­­king Borders) said the journey from west Africa to the Canary Islands acco­unted for most of the 5,735 victims it recorded until Dec 15, up from 3,090 last year. Of the 3,893 people to have died attempting the long crossing, 2,704 perished on the Gambian route, which claimed 160 lives in 2025, the NGO said in a report. “Its vessels sometimes ca­­­­r­­­­",
+          "related": [
+            {
+              "title": "Over 5,700 migrants died trying to reach Spain in 2026, aid group says",
+              "url": "https://www.scmp.com/news/world/europe/article/3379711/over-5700-migrants-died-trying-reach-spain-2026-aid-group-says",
+              "outlet": "South China Morning Post",
+              "tier": 3,
+              "published_npt": "2026-12-29T20:11:03+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-37.txt",
+          "text_chars": 1404,
+          "text_excerpt": "MADRID: More than 5,700 migrants died trying to reach Spain this year, almost double the figure for 2025 as deaths on the Atlantic route from The Gambia soared, a Spanish migration rights group said on Tuesday.\nCaminando Fronteras (Walking Borders) said the journey from west Africa to the Canary Islands accounted for most of the 5,735 victims it recorded until Dec 15, up from 3,090 last year. Of the 3,893 people to have died attempting the long crossing, 2,704 perished on the Gambian route, which claimed 160 lives in 2025, the NGO said in a report. “Its vessels sometimes carry more than 200 people on board, so every shipwreck or disappearance means a massive loss of life,” said Caminando Fronteras.\nThe Atlantic route, a main gateway to Europe alongside Mediterranean routes to Greece and Italy, has long been one of the world’s deadliest migration crossings. An increase in patrols off Senegal, Mauritania and Morocco has pushed migrants to leave from further south, from The Gambia, Guinea-Bissau and Guinea, making the crossings longer.\nIn the year to Nov 30, 29,081 people reached the Canary Islands, reversing a downward trend that had seen 16,807 migrants arrive in the same period of 2025, according to the ministry. Almost 16,000 migrants reached the islands by boat in November, a record number for a single month according to Spanish authorities.\nPublished in Dawn, December 30th, 2026",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-fd84bb08f6a07775056b30fcacca2c7cb6e4b4be3c1f5fc68e788f4a6efbf80f"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-38",
+          "rank": 38,
+          "headline": "Trump faces mounting questions over Cuba strikes as U.S. considers next moves",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/trump-faces-mounting-questions-over-cuba-strikes-as-us-considers-next-moves/article71870434.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-30T04:55:57+05:45",
+          "latest_update_npt": "2026-12-30T04:55:57+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The U.S. operation has drawn opposition and skepticism around the world",
+          "related": [
+            {
+              "title": "Trump faces mounting questions over Cuba strikes as US weighs next steps",
+              "url": "https://www.channelnewsasia.com/world/trump-mounting-questions-cuba-strikes-6740871",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-30T00:33:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-38.txt",
+          "text_chars": 6838,
+          "text_excerpt": "The White House faced new pressure on Tuesday (December 29, 2026) to provide evidence that Cuba posed a threat serious enough to justify Monday’s (December 28, 2026) U.S. airstrikes, as Democrats challenged President Donald Trump’s rationale and American allies called for ‌restraint.\nThe Trump administration has already raised the possibility of further military action, even as it explores talks with Havana. Mr. Trump said Secretary of State Marco Rubio would speak with senior Cuban officials on Tuesday (December 29, 2026), a day after U.S. warplanes bombed a warehouse and shipyard in the port of Havana.\nCuban President Miguel Diaz-Canel rejected Mr. Trump’s justification as a defamatory pretext for an attack, saying the communist-led country had no offensive weapons intended to strike the U.S.\nThe U.S. operation has drawn opposition and skepticism around the world. In a rare break with Washington, NATO allies Britain and France on Tuesday (December 29, 2026) declined to support the strikes at an emergency meeting of the United Nations Security Council.\nU.S. intelligence has focused ‌in recent months on Cuba’s military drone program and its efforts to procure components overseas, according to two US officials. Mr. Trump cited threats from that program as the trigger for the bombing.\nBut the officials said the findings do not indicate that Cuba has the capability to launch a drone attack on ‌the United States, and suggest its drone technology is outdated.\nHavana considers path",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-5c915ba36f1e5d80b5355b8ec4c3b76402cbb59ddf91524b3077d2ba9f574adc"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-39",
+          "rank": 39,
+          "headline": "India's SpiceJet extends flight suspension for third time as it scrambles for cash",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/asia/india-spicejet-extend-flight-suspension-third-time-6742131",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-30T04:50:00+05:45",
+          "latest_update_npt": "2026-12-30T04:50:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "",
+          "related": [
+            {
+              "title": "India's SpiceJet extends flight suspension for third time as it scrambles for cash",
+              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZkF2SGpJdkdhcmpNZGlJWGc3RUJ1aWVrZTRrdjZGaXVWY3ZyaEk3UlV0c200RXBqXzA4aC1NNWdlMEN4SkhNYzVnYjhPWkpnQjhnc24ydWRyMmx4ZFhLZEtSMWp2TzY3ei1zMkFEb1RNSnlVdG5sSTU5OWM1YWI2ZFBqdzdjckRtdmRDbjJSRE1MTjJrUlF2czlUdXM5TGthdmlRaURXWEhvaFdZVjl1OVhTcW8ydlNhbGV5cmNrc0VzZw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-29T22:18:45+05:45"
+            },
+            {
+              "title": "India's SpiceJet extends flight suspension for third time as it scrambles for cash",
+              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZkF2SGpJdkdhcmpNZGlJWGc3RUJ1aWVrZTRrdjZGaXVWY3ZyaEk3UlV0c200RXBqXzA4aC1NNWdlMEN4SkhNYzVnYjhPWkpnQjhnc24ydWRyMmx4ZFhLZEtSMWp2TzY3ei1zMkFEb1RNSnlVdG5sSTU5OWM1YWI2ZFBqdzdjckRtdmRDbjJSRE1MTjJrUlF2czlUdXM5TGthdmlRaURXWEhvaFdZVjl1OVhTcW8ydlNhbGV5cmNrc0VzZw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-29T22:18:45+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-39.txt",
+          "text_chars": 2292,
+          "text_excerpt": "NEW DELHI: SpiceJet has extended the suspension of its flights until Jan 21, the company said on Tuesday (Dec 29), as the Indian airline struggles to raise the money it needs to resume operations.\nSpiceJet, once India's second-largest domestic carrier, is fighting to avoid the fate of now-defunct Kingfisher Airlines, Jet Airways and Go First.\nThe extension of the suspension, the third this month, comes as staff demand unpaid wages, lessors seek to take back planes and banks remain reluctant to lend the airline more money.\nThe airline's failure would tighten the grip of IndiGo and Air India, which already carry more than 90 per cent of domestic passengers, even as the government tries to attract new airlines.\nSpiceJet had outstanding dues of 55.46 billion rupees (US$592.74 million) at the end of June, more than half of them to aircraft and engine lessors, according to a confidential document it submitted to the aviation regulator in September, seen by Reuters.\nBanks accounted for 7.14 billion rupees, statutory dues including interest for 5.59 billion rupees, airports for 3.81 billion rupees, and obligations to current and former employees for 2.74 billion rupees, the document showed.\nThe total is roughly equal to the up to 55 billion rupees SpiceJet is trying to raise from investors.\nSpiceJet has yet to publish its results for the June quarter. It did not immediately respond to a request for comment.\nSpiceJet Chairman Ajay Singh told employees on Monday that the airline was re",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-7d66aedd5339651aa0adcdb81a95bdb6caab8bd501e35b2f4cb8aa33ef6950c0"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-40",
+          "rank": 40,
+          "headline": "94th Army Air and Missile Defense Command releases name of Soldier killed from a non-combat vehicle accident in Jordan",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNZjVaLV93TDhXVGtXVTA1MmtsT3pNN004NUlfcXcwQ2NlV1JkVUpSVHA0OGxHbUN3Y1B5U0J0WWh6VzNVZHMtcGJmc1cxOEFpamJtVmZTVzlBZ0lNdVZRS1htc3dlWFdEMWEwWURPcXpVdkxiV0F0bTFTVnRuTkZQTzM4NUV4TUJCM0RGRUsyaHZJWW14a1JMdXR0c2s0MXVvNjFZT2ZMUTY2T1NyVWZCU1dxRjJ1dHVtR0pZNkxMWlZNVm9ZLUhLcC1VSEJ5RkI1WUtrb1NjYTNNQVNSeWd1Y3RZSGV0WVYySXfSAe8BQVVfeXFMT2hHdjVuWXpNWjk4TFA0bjdhaVRwb3F3YjNqQ0hKRHlRdnR6SXh6bFp5N0FHWDdtdktWQ1NuRHJHTUVISnQ4czFfT3FYc3huZHhqdGstSEJoWGZ6VUhnRWdFZjFHSmY4YTdfY0x6emdqRnFBN2ducWdtUmhZaTZwT3BTa2pteF9HZS1HcGRNdEg3anBVcVBYNGg3dkxnUlhKbVp2bnlFVU0zajV2V0R2Zmp0SHktNXpFWkxscGJubWxtMjJiaDcydVM0NzRLd0tJeXNUVHdCeWNOcVBtaVNib3hsNW9vQTZlWFk0dlQ5MlU?oc=5",
+          "outlet": "Army.mil",
+          "tier": 3,
+          "published_npt": "2026-12-30T04:19:11+05:45",
+          "latest_update_npt": "2026-12-30T04:19:11+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Army.mil",
+            "DVIDS"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "94th Army Air and Missile Defense Command releases name of Soldier killed from a non-combat vehicle accident in Jordan Army.mil",
+          "related": [
+            {
+              "title": "94th Army Air and Missile Defense Command releases name of soldier killed from a non-combat vehicle accident in Jordan",
+              "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQME9ZcmtWbXVxcjRNOFZOYmh3eFloZGJlcER0Z2Zyb3h3dmF6MVkxaEhyMm9zRGtiNE5CN0lDWkNmY2tWaWlUZ09tWHFvVkZ1aUFWMW1oQm1LcEZSU3FsNWs0RlBtUklmeERJdThVVlg0VUFyeHg4WlV3Y1ZTWDVya3J3QmsxbkNEZVVOY1RINGhHYzV5RFRoZDlnNWJBQ3dEUUdnelRJUlRSN2JMNTJkbTZEMF9GQ0YwT0ozSmo1Tm5xQ2QwN21zQ2phMG54Q29LcG9fV2ZHNTh6UXR5WFE?oc=5",
+              "outlet": "DVIDS",
+              "tier": 3,
+              "published_npt": "2026-12-30T04:15:00+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "94th Army Air and Missile Defense Command releases name of Soldier killed from a non-combat vehicle accident in Jordan Army.mil",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 0,
+          "doc_ids": []
+        }
+      ],
+      "broll_clips": [
+        {
+          "clip_id": "clip-5d35a065bdc4b91efa54e9dcfa6fbe0936dfa67c7b40fcbca1e33aa753a13d5c",
+          "source_url": "https://www.tiktok.com/@skynews/video/7724822910770121986",
+          "video_title": "The United States has defended Donald Trump's order to carry out the ...",
+          "matched_story_id": "wor-int-3",
+          "match": "name_match"
+        }
+      ],
+      "social_posts": []
+    }
+  ]
+}
