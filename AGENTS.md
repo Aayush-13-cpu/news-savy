@@ -10,5 +10,5 @@ ChatGPT (codex) directs, writes and reviews this channel, and maintains this cod
 - The bulletin downloads only through `scripts/media_harvester.py` and `scripts/fetch_engine.py`, never raw `curl`, `wget` or `yt-dlp`. Failures are logged with `scripts/audit_logger.py`.
 - Real people appear only in unaltered photos or as plain cut-out portraits. No blood, bodies, wounded or grieving people.
 - `news_24h/DESK.md`, `desk_open.py` and `verify_dossier.py` describe the same format: change them together.
-- Renders and assets belong in GitHub releases, not in git. Never commit secrets; the repository is public.
+- Renders and assets belong in GitHub releases, not in git. Never commit secrets; the repository is public, and so are its issues and logs.
 - Run the three test suites before you commit, and add a test for new logic. A push to `main` changes the next video.

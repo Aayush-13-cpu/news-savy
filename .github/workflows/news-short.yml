@@ -27,6 +27,8 @@ jobs:
   prepare:
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    permissions:
+      contents: write # a read token does not see draft releases
     defaults: { run: { working-directory: shorts } }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -137,6 +139,6 @@ jobs:
           shopt -s nullglob
           posts=(post-*.jpg)
           if [ ${#posts[@]} -gt 0 ]; then zip -q -j "$name-posts.zip" "${posts[@]}" post-captions.txt; posts+=("$name-posts.zip" post-captions.txt); fi
-          gh release view "$name" >/dev/null 2>&1 || gh release create "$name" --prerelease --title "$name" --notes ""
+          gh release view "$name" >/dev/null 2>&1 || gh release create "$name" --draft --title "$name" --notes ""
           gh release upload "$name" "$name.mp4" "${posts[@]}" story.json description.md --clobber
-          gh release edit "$name" --prerelease=false --title "$name" --notes-file description.md
+          gh release edit "$name" --title "$name" --notes-file description.md

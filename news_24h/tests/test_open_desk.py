@@ -390,5 +390,31 @@ class WrongTypes(unittest.TestCase):
         self.assertEqual(d.problems({"brief": True}, {"beats": 3}), ["brief must be text"])
 
 
+class Cutting(unittest.TestCase):
+    def test_photos_and_clips_come_out_in_one_colour_format(self):
+        import subprocess, tempfile
+        from PIL import Image
+        import render_bulletin as r
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp, seen = Path(tmp), set()
+            Image.new("RGB", r.big_size(), (200, 30, 30)).save(tmp / "a.jpg")
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=10:duration=1", "-pix_fmt", "yuvj420p", str(tmp / "b.mp4")], check=True)
+            for n, shots in enumerate(([(0.0, tmp / "a.jpg")], [(0.0, ("clip", tmp / "b.mp4", 0.0))])):
+                p = {"frames": 3, "run": 1.0, "run_offset": 0.0, "wipe_in": False, "wipe_out": False, "start": 0.0}
+                r.render_segment(shots, [], p, None, None, None, 0, tmp / f"{n}.mp4")
+                seen.add(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=pix_fmt,color_range,color_space,color_primaries,color_transfer", "-of", "csv=p=0", str(tmp / f"{n}.mp4")],
+                                        capture_output=True, text=True, check=True).stdout.strip())
+            self.assertEqual(seen, {"yuv420p,tv,bt709,bt709,bt709"})
+
+    def test_no_shot_is_too_short_or_too_long(self):
+        import render_bulletin as r
+        for cuts, secs in ([0, 1, 9, 10], 11), ([0, 25], 32), ([0], 2), ([0, 4, 8, 12], 13):
+            marks = [*r.cutting(cuts, secs), secs]
+            lengths = [b - a for a, b in zip(marks, marks[1:])]
+            self.assertEqual(marks[0], 0)
+            self.assertLessEqual(max(lengths), 9.5)
+            self.assertGreaterEqual(min(lengths), min(3, secs))
+
+
 if __name__ == "__main__":
     unittest.main()

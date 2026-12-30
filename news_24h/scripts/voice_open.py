@@ -3,7 +3,7 @@
 
 voice_open.py <dossier> [--shard i/N] [--engine edge|parler]
 
-Default engine: Microsoft's Andrew Multilingual neural voice, a male presenter, via edge-tts (free, no key, needs internet, not open source).
+Default engine: Microsoft's Christopher neural voice, a male newsreader with authority, via edge-tts (free, no key, needs internet, not open source).
 A Nepali storyboard is still read well with NEWS_EDGE_VOICE=ne-NP-HemkalaNeural. --engine parler (or NEWS_TTS_ENGINE=parler) keeps:
 
 Model: AI4Bharat Indic Parler-TTS (Apache-2.0; Nepali is an officially supported language). One fixed speaker
@@ -216,9 +216,9 @@ class EdgeVoice:
     stitched), and its SentenceBoundary events give the sentence timings the renderer cuts pictures on."""
     sr = 24000
     # delivery per kind of beat, by pace only: shifting the pitch is what makes a neural voice sound processed
-    TONES = {"headlines": "+3%", "grave": "-6%", "sports": "+2%", "close": "-3%", "news": "-1%"}
+    TONES = {"headlines": "+6%", "grave": "-3%", "sports": "+4%", "close": "+0%", "news": "+3%"}
 
-    def __init__(self, name=os.environ.get("NEWS_EDGE_VOICE", "en-US-AndrewMultilingualNeural")):
+    def __init__(self, name=os.environ.get("NEWS_EDGE_VOICE", "en-US-ChristopherNeural")):
         import edge_tts
         self.edge_tts, self.name = edge_tts, name
 

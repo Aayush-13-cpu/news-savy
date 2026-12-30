@@ -26,7 +26,7 @@ Order by impact on the world: how many people a story affects, how serious and l
 
 ## 3. Write for the ear
 
-A calm male presenter reads it. Start with the news, not the source. Mix short and longer sentences, 4-22 words, one idea each. Contractions are fine. No stock phrases ("it remains to be seen", "tensions are rising"). No greeting before the news.
+A confident male newsreader with authority reads it: strong verbs, firm full stops, the most important word early. Start with the news, not the source. Mix short and longer sentences, 4-22 words, one idea each. Contractions are fine. No stock phrases ("it remains to be seen", "tensions are rising"). No greeting before the news.
 
 ## 4. Running order (`verify_dossier.py --mode daily_news` enforces it)
 
@@ -41,7 +41,8 @@ At least 80% of stories, always the lead, carry a value line (`value_kind`: why,
 
 ## 5. Pictures
 
-- A clip or photo must show the same story. Footage at most 40% of airtime, footage plus outlet photos at most 60%.
+- After you finish, `shorts/pipeline/footage.py` finds clips, photos and the article of every story, looks at each one, and the renderer runs them under the whole narration. The owner chose this on 2026-12-30. Every shot is short, without its own sound, and credited on screen. Name places and people exactly: that is what finds the footage.
+- What you choose here only fills in where that finds nothing. It must show the same story. In the storyboard, footage is at most 40% of airtime, footage plus outlet photos at most 60%.
 - A story that reports deaths or injuries shows a map of the place, not a photo or clip. An editor who has looked at every picture of that story (no dead, injured or grieving people, nothing graphic, right event) may set `visual_checked: true`.
 - `map: true` shows the satellite map instead of the story's photo: for a placeholder logo, a misleading photo, or when the place is the story.
 

@@ -9,10 +9,11 @@ python3 generate.py long --redo ID       # voice and render an existing bulletin
 python3 generate.py short                # only the reel and posts
 python3 generate.py short --redo TAG     # render a reel and its posts again
 python3 generate.py review TAG           # download and review a finished release, for example after a restart
+python3 generate.py publish LONG REEL    # publish the package again, for example after --redo
 python3 generate.py short --story F      # render the hand-written story shorts/stories/F
 ```
 
-Everything is stored in the GitHub release: `bulletin-<id>` for the long video, `news-<date>-<time>` for the reel. A copy lands in `output/<release>/`.
+The only public release is the package `news-savy-<id>`, and it appears when the bulletin, the reel and at least four posts are all there. Until then each half waits in a draft release that only the owner sees: `bulletin-<id>` and `news-<date>-<time>`. A copy lands in `output/<release>/`.
 
 ## Who does what
 
@@ -21,10 +22,11 @@ Everything is stored in the GitHub release: `bulletin-<id>` for the long video, 
 | Scrape | `news_24h/scripts/news_24h.py` | `shorts/pipeline/scrape.py` | GitHub / this computer |
 | Rank, write, choose pictures | **ChatGPT** by the rules in `news_24h/DESK.md` | **ChatGPT**, through `shorts/pipeline/write.py` | this computer |
 | Check facts and format | `desk_open.py build`, `verify_dossier.py` | the checks in `write.py` | this computer |
+| Clips, photos, articles | `shorts/pipeline/footage.py` for both kinds of story; **ChatGPT** looks at each one | `shorts/pipeline/clips.py` | this computer |
 | Voice | Microsoft neural voice (`voice_open.py`) | Kokoro, open source (`audio.py`) | GitHub |
 | Render | `render_bulletin.py`, `package_youtube.py` | `build.py`, `posts.py`, `render.mjs` | GitHub |
 | Last look | **ChatGPT** writes `CODEX_REVIEW.md` | the same | this computer |
-| Upload | by hand | by hand | |
+| Publish, upload, repair | `watchdog.py`, `upload.py` | the same | this computer |
 
 If codex cannot write (usage limit, no login), an open model on GitHub writes that day's script: Gemma 4 for the bulletin, Qwen 3.5 for the reel. The program says so.
 
@@ -39,7 +41,64 @@ gh auth login && codex login
 python3 -m venv .venv && .venv/bin/pip install -r shorts/requirements.txt   # enough to run generate.py
 ```
 
+### Move it to a server
+
+Ubuntu 24.04, 2 processors, 4 GB of memory, 40 GB of disk. `you@server` is the server's user and address; that user needs `sudo`.
+
+```bash
+ssh -L 8724:127.0.0.1:8724 you@server                       # from your computer; the tunnel is for the vidIQ login
+git clone https://github.com/Aayush-13-cpu/news-savy.git && cd news-savy
+bash server.sh                                              # installs everything
+export PATH="$HOME/.local/bin:$PATH"
+gh auth login --web                                         # opens nothing; type its code on your computer
+codex login --device-auth                                   # the same
+codex mcp add vidiq --url https://mcp.vidiq.com/mcp
+codex -c mcp_oauth_callback_port=8724 mcp login vidiq       # open its link on your computer
+```
+
+Then, in a second terminal on your computer: `scp secrets.json you@server:news-savy/`. Last, on the server: `bash server.sh start`. It tests every login and starts nothing while one is missing. `bash server.sh stop` stops it. Run the watchdog in one place only, or everything is uploaded twice.
+
 `CODEX_MODEL` chooses another ChatGPT model than the one in `codex.py`. To develop the scraper or the long renderer locally, install `requirements.txt` and the system tools it names.
+
+## Every day by itself
+
+`watchdog.py` makes one edition a day from 4:30 New York time (24 hours of news), publishes the package on GitHub when all of it is there, and uploads it for the times below. cron starts it every 30 minutes, and each round goes on with what is not done. cron does not know your shell's PATH, so the first line names the folders of `codex`, `gh` and `ffmpeg` (`which codex gh ffmpeg`):
+
+```
+PATH=/folder/of/codex:/usr/local/bin:/usr/bin:/bin
+*/30 * * * * cd "/path/to/news channel" && mkdir -p logs && flock -n -o .lock timeout 20h .venv/bin/python watchdog.py >> logs/watchdog.log 2>&1
+```
+
+A step that fails three times opens a GitHub issue, and GitHub mails you. `python watchdog.py retry STEP` tries it again; `done STEP` skips it. An upload that broke off while it was being published is never sent again by itself, because it could be online already. `gh variable set WATCHDOG --body on` also lets GitHub raise the alarm when the server itself is down.
+
+| | YouTube | Facebook page | TikTok |
+|---|---|---|---|
+| Bulletin | public, with thumbnail | no | no |
+| Reel | public Short | public | draft in the inbox, you tap publish |
+| Posts | no API for them | one photo every two hours, with its caption | one slideshow, draft in the inbox |
+
+### When
+
+The viewers with the highest ad prices are in the US, then the UK, Canada and Australia, so all times are New York time and follow its summer time. Change them at the top of `watchdog.py`.
+
+| New York | London | Kathmandu (winter) | |
+|---|---|---|---|
+| 4:30 | 9:30 | 15:15 | work starts |
+| as soon as it is approved | | about 17:30 to 20:00 | TikTok drafts |
+| 9:00, weekend 10:00 | 14:00 | 19:45 | bulletin on YouTube |
+| 10:30, then every 2 hours | 15:30 | 21:15 | posts on Facebook |
+| 12:00 | 17:00 | 22:45 | reel on Facebook |
+| 16:00 | 21:00 | 02:45 | Short on YouTube |
+
+Why: Buffer's 1.8 million YouTube videos put long ones in the morning (Monday and Tuesday 9:00, Sunday 10:00) and Shorts from 16:00 to 21:00; its 14 million Facebook posts favour weekday mornings. None of these studies has numbers for news, and news gets old, so nothing waits for the late evening. After four weeks, YouTube Studio's *When your viewers are on YouTube* knows better than any study.
+
+### Title, text and tags
+
+`pack.py` lets ChatGPT look at similar channels with vidIQ and write `upload.json`: title, first lines, tags, and the videos it learned from. Numbers and names that are not in the script are sent back. Chapters, sources and credits stay as they are. Set up once: `codex mcp add vidiq --url https://mcp.vidiq.com/mcp && codex mcp login vidiq`. It is asked for at most 6 calls for each video, about 60 credits a day. When vidIQ does not answer, the plain title is used and the log says so. ChatGPT gets only vidIQ's research tools, none that publish or change anything.
+
+Nothing is uploaded unless `CODEX_REVIEW.md` says `UPLOAD: YES`, and a post only with `POST`. To overrule it, change that line in `output/<release>/CODEX_REVIEW.md`, then `python watchdog.py retry approved-long` (or `approved-reel`).
+
+Logins, once, on a computer with a browser. Write what `upload.py` asks for into `secrets.json`, then `python upload.py login youtube` (`facebook`, `tiktok`), and move the file to the server. Use it in one place only: TikTok changes its key at every use. The Google app must be *In production*, because a login of an app in *Testing* ends after 7 days.
 
 ## Change things
 
@@ -54,6 +113,7 @@ GitHub builds what is on `main`, so commit and push after a change.
 | Pronunciation | `news_24h/sources/lexicon_ne.json`, `say` in `shorts/channel.json` |
 | Voice | `NEWS_EDGE_VOICE` and `TONES` in `voice_open.py`; `voice` in `shorts/channel.json` |
 | Colours and brand | top of `render_bulletin.py`; `shorts/channel.json`, `shorts/engine/post.html` |
+| Start time, number of tries | `START`, `TRIES` in `watchdog.py` |
 | Music of the bulletin | the one MP3 in `bgm/` and the `BGM_*` cut points in `render_bulletin.py`, which are measured for it |
 
 More about the reel: [`shorts/README.md`](shorts/README.md).
@@ -83,4 +143,4 @@ cd shorts && ../.venv/bin/python -m pytest -q
 
 ## Before you publish
 
-Read `CODEX_REVIEW.md` and watch the video. Clips and photos belong to their publishers; a credit is not permission. Set YouTube's *Altered or synthetic content* to **Yes**, because the voices are synthetic. Everything in this repository and its releases is public.
+The watchdog uploads without waiting for you. When you upload by hand, read `CODEX_REVIEW.md` and watch the video. Clips and photos belong to their publishers; a credit is not permission. Set YouTube's *Altered or synthetic content* to **Yes**, because the voices are synthetic. Everything in this repository and its releases is public.

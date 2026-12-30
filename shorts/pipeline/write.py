@@ -13,13 +13,14 @@ import tarfile
 import tempfile
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
 from PIL import Image, ImageOps
 
-from .clips import clips, posts, search
+from .clips import FPS, clips, posts, search
 from .media import open_photo
 from .scrape import STOP
 from .common import CACHE, ROOT, WORK, countries, fetch, locate, plain
@@ -78,13 +79,14 @@ def start() -> subprocess.Popen:
     raise RuntimeError((WORK / "llama.log").read_text()[-1500:])
 
 
-def ask(prompt: str, schema: dict, tokens: int, seed: int = 1, image: str = "") -> dict:
+def ask(prompt: str, schema: dict, tokens: int, seed: int = 1, image: str | list[str] = "") -> dict:  # more than one picture only with codex
     if CODEX:
         with tempfile.TemporaryDirectory() as folder:
-            picture = Path(folder) / "picture.jpg"
-            if image:
-                picture.write_bytes(base64.b64decode(image.partition(",")[2]))
-            return json.loads(codex.run(f"{SYSTEM}\n\n{prompt}", Path(folder), [picture] if image else [], schema, effort="low", minutes=5))
+            pictures = []
+            for i, data in enumerate([image] if image and isinstance(image, str) else image, 1):
+                pictures.append(Path(folder) / f"picture{i}.jpg")
+                pictures[-1].write_bytes(base64.b64decode(data.partition(",")[2]))
+            return json.loads(codex.run(f"{SYSTEM}\n\n{prompt}", Path(folder), pictures, schema, effort="low", minutes=5))
     content = [{"type": "image_url", "image_url": {"url": image}}, {"type": "text", "text": prompt}] if image else prompt
     r = requests.post(f"http://127.0.0.1:{PORT}/v1/chat/completions", timeout=1500, json={
         "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}], "temperature": 0.35, "seed": seed, "max_tokens": tokens,
@@ -289,8 +291,8 @@ def shortlist(story: dict, found: list[dict]) -> list[dict]:
     return sorted((p for p in found if score(p) > 2 + 2 * p.get("sure", True)), key=score, reverse=True)[:14]
 
 
-def pick(story: dict, found: list[dict], used: set[str]) -> list[dict]:
-    """Up to two posts that show the story, looked at by the model."""
+def pick(story: dict, found: list[dict], used: set[str], most: int = 2) -> list[dict]:
+    """Up to `most` posts that show the story, looked at by the model."""
     queries = dict.fromkeys([*story["search"], *(b["focus"] for b in story["beats"]), countries()[story["countries"][0]]["name"]])
     near = shortlist(story, [p for p in {p["url"]: p for p in [*search(list(queries)), *found]}.values() if p["url"] not in used])
     if not near:
@@ -301,8 +303,14 @@ def pick(story: dict, found: list[dict], used: set[str]) -> list[dict]:
     print("  posts:", len(near), "marks", marks)
     best = sorted((i for i, m in enumerate(marks) if m == 2), key=lambda i: near[i]["media"][0]["kind"] != "video")
     out = []
-    for i in best[:4]:
-        if len(out) < 2 and (seen := looks_right(near[i], told)):
+    together = {}
+    if CODEX and best:
+        try:
+            together = look_together([near[i] for i in best[:2 * most]], told)
+        except (RuntimeError, ValueError, KeyError) as e:
+            print("  not looked at, so not used:", str(e)[:100])
+    for i in best[:2 * most]:
+        if len(out) < most and (seen := together.get(near[i]["url"]) if CODEX else looks_right(near[i], told)):
             out.append(near[i] | seen)
     used |= {p["url"] for p in out}
     return out
@@ -321,8 +329,17 @@ related: the post says "{text}". True if the scene could belong to this news: {s
 title: 2 to 4 English words for the caption, what is seen and where, such as "Protest in Havana"."""
 
 
-def looks_right(post: dict, told: str) -> dict | None:
-    """The caption and the best moment of a post that shows the story, or None. The text of a post can promise anything, so the model has to see the pictures."""
+VERDICT = {"seen": text(120), **{k: {"type": "boolean"} for k in ("filmed", "lettering", "talking", "wounded", "cheerful", "related")}, "best": {"type": "integer", "minimum": 1, "maximum": 3}, "title": text(32)}
+TOGETHER = """You get {n} pictures. Each one is another social media video. Judge every video only by its own picture and its own post, and answer in the same order, with its number.
+The posts:
+{posts}
+
+For each video:
+"""
+
+
+def moments(post: dict) -> tuple[str, float] | None:
+    """Three moments of a post side by side, and the seconds that can be used."""
     strip = Image.new("RGB", (1344, 251))
     with tempfile.TemporaryDirectory() as folder:
         if not (got := clips([post], Path(folder), 0)):
@@ -331,16 +348,40 @@ def looks_right(post: dict, told: str) -> dict | None:
             strip.paste(Image.open(Path(folder) / "0_0" / f"{1 + (got[0]['frames'] - 1) * i // 2:04d}.jpg").resize((448, 251)), (448 * i, 0))
     data = io.BytesIO()
     strip.save(data, "JPEG", quality=88)
+    return "data:image/jpeg;base64," + base64.b64encode(data.getvalue()).decode(), round(got[0]["frames"] / FPS, 2)
+
+
+def look_together(wanted: list[dict], told: str) -> dict[str, dict]:
+    """looks_right for all posts of a story in one question, because ChatGPT refuses many small ones (429). Post URL -> caption, only for the good ones."""
+    with ThreadPoolExecutor(4) as pool:
+        got = [(p, *m) for p, m in zip(wanted, pool.map(moments, wanted)) if m]
+    if not got:
+        return {}
+    prompt = TOGETHER.format(n=len(got), posts="\n".join(f"{i}. <source>{p['text'][:300]}</source>" for i, (p, _, _) in enumerate(got, 1))) + LOOK.format(text="see its number in the list above", story=told)
+    row = {"type": "array", "minItems": len(got), "maxItems": len(got), "items": obj(number={"type": "integer", "minimum": 1, "maximum": len(got)}, **VERDICT)}
+    answers = ask(prompt, obj(videos=row), 210 * len(got), image=[m for _, m, _ in got])["videos"]
+    if [v["number"] for v in answers] != list(range(1, len(got) + 1)):
+        raise ValueError("the answers do not belong to the videos in order")
+    return {p["url"]: good for (p, _, seconds), v in zip(got, answers) if (good := usable(p, v, seconds, told))}
+
+
+def looks_right(post: dict, told: str) -> dict | None:
+    """The caption and the best moment of a post that shows the story, or None. The text of a post can promise anything, so the model has to see the pictures."""
+    if not (got := moments(post)):
+        return None
     try:
-        v = ask(LOOK.format(text=post["text"][:300], story=told), obj(seen=text(120), **{k: {"type": "boolean"} for k in ("filmed", "lettering", "talking", "wounded", "cheerful", "related")}, best={"type": "integer", "minimum": 1, "maximum": 3}, title=text(32)), 210,
-                image="data:image/jpeg;base64," + base64.b64encode(data.getvalue()).decode())
-    except (requests.RequestException, json.JSONDecodeError, KeyError) as e:
+        v = ask(LOOK.format(text=post["text"][:300], story=told), obj(**VERDICT), 210, image=got[0])
+    except (requests.RequestException, json.JSONDecodeError, KeyError, RuntimeError) as e:  # RuntimeError: codex failed
         print("  not looked at, so not used:", post["url"], str(e)[:100])
         return None
+    return usable(post, v, got[1], told)
+
+
+def usable(post: dict, v: dict, seconds: float, told: str) -> dict | None:
     print("  look:", post["url"], v)
     if not v["filmed"] or not v["related"] or v["lettering"] or v["talking"] or v["wounded"] or v["cheerful"] and re.search(DEAD, told, re.I):  # no smiles over the dead
         return None
-    return {"title": v["title"].strip() or "Video", "best": (v["best"] - 1) / 2}
+    return {"title": v["title"].strip() or "Video", "best": (v["best"] - 1) / 2, "seconds": seconds}
 
 
 EVENT = """These {n} pictures, numbered from left to right and top to bottom, are the lead photos of news articles about this story:
@@ -369,7 +410,7 @@ def event_photo(group: dict, story: dict) -> dict | None:
     try:
         pick = ask(EVENT.format(n=len(found), story=story["headline"] + "\n" + " ".join(b["text"] for b in story["beats"])), obj(seen=text(200), pick={"type": "integer", "minimum": 0, "maximum": len(found)}), 150,
                    image="data:image/jpeg;base64," + base64.b64encode(data.getvalue()).decode())
-    except (requests.RequestException, json.JSONDecodeError, KeyError) as e:
+    except (requests.RequestException, json.JSONDecodeError, KeyError, RuntimeError) as e:  # RuntimeError: codex failed
         print("  article photos not looked at, so not used:", str(e)[:100])
         return None
     print("  photo:", len(found), pick)

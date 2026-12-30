@@ -3,6 +3,10 @@ __pycache__/
 *.pyc
 logs/
 output/
+# upload logins
+secrets.json
+client_secret*.json
+.lock
 .agents/
 news_24h/.cache/
 dossier.tgz

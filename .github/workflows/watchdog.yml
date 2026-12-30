@@ -1,0 +1,22 @@
+name: watchdog
+# Looks from outside: watchdog.py cannot report that its own computer is down. Switch it on when the server runs:
+# gh variable set WATCHDOG --body on
+on:
+  schedule:
+    - cron: "0 18 * * *" # the edition starts at 04:30 in New York
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  look:
+    if: vars.WATCHDOG == 'on'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          today=$(date -u +%F)
+          n=$(gh release list --limit 50 --json tagName,publishedAt --jq "[.[] | select((.tagName | startswith(\"news-savy-\")) and .publishedAt >= \"$today\")] | length")
+          [ "$n" -gt 0 ] || gh issue create --title "Watchdog: no package on $today" --body "No news-savy release was published today. Is the server up? See logs/watchdog.log on it."

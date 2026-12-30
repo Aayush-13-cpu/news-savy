@@ -11,6 +11,7 @@ match the MP4 to the frame; without production/audio they fall back to the story
 import argparse
 import json
 import re
+import subprocess
 import sys
 import wave
 from datetime import date
@@ -82,6 +83,14 @@ def lead_beat(board):
 def thumbnail(dossier, board, beat, day_ne, path):
     ref = beat.get("asset_ref") if beat["visual_type"] == "IMAGE_PAN" else rb.card_photos(dossier, board).get(beat.get("story_id"))
     src = rb.assets(dossier).get(ref or "")
+    shots = dossier / "production/shots.json"
+    row = json.loads(shots.read_text(encoding="utf-8")).get(beat.get("story_id"), []) if shots.is_file() else []
+    if shot := next((s for kind in ("photo", "clip") for s in row if s["kind"] == kind and not s["credit"].startswith("File")), None):
+        src = shots.parent / "shots" / shot["file"]
+        if shot["kind"] == "clip":   # one moment of the footage
+            frame = path.with_name("thumbnail_frame.jpg")
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{shot['seconds'] / 2:.2f}", "-i", str(src), "-frames:v", "1", "-q:v", "2", str(frame)], check=True)
+            src = frame
     img = None
     if src and src.is_file():
         try:

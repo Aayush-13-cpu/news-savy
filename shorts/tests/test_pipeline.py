@@ -6,12 +6,13 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from pipeline import media, posts, write
+from pipeline import clips, media, posts, write
 from pipeline.audio import spoken
 from pipeline.build import chunks, frame, outline, seen, when
 from pipeline.audio import tidy
 from pipeline.clips import cut, fetch_media, flat, from_bluesky, from_telegram, from_x
 from pipeline.common import locate
+from pipeline.footage import excerpt, order
 from pipeline.media import near
 from pipeline.people import fits
 from pipeline.scrape import cluster, newest
@@ -145,6 +146,18 @@ def test_only_two_clips_that_look_right_are_used(monkeypatch):
     assert [(p["url"], p["title"]) for p in found] == [("2", "Fire in Havana"), ("3", "Fire in Havana")] and looked == ["0", "2", "3"] and used == {"9", "2", "3"}
 
 
+def test_all_clips_of_a_story_are_looked_at_in_one_question(monkeypatch):
+    good = {"seen": "x", "filmed": True, "lettering": False, "talking": False, "wounded": False, "cheerful": False, "related": True, "best": 2, "title": "Port"}
+    posts, asked = [{"url": u, "text": u} for u in "abc"], []
+    monkeypatch.setattr(write, "moments", lambda p: None if p["url"] == "b" else (p["url"], 8.0))  # b cannot be downloaded
+    answers = [good | {"number": 1, "wounded": True}, good | {"number": 2}]
+    monkeypatch.setattr(write, "ask", lambda *a, **k: asked.append(k["image"]) or {"videos": answers})
+    assert write.look_together(posts, "A fire") == {"c": {"title": "Port", "best": 0.5, "seconds": 8.0}} and asked == [["a", "c"]]
+    answers.reverse()
+    with pytest.raises(ValueError):
+        write.look_together(posts, "A fire")
+
+
 def test_one_weak_sentence_does_not_lose_the_story(monkeypatch):
     story = {"countries": ["Cuba"], "photos": [], "search": [], "strap": "Fire kills 99 in Havana", "topic": "DISASTER", "beats": [BEAT, BEAT | {"text": "The army says the fire is still burning there.", "number": ""}, BEAT | {"text": "People of Havana have never seen this before.", "number": ""}]}
     monkeypatch.setattr(write, "ask", lambda prompt, *a, **k: {"sentences": [{"supported": i != 2, "problem": "x"} for i in range(4)]} if "Sentences from" in prompt else copy.deepcopy(story))
@@ -250,7 +263,7 @@ def test_no_smiles_over_the_dead(monkeypatch):
     monkeypatch.setattr(write, "clips", fake)
     monkeypatch.setattr(write, "ask", lambda *a, **k: seen)
     assert write.looks_right({"url": "u", "text": "t"}, "41 people were killed") is None
-    assert write.looks_right({"url": "u", "text": "t"}, "The bridge is open again") == {"title": "People in Gaza", "best": 1.0}
+    assert write.looks_right({"url": "u", "text": "t"}, "The bridge is open again") == {"title": "People in Gaza", "best": 1.0, "seconds": 0.1}
 
 
 def test_photos_show_the_building_and_nothing_graphic(monkeypatch):
@@ -268,3 +281,25 @@ def test_every_clip_gives_a_still(tmp_path, best):  # the last moment once gave 
     source = tmp_path / "a.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=10:duration=4", str(source)], check=True)
     assert cut(source, tmp_path / "out", False, None, best) > 90 and Image.open(tmp_path / "out/still.jpg").width == 320
+
+
+def test_bulletin_shots_start_with_footage_and_mix_in_stills():
+    clips, stills = [{"file": "a", "seconds": 12.0}, {"file": "b", "seconds": 6.0}], [{"file": "p"}, {"file": "map"}, {"file": "article"}]
+    row = order(clips, stills)
+    assert [s["file"] for s in row] == ["a", "p", "b", "a", "map", "article"]
+    assert row[3]["start"] == 6.5 and order([], stills) == stills  # a long clip comes back with its second half
+
+
+def test_an_unreachable_site_is_asked_only_once(monkeypatch):
+    asked = []
+
+    def get(url, **k):
+        asked.append(url)
+        raise clips.requests.ConnectTimeout()
+    monkeypatch.setattr(clips.http, "get", get)
+    assert clips.posts() == [] and len(asked) == 3
+
+
+def test_article_card_has_whole_words_and_no_page_labels():
+    assert excerpt("- Published\n Google said on Tuesday") == "Google said on Tuesday"
+    assert excerpt("Leaders met, then left", 13) == "Leaders met…"

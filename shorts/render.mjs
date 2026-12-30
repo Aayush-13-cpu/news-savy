@@ -27,7 +27,7 @@ let failed = null;
 const mode = process.argv[2];
 try {
   const page = await browser.newPage();
-  await page.setViewport({ width: 1080, height: mode === '--posts' ? 1350 : 1920 });
+  await page.setViewport({ width: 1080, height: mode === '--posts' ? 1440 : 1920 });
   page.on('pageerror', (e) => { failed = e; });
   page.on('console', (m) => m.type() === 'error' && console.error('page:', m.text()));
   await page.goto(`http://127.0.0.1:${server.address().port}/engine/${{ '--gallery': 'gallery', '--posts': 'post' }[mode] ?? 'index'}.html`);

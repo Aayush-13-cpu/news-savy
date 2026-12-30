@@ -1,7 +1,7 @@
 name: daily-bulletin
 # The long bulletin on GitHub runners, started by generate.py. desk=codex: scrape only, then ChatGPT writes the script on
 # the owner's computer and a second run (date=ID) voices and renders it. desk=gemma: an open model writes it here.
-# Everything lives in the release bulletin-ID: dossier.tgz (material and script), then the MP4 and its YouTube package.
+# Everything lives in the draft release bulletin-ID, which only the owner sees; generate.py publishes the whole package: dossier.tgz (material and script), then the MP4 and its YouTube package.
 # Git only keeps each day's story list, so that the next days do not repeat a story. No paid service.
 on:
   workflow_dispatch:
@@ -44,8 +44,8 @@ jobs:
         env:
           GIVEN: ${{ inputs.date }}
           HOURS: ${{ inputs.hours }}
-        run: |   # same ids as run_daily_news.sh: 12 h -> broadcast date + am/pm, 24 h -> broadcast morning
-          if [ "$HOURS" = 12 ]; then ID=$(TZ=Asia/Kathmandu date -d '+3 hours' +%Y-%m-%d-%P); else ID=$(TZ=Asia/Kathmandu date -d '+8 hours' +%Y-%m-%d); fi
+        run: |   # 12 h -> broadcast date + am/pm, 24 h -> the date where the viewers are, the same all day so that a retry keeps it
+          if [ "$HOURS" = 12 ]; then ID=$(TZ=Asia/Kathmandu date -d '+3 hours' +%Y-%m-%d-%P); else ID=$(TZ=America/New_York date +%Y-%m-%d); fi
           echo "date=${GIVEN:-$ID}" >> "$GITHUB_OUTPUT"
       - if: inputs.date == ''
         uses: actions/setup-python@v5
@@ -86,7 +86,7 @@ jobs:
           DATE: ${{ steps.date.outputs.date }}
         run: |
           tar czf dossier.tgz -C news_24h/dossiers "daily-$DATE"
-          gh release view "bulletin-$DATE" >/dev/null 2>&1 || gh release create "bulletin-$DATE" --prerelease --title "bulletin-$DATE (being made)" --notes "The day's material. The video follows."
+          gh release view "bulletin-$DATE" >/dev/null 2>&1 || gh release create "bulletin-$DATE" --draft --title "bulletin-$DATE (being made)" --notes "The day's material. The video follows."
           gh release upload "bulletin-$DATE" dossier.tgz --clobber
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -166,6 +166,6 @@ jobs:
         run: |
           P="$D/production"
           cp "$P/narration_script_ne.txt" script.txt
-          tar czf dossier.tgz --exclude='*.mp4' --exclude='production/audio' -C news_24h/dossiers "daily-$DATE"
+          tar czf dossier.tgz --exclude='news_savy_*.mp4' --exclude='production/audio' -C news_24h/dossiers "daily-$DATE"
           gh release upload "bulletin-$DATE" "$P"/news_savy_*.mp4 "$P"/{thumbnail.png,youtube_title.txt,youtube_description.md,REVIEW.md} script.txt dossier.tgz --clobber
-          gh release edit "bulletin-$DATE" --prerelease=false --latest --title "$(cat "$P/youtube_title.txt")" --notes-file "$P/youtube_description.md"
+          gh release edit "bulletin-$DATE" --title "$(cat "$P/youtube_title.txt")" --notes-file "$P/youtube_description.md"

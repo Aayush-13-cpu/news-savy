@@ -110,7 +110,7 @@ def search(query: str, isos: tuple[str, ...]) -> list[dict]:
     return sorted(out, key=lambda p: -(p["year"] // 6))
 
 
-def photos(queries: list[str], isos: list[str], folder: Path, story: int, used: set[str], most: int = 3) -> list[dict]:
+def photos(queries: list[str], isos: list[str], folder: Path, story: int, used: set[str], most: int = 3, size: tuple[int, int] = (1296, 724)) -> list[dict]:
     """One picture for each query that has a good match, up to `most`."""
     folder.mkdir(parents=True, exist_ok=True)
     out = []
@@ -122,7 +122,7 @@ def photos(queries: list[str], isos: list[str], folder: Path, story: int, used: 
         try:
             for p in [p for p in search(q, where) if p["image"] not in used][:3]:
                 dest = folder / f"{story}_{len(out)}.jpg"
-                ImageOps.fit(Image.open(fetch(p["image"], CACHE / "photos" / (hashlib.sha256(p["image"].encode()).hexdigest()[:20] + ".jpg"))).convert("RGB"), (1296, 724), centering=(0.5, 0.4)).save(dest, quality=92)
+                ImageOps.fit(Image.open(fetch(p["image"], CACHE / "photos" / (hashlib.sha256(p["image"].encode()).hexdigest()[:20] + ".jpg"))).convert("RGB"), size, centering=(0.5, 0.4)).save(dest, quality=92)
                 used.add(p["image"])
                 out.append({"src": f"/work/photos/{dest.name}", "title": q, "credit": f"FILE {p['year']} · {p['artist'][:16].upper()}",
                             "full_credit": f"{p['artist']}, {p['license']}, {p['year']}", "page": p["page"]})

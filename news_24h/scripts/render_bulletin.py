@@ -35,7 +35,7 @@ W, H, FPS, SR = 1920, 1080, 25, 48000
 TICKER_LABEL, AI_NOTICE, AI_NOTICE_SECS = "TOP STORIES", "AI voice", 10.0
 TARGET_LUFS, TRUE_PEAK_DBTP = -14, -1
 SUPER = 2                            # camera moves are cropped at 2x and scaled down: half-pixel steps, no stutter
-WIPE_IN, WIPE_OUT, XFADE = 0.45, 0.35, 0.4
+WIPE_IN, WIPE_OUT, XFADE = 0.45, 0.35, 0.24
 FONT_DIRS = [Path(p) for p in os.environ.get("NEWS_FONT_DIR", "").split(":") if p] + \
             [Path("/usr/share/fonts/truetype/noto"), Path("/usr/share/fonts/opentype/noto")]
 SCHEMA = Path(__file__).resolve().parent.parent / "sources/segments_schema.json"
@@ -331,7 +331,7 @@ def subtitle_card(text, path):
 
 
 def corner_tag(text, y, path):
-    """Small right-aligned tag under the channel chrome: media credit (Photo/Video: outlet) or the AI-voice notice."""
+    """Small right-aligned tag: media credit (Photo/Video: outlet) or the AI-voice notice. Credits of clips sit low, because publishers' own logos are at the top."""
     def paint(d):
         f = font(28)
         tw = int(f.getlength(text))
@@ -436,8 +436,9 @@ def plan(board, voice_len):
     out = []
     for i, beat in enumerate(board):
         prev, nxt = (board[i - 1] if i else None), (board[i + 1] if i + 1 < len(board) else None)
-        same = lambda a, b: bool(a and b and a.get("asset_ref") and a.get("asset_ref") == b.get("asset_ref")
-                                 and a["visual_type"] == b["visual_type"] != "SEGMENT_BUMPER")
+        same = lambda a, b: bool(a and b and "SEGMENT_BUMPER" not in (a["visual_type"], b["visual_type"])   # a story runs through without a wipe
+                                 and (a.get("story_id") and a.get("story_id") == b.get("story_id")
+                                      or a.get("asset_ref") and a.get("asset_ref") == b.get("asset_ref") and a["visual_type"] == b["visual_type"]))
         cont_in, cont_out = same(prev, beat), same(beat, nxt)
         cue = beat["audio_cue"]
         lead = 1.6 if cue == "intro_sting" else 1.0 if cue in STINGS else 0.15 if cont_in else 0.5 if i else 0.2   # the first word comes at once
@@ -476,6 +477,10 @@ def camera(n, run, offset):
             f"scale={W}:{H}:flags=area,setsar=1,format=yuv420p")
 
 
+# one colour format for photos and clips: the segments are joined without encoding again, and players stumble where it changes
+COLOUR = "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709"
+
+
 def render_segment(shots, items, p, chrome_png, ticker, panel, n, out, tint=None):
     """tint: (full-frame png, end_s) over the picture, under everything else. shots: [(start_s, still or ('clip', path))]; items: [(png, (x, y), start, end, motion)] motion: up|left|None."""
     secs = p["frames"] / FPS
@@ -486,7 +491,7 @@ def render_segment(shots, items, p, chrome_png, ticker, panel, n, out, tint=None
         c1 = secs if k + 1 == len(shots) else t1 - XFADE / 2
         length = c1 - c0 + (XFADE if k + 1 < len(shots) else 0)
         if isinstance(src, tuple):   # B-roll clip
-            inputs += ["-stream_loop", "-1", "-i", str(src[1])]
+            inputs += ["-stream_loop", "-1", *(["-ss", f"{src[2]:.2f}"] if len(src) > 2 else []), "-i", str(src[1])]
             # the whole frame over its own blurred copy: phone video is portrait and a 16:9 crop would cut heads off
             vf = (f"split[a{k}][b{k}];[a{k}]scale={W // 8}:{H // 8}:force_original_aspect_ratio=increase,crop={W // 8}:{H // 8},gblur=6,"
                   f"scale={W}:{H},eq=brightness=-0.12[a{k}s];[b{k}]scale={W}:{H}:force_original_aspect_ratio=decrease[b{k}s];"
@@ -495,10 +500,10 @@ def render_segment(shots, items, p, chrome_png, ticker, panel, n, out, tint=None
             inputs += ["-i", str(src)]
             span, off = (p["run"], p["run_offset"]) if len(shots) == 1 else (length, 0)
             vf = camera(n + k, span, off)
-        graph.append(f"[{k}:v]{vf},trim=duration={length:.3f},setpts=PTS-STARTPTS,fps={FPS}[s{k}]")
+        graph.append(f"[{k}:v]{vf},{COLOUR},trim=duration={length:.3f},setpts=PTS-STARTPTS,fps={FPS}[s{k}]")
     acc = "s0"
     for k in range(1, len(shots)):
-        graph.append(f"[{acc}][s{k}]xfade=transition=smoothleft:duration={XFADE}:offset={shots[k][0] - XFADE / 2:.3f}[x{k}]")
+        graph.append(f"[{acc}][s{k}]xfade=transition=fade:duration={XFADE}:offset={shots[k][0] - XFADE / 2:.3f}[x{k}]")
         acc = f"x{k}"
     idx = len(shots)
 
@@ -550,7 +555,7 @@ def render_segment(shots, items, p, chrome_png, ticker, panel, n, out, tint=None
             acc = "wo"
         else:
             graph.append("[pb]nullsink")
-    graph.append(f"[{acc}]format=yuv420p[v]")
+    graph.append(f"[{acc}]{COLOUR}[v]")
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(graph), "-map", "[v]",
          "-frames:v", str(p["frames"]), "-r", str(FPS), "-an",
          "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p", str(out)])
@@ -774,8 +779,8 @@ def mix_filter(voice, mfx, arranged):
     consonants; the synthesized beds need the compressor's duck."""
     duck = (f"[sc]anullsink;[{mfx}:a]equalizer=f=2200:t=o:w=2:g=-4[duck];" if arranged
             else f"[{mfx}:a][sc]sidechaincompress=threshold=0.02:ratio=7:attack=20:release=450[duck];")
-    return (f"[{voice}:a]highpass=f=70,equalizer=f=250:t=q:w=1.2:g=-1.5,equalizer=f=3000:t=q:w=1:g=1.5,"
-            f"acompressor=threshold=-20dB:ratio=3:attack=6:release=120:makeup=2,pan=stereo|c0=c0|c1=c0,asplit=2[vo][sc];{duck}"
+    return (f"[{voice}:a]highpass=f=60,equalizer=f=120:t=q:w=0.9:g=2.5,equalizer=f=300:t=q:w=1.2:g=-2,equalizer=f=3200:t=q:w=1:g=2.5,"
+            f"acompressor=threshold=-22dB:ratio=4:attack=6:release=120:makeup=2,pan=stereo|c0=c0|c1=c0,asplit=2[vo][sc];{duck}"
             f"[vo][duck]amix=inputs=2:normalize=0,loudnorm=I={TARGET_LUFS}:TP={TRUE_PEAK_DBTP}:LRA=11,aresample=48000[a]")
 
 
@@ -830,6 +835,59 @@ def picture(beat, files, dossier, work, cache):
         except OSError:
             cache[src] = None
     return cache[src]
+
+
+def article_still(shot, path):
+    """The report that the story rests on: who published it, its own headline and first words, on a News Savy card."""
+    bw, bh = big_size()
+    s = bw / (W * 1.12)
+    img = ImageOps.fit(Image.open(BACKDROP).convert("RGB"), (bw, bh)).point(lambda v: v * 0.45)
+    d = ImageDraw.Draw(img)
+    box = lambda x0, y0, x1, y1, fill: d.rectangle([int(v * s) for v in (x0, y0, x1, y1)], fill=fill)
+    say = lambda x, y, t, size, fill, bold=False: d.text((int(x * s), int(y * s)), t, font=font(int(size * s), bold), fill=fill)
+    head = wrap(shot["headline"], font(62, True), 1290, 3)
+    more = wrap(shot["excerpt"], font(36), 1290, 3) if shot.get("excerpt") else []
+    bottom = 330 + 78 * len(head) + 52 * len(more) + 40
+    box(375, 170, 1775, bottom, (247, 248, 251))
+    box(375, 170, 387, bottom, RED)
+    say(430, 205, shot["outlet"].upper(), 40, RED, True)
+    say(430, 258, f"{date.fromisoformat(shot['published']):%d %B %Y}", 30, (96, 108, 134))
+    for i, line in enumerate(head):
+        say(430, 310 + 78 * i, line, 62, BLUE, True)
+    for i, line in enumerate(more):
+        say(430, 325 + 78 * len(head) + 52 * i, line, 36, (60, 72, 98))
+    img.save(path)
+
+
+def story_shots(dossier, still, article, country):
+    """story id -> [(picture, credit)] from production/shots.json (shorts/pipeline/footage.py), without the ones that cannot be used."""
+    file, out = dossier / "production/shots.json", {}
+    for sid, row in (json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}).items():
+        shots = []
+        for s in row:
+            path = dossier / "production/shots" / Path(s.get("file", "")).name
+            if s["kind"] == "clip":
+                pic = ("clip", path, s["start"]) if path.is_file() and has_video(path) else None
+            else:
+                pic = country(sid) if s["kind"] == "map" else article(s) if s["kind"] == "article" else still(path) if path.is_file() else None
+            if pic:
+                shots.append((pic, {"clip": "Video: ", "photo": "Photo: ", "article": "Report: ", "map": ""}[s["kind"]] + (s.get("credit") or s.get("outlet") or "")))
+        if shots:
+            out[sid] = shots
+    return out
+
+
+def cutting(cuts, secs, shortest=3.0, longest=7.5):
+    """When the picture changes: with the sentences, but no shot is shorter or much longer than the eye likes."""
+    marks = [0.0]
+    for c in [*cuts[1:], secs]:
+        if c - marks[-1] < shortest and c < secs:
+            continue
+        if c == secs and c - marks[-1] < shortest and len(marks) > 1:
+            marks.pop()
+        parts = max(1, round((c - marks[-1]) / longest + 0.3))
+        marks += [marks[-1] + (c - marks[-1]) * k / parts for k in range(1, parts + 1)]
+    return marks[:-1]
 
 
 def card_photos(dossier, board):
@@ -889,9 +947,25 @@ def render(dossier):
         for b, c in zip(board, cards):
             if c and b.get("story_id"):
                 behind.setdefault(b["story_id"], c)
+        spots = {b["story_id"]: b for b in reversed(board) if b.get("story_id")}
+        def fresh_still(path, draw=None):
+            if path not in stills:
+                stills[path] = work / f"still_{len(stills)}.bmp"
+                try:
+                    (draw or prepare_still)(path, stills[path])
+                except (OSError, ValueError) as error:
+                    print(f"  picture left out: {error}", flush=True)
+                    stills[path] = None
+            return stills[path]
+        footage = story_shots(dossier, fresh_still, lambda s: fresh_still(s["page"], lambda _, out: article_still(s, out)),
+                              lambda sid: country({**spots[sid], "place": places.get(sid)}) if sid in spots else None)
+        turn = dict.fromkeys(footage, 0)                      # how many of its shots a story has shown
+        for sid, row in footage.items():
+            behind[sid] = row[0][0]
         tint = work / "tint.png"
         tint_layer(tint)
         lead_photo = next((photo(b) for b in board if b.get("role") == "lead"), None)
+        lead_photo = next((pic for b in board if b.get("role") == "lead" for pic, credit in footage.get(b["story_id"], []) if credit.startswith("Photo")), lead_photo)
         for n, (beat, p) in enumerate(zip(board, plans)):
             sidecar = audio_dir / f"{beat['beat_id']}.json"
             parts = sentences(beat["narration_text_ne"])
@@ -921,7 +995,9 @@ def render(dossier):
                     if sid is None:
                         items.append((png(f"h{k}"), title_card(beat.get("lower_third_title_ne", ""), today_ne, png(f"h{k}")), start + 0.15, end - 0.1, "up"))
                         continue
-                    pic = behind.get(sid, bg)
+                    pic, credit = next(((p, c) for p, c in footage.get(sid, [])[2 if recap else 0:] if isinstance(p, tuple)), (behind.get(sid, bg), ""))   # the recap shows other footage than the open
+                    if credit:
+                        items.append((png(f"c{k}"), corner_tag(credit, 660, png(f"c{k}")), start, end, None))
                     if k == 0:
                         shots = [(0.0, pic)]
                     elif shots[-1][1] != pic:                 # already running: let it play on
@@ -930,12 +1006,36 @@ def render(dossier):
                     items.append((png(f"h{k}"), headline_banner(text, png(f"h{k}"), tag), start + 0.2, end if k + 1 == len(parts) else end - 0.1, "left"))
             elif beat["segment"] in ("open", "close"):        # ident and close: the logo
                 show_ticker = False
-                items.append((png("mark"), title_card("", TAGLINE.format(window(dossier)), png("mark"), mark=True), 0.3, secs, "up"))
+                told = board[0].get("headline_ids") or []
+                ahead = [s for sid, row in footage.items() if sid not in told for s in row if isinstance(s[0], tuple) and not s[0][2]]
+                logo = min(3.2, secs / 2) if beat["segment"] == "open" and ahead else secs   # then footage of what is still to come; the close keeps the logo for YouTube's end screen
+                items.append((png("mark"), title_card("", TAGLINE.format(window(dossier)), png("mark"), mark=True), 0.3, logo, "up"))
+                if logo < secs:
+                    tinted, starts = logo, [logo + (secs - logo) * k / 3 for k in range(min(3, len(ahead)))]
+                    for k, start in enumerate(starts):
+                        pic, credit = ahead[k * len(ahead) // len(starts)]
+                        shots.append((start, pic))
+                        items.append((png(f"c{k}"), corner_tag(credit[:90], 766, png(f"c{k}")), start, starts[k + 1] if k + 1 < len(starts) else secs, None))
             elif kind == "SEGMENT_BUMPER":
                 show_ticker = False
                 items.append((png("t"), title_card(beat.get("lower_third_title_ne") or label, today_ne, png("t")), 0.15, secs, "up"))
                 for k, text in enumerate(parts[1:], 1):       # "first, national politics" appears as it is said
                     items.append((png(f"s{k}"), subtitle_card(text, png(f"s{k}")), cuts[k], secs, "up"))
+            elif beat.get("story_id") in footage:             # clips, photos, the article and the map under the voice, cut on the sentences
+                row, first = footage[beat["story_id"]], turn[beat["story_id"]]
+                marks = cutting(cuts, secs)
+                turn[beat["story_id"]] += len(marks)
+                shots, tinted = [], 0.0
+                chrome_png = png("chrome")
+                chrome(label, today_ne, chrome_png)
+                for k, start in enumerate(marks):
+                    pic, credit = row[(first + k) % len(row)]
+                    shots.append((start, pic))
+                    if credit:
+                        items.append((png(f"c{k}"), corner_tag(credit[:90], 766, png(f"c{k}")), start, marks[k + 1] if k + 1 < len(marks) else secs, None))
+                fresh = not n or board[n - 1].get("story_id") != beat["story_id"]
+                items.append((png("l3"), lower_third(beat.get("lower_third_title_ne", ""), beat.get("lower_third_source_ne", ""), png("l3"), beat.get("rank"), beat.get("kicker")),
+                              max(0.0, p["lead"] - 0.1) if fresh else 0.0, secs, "left" if fresh else None))
             elif still is None:                               # DATA_CARD, or a story whose picture is missing
                 chrome_png = png("chrome")
                 chrome(label, today_ne, chrome_png)

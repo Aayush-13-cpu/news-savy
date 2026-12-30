@@ -49,7 +49,7 @@ def posts(plan: dict, script: dict) -> list[dict]:
 
 def caption(post: dict) -> str:
     tags = " ".join("#" + re.sub(r"\W", "", t) for t in [CHANNEL["name"], *post["tags"], "WorldNews", "News"])
-    return "\n\n".join(filter(None, [post["caption"], f"Picture: {post['by']}" if post["by"] else "", f"Watch the full video on our channel and follow {CHANNEL['name']}.", tags]))
+    return "\n\n".join(filter(None, [post["caption"], f"Picture: {post['by']}" if post["by"] else "", f"Watch the full bulletin on YouTube and follow {CHANNEL['name']}.", tags]))
 
 
 if __name__ == "__main__":

@@ -105,6 +105,9 @@ def posts() -> list[dict]:
                 return None
             r.raise_for_status()
             found = parse(r.text)
+        except requests.ConnectTimeout:
+            print(f"{a['site']}: cannot be reached from this connection, skipped")
+            return None
         except (requests.RequestException, KeyError, TypeError, ValueError) as e:  # a changed page must not stop the video
             print(f"{a['site']} {a['handle']}: {type(e).__name__} {str(e)[:80]}")
             return []
