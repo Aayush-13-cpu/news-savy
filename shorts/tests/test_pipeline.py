@@ -290,6 +290,15 @@ def test_bulletin_shots_start_with_footage_and_mix_in_stills():
     assert row[3]["start"] == 6.5 and order([], stills) == stills  # a long clip comes back with its second half
 
 
+def test_a_clip_is_loaded_only_once(monkeypatch, tmp_path):
+    loaded = []
+    monkeypatch.setattr(clips, "KEEP", tmp_path)
+    monkeypatch.setattr(clips, "load", lambda url, dest: loaded.append(url) or dest.write_text("film"))
+    for name in "ab":
+        clips.fetch_media("https://x/1", tmp_path / name)
+    assert loaded == ["https://x/1"] and (tmp_path / "b").read_text() == "film"
+
+
 def test_an_unreachable_site_is_asked_only_once(monkeypatch):
     asked = []
 

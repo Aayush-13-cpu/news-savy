@@ -8,12 +8,14 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
 import requests
 
+from . import clips as loader
 from .clips import FPS, SITES, fetch_media, posts
 from .common import countries, locate
 from .media import open_photo, photos
@@ -112,7 +114,8 @@ def main(dossier: Path) -> None:
         return order(clips, stills)
 
     shots, seen = {}, set()  # two stories looked at the same time can pick one post
-    with ThreadPoolExecutor(2) as pool:
+    with tempfile.TemporaryDirectory() as kept, ThreadPoolExecutor(2) as pool:
+        loader.KEEP = Path(kept)
         for sid, row in zip(ids, pool.map(one, range(len(ids)))):
             shots[sid] = [s for s in row if s["kind"] in ("map", "article") or (s["page"], s.get("start")) not in seen]
             seen |= {(s["page"], s.get("start")) for s in shots[sid] if "page" in s}

@@ -2,6 +2,7 @@
 
 The list holds accounts that publish their own material. Reposts are skipped: nobody can tell who filmed them, or when.
 """
+import hashlib
 import json
 import re
 import shutil
@@ -129,11 +130,24 @@ def posts() -> list[dict]:
     return sorted((p for p in found if datetime.fromisoformat(p["time"]) > since), key=lambda p: p["time"], reverse=True)
 
 
+KEEP: Path | None = None  # a folder for footage.py: what ChatGPT looked at is used without loading it a second time
+
+
 def fetch_media(url: str, dest: Path) -> None:
+    kept = KEEP and KEEP / hashlib.sha256(url.encode()).hexdigest()
+    if kept and kept.exists():
+        shutil.copy(kept, dest)
+        return
+    load(url, dest)
+    if kept:
+        shutil.copy(dest, kept)
+
+
+def load(url: str, dest: Path) -> None:
     if urlsplit(url).scheme != "https" or not HOSTS.search(urlsplit(url).hostname or ""):
         raise ValueError(f"unexpected media host in {url[:80]}")
     if url.endswith(".m3u8"):  # Bluesky serves its videos in pieces
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-protocol_whitelist", "https,tls,tcp,crypto", "-t", "20", "-i", url, "-c", "copy", "-f", "matroska", str(dest)], check=True, timeout=90)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-protocol_whitelist", "https,tls,tcp,crypto", "-t", "20", "-i", url, "-c", "copy", "-f", "matroska", str(dest)], check=True, timeout=240)
         return
     size = 0
     with http.get(url, headers=BROWSER, timeout=60, stream=True) as r, dest.open("wb") as f:
