@@ -1,5 +1,6 @@
 import copy
 import json
+import subprocess
 
 import numpy as np
 import pytest
@@ -9,7 +10,7 @@ from pipeline import media, posts, write
 from pipeline.audio import spoken
 from pipeline.build import chunks, frame, outline, seen, when
 from pipeline.audio import tidy
-from pipeline.clips import fetch_media, flat, from_bluesky, from_telegram, from_x
+from pipeline.clips import cut, fetch_media, flat, from_bluesky, from_telegram, from_x
 from pipeline.common import locate
 from pipeline.media import near
 from pipeline.people import fits
@@ -243,3 +244,16 @@ def test_photos_show_the_building_and_nothing_graphic(monkeypatch):
     monkeypatch.setattr(media.time, "sleep", lambda s: None)
     monkeypatch.setattr(media.http, "get", lambda *a, **k: Found())
     assert [p["image"] for p in media.search("Google headquarters", ("US",))] == ["Google Headquarters in California United States"]
+
+
+@pytest.mark.parametrize("best", [0.0, 0.5, 1.0])
+def test_every_clip_gives_a_still(tmp_path, best):  # the last moment once gave none, and with it no posts at all
+    source = tmp_path / "a.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=320x180:rate=10:duration=4", str(source)], check=True)
+    assert cut(source, tmp_path / "out", False, None, best) > 90 and Image.open(tmp_path / "out/still.jpg").width == 320
+
+
+def test_one_missing_picture_costs_one_post():
+    assert not posts.ready({"file": "a", "src": "/work/nothing.jpg"})
+    cover = {"file": "b", "pictures": ["/work/nothing.jpg", "/channel.json"]}
+    assert posts.ready(cover) and cover["pictures"] == ["/channel.json"]

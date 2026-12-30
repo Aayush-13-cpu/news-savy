@@ -35,7 +35,9 @@ try {
   const shot = async (t, extra = {}) => { await page.evaluate((t) => window.seek(t), t); if (failed) throw failed; return page.screenshot({ type: 'jpeg', quality: 96, optimizeForSpeed: true, ...extra }); };
   if (mode === '--posts') {
     mkdirSync(process.argv[3], { recursive: true });
-    for (const [i, name] of (await page.evaluate(() => window.names)).entries()) { await page.evaluate((i) => window.show(i), i); if (failed) throw failed; await page.screenshot({ path: join(process.argv[3], name), type: 'jpeg', quality: 95 }); }
+    for (const [i, name] of (await page.evaluate(() => window.names)).entries()) {
+      try { await page.evaluate((i) => window.show(i), i); await page.screenshot({ path: join(process.argv[3], name), type: 'jpeg', quality: 95 }); } catch (e) { console.error(`::warning::${name} left out: ${e.message}`); }
+    }
   } else if (mode === '--gallery') await page.screenshot({ path: process.argv[3], fullPage: true, type: 'jpeg', quality: 92 });
   else if (mode === '--stills') {
     const [dir, ...times] = process.argv.slice(3);

@@ -299,6 +299,8 @@ def extra_problems(out, task):
 
 
 def problems(out, task):
+    if wrong := [k for k in {*TEXT_KEYS, *BEATS, "brief"} if not isinstance(out.get(k, ""), str)]:
+        return [f"{', '.join(sorted(wrong))} must be text"]
     return core_problems(out, task) + extra_problems(out, task)
 
 

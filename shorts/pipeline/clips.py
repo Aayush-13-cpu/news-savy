@@ -4,6 +4,7 @@ The list holds accounts that publish their own material. Reposts are skipped: no
 """
 import json
 import re
+import shutil
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -166,8 +167,11 @@ def cut(source: Path, folder: Path, still: bool, trim: list[float] | None = None
                     "-frames:v", "1" if still else str(most), "-q:v", "4", str(folder / "%04d.jpg")], check=True, timeout=180)
     count = len(list(folder.glob("*.jpg")))
     count = next((max(90, i - 12) for i in range(90, count) if flat(folder / f"{i + 1:04d}.jpg")), count)  # the swipe to it takes a moment
-    if count:  # one moment in full size, for the news posts
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start + (count - 1) * best / FPS:.2f}", "-i", str(source), "-frames:v", "1", "-vf", f"scale='min(1920,iw)':-2{gamma}", "-q:v", "2", str(folder / "still.jpg")], check=True, timeout=60)
+    if count:  # one moment in full size, for the news posts. A little early: past the last frame ffmpeg saves nothing and calls it success
+        picture = folder / "still.jpg"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{max(start, start + (count - 1) * best / FPS - 0.25):.2f}", "-i", str(source), "-frames:v", "1", "-vf", f"scale='min(1920,iw)':-2{gamma}", "-q:v", "2", str(picture)], timeout=60)
+        if not picture.exists():
+            shutil.copy(folder / f"{1 + round((count - 1) * best):04d}.jpg", picture)
     return count
 
 

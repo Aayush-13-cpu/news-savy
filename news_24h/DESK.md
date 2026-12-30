@@ -47,6 +47,6 @@ At least 80% of stories, always the lead, carry a value line (`value_kind`: why,
 
 ## Output
 
-Write `production/written.json`: `{"order": [story_id, ...], "stories": {story_id: {headline_ne, source_ne, beat1, beat2, beat3, hook_ne, tease_ne, recap_ne, value_kind, value_ne, nation, brief, visual_checked?, map?}}, "tasks": {story_id: {optional overrides of plan.json, e.g. merged source, visuals, credits}}}`. Field names keep their old `_ne` suffix; all text is English. Briefs leave `beat2` and `beat3` empty.
+Write `production/written.json`: `{"order": [story_id, ...], "stories": {story_id: {headline_ne, source_ne, beat1, beat2, beat3, hook_ne, tease_ne, recap_ne, value_kind, value_ne, nation, brief, visual_checked?, map?}}, "tasks": {story_id: {optional overrides of plan.json, e.g. merged source, visuals, credits}}}`. Field names keep their old `_ne` suffix; all text is English. `brief` is text too: one or two written sentences for the day's summary. Stories 6 onwards leave `beat2` and `beat3` empty strings.
 
 Then run `../.venv/bin/python scripts/desk_open.py build <dossier>`: it checks every number against the sources and writes `production/storyboard.json`, `production/narration_script_ne.txt` and `DAILY_BRIEF_NE.md`. Fix what it reports, then run `python3 ../scripts/verify_dossier.py --mode daily_news <dossier>` until it prints `PASS`.

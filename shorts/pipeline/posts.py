@@ -7,6 +7,8 @@ import re
 import sys
 from pathlib import Path
 
+import requests
+
 from .common import CHANNEL, FLAG, ROOT, WORK, countries, fetch, plain
 
 MOST, NUMBERS = 10, 2
@@ -48,7 +50,7 @@ def posts(plan: dict, script: dict) -> list[dict]:
                 "face": next(({"src": c["src"], "name": c["name"]} for c in cards if c["kind"] == "face"), None), **pictures[0],
                 "caption": "\n\n".join([title, " ".join(b["text"] for b in s["beats"]), f"Source: {s['source']} {s['url']}"]), "tags": names}
         out.append(post)
-        if b := next((b for b in s["beats"] if b.get("stat") and b["stat"]["value"] >= 10), None):
+        if b := next((b for b in s["beats"] if b.get("stat") and (b["stat"]["value"] >= 10 or b["stat"]["suffix"].strip())), None):
             extra.append(post | pictures[-1] | {"kind": "number", "number": amount(b["stat"]), "text": b["text"], "face": None,
                                                 "caption": f"{b['text']}\n\nSource: {s['source']} {s['url']}"})
     cover = {"kind": "cover", "stories": [{"title": p["title"], "flag": p["places"][0]["flag"]} for p in out], "pictures": [p["src"] for p in out[:3]], "credit": " + ".join(re.sub(r" · \d\d [A-Z]{3}$", "", p["credit"]) for p in out[:3]), "by": "; ".join(p["by"] for p in out[:3] if p["by"]),
@@ -62,16 +64,27 @@ def caption(post: dict) -> str:
     return "\n\n".join(filter(None, [post["caption"], f"Picture: {post['by']}" if post["by"] else "", f"Watch the full video on our channel and follow {CHANNEL['name']}.", tags]))
 
 
-if __name__ == "__main__":
-    plan, script = json.loads((WORK / "plan.json").read_text()), json.loads(Path(sys.argv[1]).read_text())
-    made = posts(plan, script)
-    for p in made:
-        for place in p.get("places", []):  # the video fetches only the flags that it shows
+def ready(post: dict) -> bool:
+    """Are its flags and pictures there? One post that is not ready must not cost the others."""
+    try:
+        for place in post.get("places", []):  # the video fetches only the flags that it shows
             flag = ROOT / place["flag"].lstrip("/")
             fetch(FLAG.format(flag.stem.lower()), flag)
-        for src in p.get("pictures") or [p["src"]]:
-            if not (ROOT / src.lstrip("/")).is_file():
-                raise SystemExit(f"{p['file']}: the picture {src} is missing")
+    except (requests.RequestException, OSError) as e:
+        print(f"{post['file']} left out, no flag: {e}")
+        return False
+    missing = [src for src in post.get("pictures") or [post["src"]] if not (ROOT / src.lstrip("/")).is_file()]
+    if missing and "pictures" in post:
+        post["pictures"] = [src for src in post["pictures"] if src not in missing]
+        missing = missing if not post["pictures"] else []
+    if missing:
+        print(f"{post['file']} left out, no picture: {missing}")
+    return not missing
+
+
+if __name__ == "__main__":
+    plan, script = json.loads((WORK / "plan.json").read_text()), json.loads(Path(sys.argv[1]).read_text())
+    made = [p for p in posts(plan, script) if ready(p)]
     (WORK / "posts.json").write_text(json.dumps({"theme": CHANNEL["theme"], "date": plan["date"], "posts": made}, ensure_ascii=False))
     (WORK / "post-captions.txt").write_text("\n\n\n".join(f"===== {p['file']} =====\n\n{caption(p)}" for p in made) + "\n")
     print(len(made), "posts")

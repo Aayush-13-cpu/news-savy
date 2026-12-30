@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 MODEL = os.environ.get("CODEX_MODEL", "gpt-6-astra")
@@ -19,10 +20,13 @@ def run(prompt: str, folder: Path, images: list[Path] = (), schema: dict | None 
             cmd += ["--output-schema", str(shape)]
         for i in images:
             cmd += ["-i", str(i)]
-        try:
-            done = subprocess.run([*cmd, "-"], input=prompt, capture_output=True, text=True, timeout=minutes * 60)
-        except (subprocess.TimeoutExpired, FileNotFoundError) as e:
-            raise RuntimeError(f"codex: {type(e).__name__}") from e
-        if done.returncode or not out.exists():
-            raise RuntimeError(f"codex failed: {(done.stderr or done.stdout)[-400:]}")
-        return out.read_text()
+        for wait in (30, 0):  # one more try after a dropped connection
+            try:
+                done = subprocess.run([*cmd, "-"], input=prompt, capture_output=True, text=True, timeout=minutes * 60)
+                if not done.returncode and out.exists():
+                    return out.read_text()
+                fault = (done.stderr or done.stdout)[-400:]
+            except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+                fault = type(e).__name__
+            time.sleep(wait)
+        raise RuntimeError(f"codex failed: {fault}")

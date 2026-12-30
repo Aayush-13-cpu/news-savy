@@ -44,6 +44,24 @@ class Generate(unittest.TestCase):
         self.assertEqual(len(prompts), 2)
         self.assertIn("the number 9", prompts[1])
 
+    def test_a_failed_job_runs_again_by_itself(self):
+        states, calls = iter(["failure", "success"]), []
+
+        def gh(*a):
+            calls.append(a[:2])
+            if a[1] == "list":
+                return '[{"databaseId": 1, "createdAt": "9999", "url": "u"}]'
+            return '{"status": "completed", "conclusion": "%s"}' % next(states) if a[1] == "view" else ""
+        with mock.patch.object(generate, "gh", gh), mock.patch.object(generate.time, "sleep"):
+            generate.build("short")
+        self.assertIn(("run", "rerun"), calls)
+
+    def test_a_video_without_posts_is_still_delivered(self):
+        with mock.patch.object(generate, "build", side_effect=RuntimeError("posts")), mock.patch.object(generate, "gh", return_value="x.mp4"):
+            generate.build_reel("news-1")
+        with mock.patch.object(generate, "build", side_effect=RuntimeError("render")), mock.patch.object(generate, "gh", return_value=""), self.assertRaises(RuntimeError):
+            generate.build_reel("news-1")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,6 +7,7 @@ python3 generate.py                      # the long bulletin and the reel with i
 python3 generate.py long --hours 24      # only the bulletin (12 hours by default)
 python3 generate.py long --redo ID       # voice and render an existing bulletin again
 python3 generate.py short                # only the reel and posts
+python3 generate.py short --redo TAG     # render a reel and its posts again
 python3 generate.py short --story F      # render the hand-written story shorts/stories/F
 ```
 

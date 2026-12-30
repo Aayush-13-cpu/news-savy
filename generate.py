@@ -5,6 +5,7 @@ python3 generate.py                      the long bulletin and the reel with its
 python3 generate.py long [--hours 24]    only the bulletin (12 hours by default)
 python3 generate.py long --redo ID       voice and render an existing bulletin again, such as 2026-12-30-pm
 python3 generate.py short [--story F]    only the reel and posts; F is a hand-written file in shorts/stories/
+python3 generate.py short --redo TAG     render a reel and its posts again, such as news-2026-12-30-0618
 
 Everything ends up in a GitHub release; a copy is downloaded to output/<release>/. If codex cannot write (limit, no login),
 the open models on GitHub write instead, so no day is lost.
@@ -58,13 +59,21 @@ def build(kind: str, **inputs: str) -> dict:
         raise RuntimeError("the workflow run did not start")
     run = min(new, key=lambda r: r["createdAt"])
     print(f"{kind}: GitHub works at {run['url']}", flush=True)
-    end = time.time() + MAX_HOURS * 3600
+    end, retries = time.time() + MAX_HOURS * 3600, 2
     while time.time() < end:
-        state = json.loads(gh("run", "view", str(run["databaseId"]), "--json", "status,conclusion"))
+        try:
+            state = json.loads(gh("run", "view", str(run["databaseId"]), "--json", "status,conclusion"))
+        except (RuntimeError, ValueError):  # offline for a while: GitHub goes on working
+            state = {"status": "unknown"}
         if state["status"] == "completed":
-            if state["conclusion"] != "success":
+            if state["conclusion"] == "success":
+                return run | {"since": since}
+            if state["conclusion"] == "cancelled" or not retries:
                 raise RuntimeError(f"the build ended with {state['conclusion']}: {run['url']}")
-            return run | {"since": since}
+            retries -= 1  # a runner or a service that was down: only the failed jobs run again
+            print(f"{kind}: a job failed, trying it again", flush=True)
+            time.sleep(120)
+            gh("run", "rerun", str(run["databaseId"]), "--failed")
         time.sleep(60)
     raise RuntimeError(f"the build takes longer than {MAX_HOURS} hours: {run['url']}")
 
@@ -144,7 +153,10 @@ def long(hours: str, redo: str) -> str:
 
 # ---------- the reel and its posts ----------
 
-def short(story: str) -> str:
+def short(story: str, redo: str) -> str:
+    if redo:
+        build_reel(redo)
+        return redo
     if story:
         return made("news-", build("short", story=story))
     try:
@@ -157,8 +169,18 @@ def short(story: str) -> str:
     except FAILED as e:
         print(f"short: codex could not write it, the open model on GitHub does: {e}", file=sys.stderr, flush=True)
         return made("news-", build("short"))
-    build("short", release=tag)
+    build_reel(tag)
     return tag
+
+
+def build_reel(tag: str) -> None:
+    """The video is worth having even when the posts failed for good."""
+    try:
+        build("short", release=tag)
+    except RuntimeError as e:
+        if ".mp4" not in gh("release", "view", tag, "--json", "assets"):
+            raise
+        print(f"short: THE POSTS ARE MISSING, the video is there. Try: python3 generate.py short --redo {tag}\n{e}", file=sys.stderr, flush=True)
 
 
 # ---------- the last look ----------
@@ -192,7 +214,7 @@ def review(kind: str, folder: Path) -> str:
 
 
 def make(kind: str, a: argparse.Namespace) -> None:
-    tag = long(a.hours, a.redo) if kind == "long" else short(a.story)
+    tag = long(a.hours, a.redo) if kind == "long" else short(a.story, a.redo)
     folder = ROOT / "output" / tag
     folder.mkdir(parents=True, exist_ok=True)
     for name in json.loads(gh("release", "view", tag, "--json", "assets", "--jq", "[.assets[].name]")):
@@ -210,11 +232,11 @@ def main() -> int:
     args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     args.add_argument("what", nargs="?", choices=["all", "long", "short"], default="all")
     args.add_argument("--hours", choices=["12", "24"], default="12", help="news window of the long bulletin")
-    args.add_argument("--redo", default="", help="id of a bulletin to voice and render again")
+    args.add_argument("--redo", default="", help="bulletin id or reel release to render again")
     args.add_argument("--story", default="", help="a file in shorts/stories/")
     a = args.parse_args()
-    if a.redo and a.what != "long" or a.story and a.what != "short":
-        args.error("--redo goes with long, --story goes with short")
+    if a.redo and a.what == "all" or a.story and a.what != "short":
+        args.error("--redo goes with long or short, --story goes with short")
     bad = 0
     with ThreadPoolExecutor(2) as pool:  # both at the same time, and one that fails does not stop the other
         for kind, job in [(k, pool.submit(make, k, a)) for k in (["long", "short"] if a.what == "all" else [a.what])]:

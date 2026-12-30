@@ -385,5 +385,10 @@ class Package(unittest.TestCase):
         self.assertEqual(y.stamp(3725), "1:02:05")
 
 
+class WrongTypes(unittest.TestCase):
+    def test_a_flag_where_text_belongs_is_explained_not_a_crash(self):
+        self.assertEqual(d.problems({"brief": True}, {"beats": 3}), ["brief must be text"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,552 @@
+{
+ "date": "30 DEC 2026",
+ "stories": [
+  {
+   "headline": "US strikes Cuba live: Trump says Rubio in talks with Cuban leaders",
+   "strap": "US strikes Havana shipyard",
+   "people": [
+    "Donald Trump"
+   ],
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss",
+   "countries": [
+    "CU",
+    "US"
+   ],
+   "photos": [
+    "Havana naval shipyard",
+    "Havana"
+   ],
+   "search": [
+    "Havana airstrikes",
+    "Cuba bombardment"
+   ],
+   "beats": [
+    {
+     "text": "United States jets have struck Havana, the Cuban capital.",
+     "focus": "Havana",
+     "zoom": "city",
+     "red": [
+      "jets",
+      "struck"
+     ],
+     "props": [
+      {
+       "type": "strike",
+       "on": "struck",
+       "place": "Havana",
+       "from": "United States"
+      }
+     ]
+    },
+    {
+     "text": "The attack hit a naval shipyard, and nearby residents fear further strikes.",
+     "focus": "Havana",
+     "zoom": "city",
+     "red": [
+      "shipyard",
+      "fear"
+     ],
+     "props": [],
+     "headline": true
+    },
+    {
+     "text": "Cuba denies President Donald Trump's claims of talks and rejects his offensive weapons allegations.",
+     "focus": "Cuba",
+     "zoom": "country",
+     "red": [
+      "denies",
+      "rejects"
+     ],
+     "props": []
+    }
+   ],
+   "clips": [
+    {
+     "url": "https://bsky.app/profile/en.france24.com/post/3n5qcizrugl2c",
+     "time": "2026-12-28T14:02:00.451+00:00",
+     "text": "President Donald Trump said Monday the United States launched a strike against Cuba's drone and missile program, hitting a military facility and naval shipyard in Havana, after months of pressure on the island's communist government to leave power.",
+     "media": [
+      {
+       "kind": "video",
+       "url": "https://video.bsky.app/watch/did%3Aplc%3A6wtfzpgtmc6h6rgsnhkeaope/bafkreiabvkd2vstzdfk6ozn6yfqrh46vbqj5xwd62l7zc7fdsgosou7cem/playlist.m3u8"
+      }
+     ],
+     "name": "France 24",
+     "site": "bluesky",
+     "countries": [],
+     "title": "Buildings in Havana",
+     "best": 1.0
+    },
+    {
+     "url": "https://bsky.app/profile/euronews.com/post/3n5py3ab7qy27",
+     "time": "2026-12-28T10:55:20.241+00:00",
+     "text": "Cuban residents in Havana react to US strikes on Cuba as bombs hit a military facility and a naval shipyard. The attack comes after weeks of media reports suggesting that Trump could order an operation to oust the communist Cuban government.",
+     "media": [
+      {
+       "kind": "video",
+       "url": "https://video.bsky.app/watch/did%3Aplc%3A6uybbvnd3pfjh5oztjngzdss/bafkreiczxxfyexu3evm5bltdxjgfptkd5bscafkzonczgr3rpeda3rwzja/playlist.m3u8"
+      }
+     ],
+     "name": "Euronews",
+     "site": "bluesky",
+     "countries": [],
+     "title": "Sky over Havana",
+     "best": 0.5
+    }
+   ]
+  },
+  {
+   "headline": "Russian missile attack hits Kyiv hours before New Year ceasefire",
+   "strap": "Missiles hit Kyiv before truce",
+   "people": [],
+   "source": "France 24",
+   "url": "https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire",
+   "countries": [
+    "UA",
+    "RU",
+    "US"
+   ],
+   "photos": [
+    "Kyiv",
+    "Dnipro river"
+   ],
+   "search": [
+    "Kyiv missiles",
+    "Kyiv explosions"
+   ],
+   "beats": [
+    {
+     "text": "Russia has struck Kyiv with missiles ahead of a New Year ceasefire.",
+     "focus": "Kyiv",
+     "zoom": "city",
+     "red": [
+      "Kyiv",
+      "missiles"
+     ],
+     "props": []
+    },
+    {
+     "text": "Mayor Vitali Klitschko reports hits at 2 sites on the Dnipro's eastern bank.",
+     "focus": "Kyiv",
+     "zoom": "city",
+     "red": [
+      "hits",
+      "sites"
+     ],
+     "props": [],
+     "stat": {
+      "value": 2.0,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": "",
+      "on": "2",
+      "pre": "",
+      "post": "sites hit"
+     }
+    },
+    {
+     "text": "The United States-brokered pause is due to begin on Wednesday.",
+     "focus": "Ukraine",
+     "zoom": "country",
+     "red": [
+      "pause",
+      "Wednesday"
+     ],
+     "props": [],
+     "headline": true
+    }
+   ],
+   "clips": []
+  },
+  {
+   "headline": "Number of Palestinians killed in Gaza passes 75,000 as girl, 10, is latest victim",
+   "strap": "Gaza death toll passes 75,000",
+   "people": [],
+   "source": "The Guardian",
+   "url": "https://www.theguardian.com/world/2026/dec/29/death-toll-rising-gaza-despite-change-israel-change-of-government",
+   "countries": [
+    "PS",
+    "IL"
+   ],
+   "photos": [
+    "Beit Lahia",
+    "al-Shifa hospital"
+   ],
+   "search": [
+    "Beit Lahia",
+    "Gaza shooting"
+   ],
+   "beats": [
+    {
+     "text": "Gaza has recorded more than 75,000 Palestinian deaths, The Guardian reports.",
+     "focus": "Gaza",
+     "zoom": "region",
+     "red": [
+      "deaths"
+     ],
+     "props": [],
+     "stat": {
+      "value": 75000.0,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": "",
+      "on": "75,000",
+      "pre": "more than",
+      "post": "Palestinian deaths"
+     }
+    },
+    {
+     "text": "Hospital staff say Israeli troops have fatally shot a girl in Beit Lahia.",
+     "focus": "Palestine",
+     "zoom": "city",
+     "red": [
+      "girl"
+     ],
+     "props": []
+    },
+    {
+     "text": "Israel's military says it was not aware of her death.",
+     "focus": "Israel",
+     "zoom": "country",
+     "red": [
+      "aware"
+     ],
+     "props": [],
+     "headline": true
+    }
+   ],
+   "clips": [
+    {
+     "url": "https://bsky.app/profile/pauleric70.bsky.social/post/3n5rz3zzvjc2a",
+     "time": "2026-12-29T06:12:00.546+00:00",
+     "text": "Footage from northern Gaza, reportedly filmed by an Israeli soldier. No long explanation needed....🤬🇮🇱🤬🇮🇱🤬🇮🇱🤬🇮🇱",
+     "media": [
+      {
+       "kind": "video",
+       "url": "https://video.bsky.app/watch/did%3Aplc%3Axuemqxr2ddetamkekhpst3wg/bafkreibhsotkswywnhnzmj2ncsrglsgecczk6ieeiggj3vzaalwbh7t4ri/playlist.m3u8"
+      }
+     ],
+     "name": "@pauleric70",
+     "site": "bluesky",
+     "countries": [],
+     "sure": false,
+     "title": "Destruction in Gaza",
+     "best": 1.0
+    },
+    {
+     "url": "https://bsky.app/profile/afp.com/post/3n5sstet5u32q",
+     "time": "2026-12-29T13:59:25.652+00:00",
+     "text": "🇵🇸 Gaza : le ministère de la Santé de Gaza, placé sous l'autorité du Hamas, a annoncé que 75.000 personnes avaient été tuées dans le territoire palestinien depuis le début de la guerre déclenchée par l'attaque du mouvement islamiste en Israël le 7 octobre 2023.",
+     "media": [
+      {
+       "kind": "photo",
+       "url": "https://cdn.bsky.app/img/feed_fullsize/plain/did:plc:ffccycfh6c6pmxwkhvq5clkv/bafkreidxzqr7pb646vciqef4g6dzkkyfpba4d2fcbbpv3a7pwipudlfa2e"
+      }
+     ],
+     "name": "AFP",
+     "site": "bluesky",
+     "countries": [],
+     "title": "Rubble in Gaza",
+     "best": 0.0
+    }
+   ]
+  },
+  {
+   "headline": "Tanker at Saudi refinery hit by projectile: maritime agency",
+   "strap": "Projectile hits tanker at Jazan",
+   "people": [],
+   "source": "The Hindu",
+   "url": "https://www.thehindu.com/news/international/tanker-at-saudi-refinery-hit-by-projectile-maritime-agency/article71871453.ece",
+   "countries": [
+    "SA"
+   ],
+   "photos": [
+    "Jazan refinery",
+    "Jazan port"
+   ],
+   "search": [
+    "Jazan tanker",
+    "Jazan projectile"
+   ],
+   "beats": [
+    {
+     "text": "Saudi Arabia: a projectile has hit a tanker at Jazan refinery, Britain's maritime agency says.",
+     "focus": "Saudi Arabia",
+     "zoom": "city",
+     "red": [
+      "projectile",
+      "tanker"
+     ],
+     "props": [
+      {
+       "type": "ship",
+       "on": "tanker",
+       "place": "Saudi Arabia"
+      }
+     ]
+    },
+    {
+     "text": "The agency says the crew are safe, with no environmental impact identified.",
+     "focus": "Saudi Arabia",
+     "zoom": "city",
+     "red": [
+      "safe"
+     ],
+     "props": [],
+     "headline": true
+    },
+    {
+     "text": "Saudi authorities have lifted an earlier danger alert in Jazan.",
+     "focus": "Saudi Arabia",
+     "zoom": "region",
+     "red": [
+      "lifted"
+     ],
+     "props": []
+    }
+   ],
+   "clips": []
+  },
+  {
+   "headline": "Russia, Ukraine to exchange 1,400 prisoners of war on Dec 30 to 31",
+   "strap": "Prisoner swap set in Belarus",
+   "people": [
+    "Donald Trump"
+   ],
+   "source": "CNA",
+   "url": "https://www.channelnewsasia.com/world/russia-ukraine-exchange-1400-prisoners-war-dec-30-31-6741811",
+   "countries": [
+    "BY",
+    "RU",
+    "UA"
+   ],
+   "photos": [
+    "Belarus",
+    "Ukraine"
+   ],
+   "search": [
+    "Belarus prisoners",
+    "Ukraine swap",
+    "Russia prisoners"
+   ],
+   "beats": [
+    {
+     "text": "Russia and Ukraine have agreed to exchange prisoners in Belarus, according to Donald Trump.",
+     "focus": "Belarus",
+     "zoom": "country",
+     "red": [
+      "exchange",
+      "prisoners"
+     ],
+     "props": []
+    },
+    {
+     "text": "Vladimir Medinsky says the swap will return 1,400 prisoners over two days.",
+     "focus": "Belarus",
+     "zoom": "country",
+     "red": [
+      "1,400",
+      "prisoners"
+     ],
+     "props": [],
+     "stat": {
+      "value": 1400.0,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": "",
+      "on": "1,400",
+      "pre": "",
+      "post": "prisoners"
+     }
+    },
+    {
+     "text": "Both sides also plan holiday ceasefires but remain far apart on territory.",
+     "focus": "Ukraine",
+     "zoom": "country",
+     "red": [
+      "ceasefires",
+      "territory"
+     ],
+     "props": [],
+     "headline": true
+    }
+   ],
+   "clips": []
+  },
+  {
+   "headline": "North Korea stole record $7bn in crypto in 2026, Seoul spy agency says",
+   "strap": "Seoul alleges record crypto theft",
+   "people": [],
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss",
+   "countries": [
+    "KP",
+    "KR"
+   ],
+   "photos": [
+    "Seoul",
+    "Pyongyang"
+   ],
+   "search": [
+    "Binance hack",
+    "Binance theft"
+   ],
+   "beats": [
+    {
+     "text": "North Korea has stolen $7bn in cryptocurrency overseas, South Korea's spy agency says.",
+     "focus": "North Korea",
+     "zoom": "country",
+     "red": [
+      "stolen",
+      "$7bn"
+     ],
+     "props": [
+      {
+       "type": "money",
+       "on": "$7bn",
+       "place": "North Korea"
+      }
+     ],
+     "stat": {
+      "value": 7.0,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": "",
+      "on": "7",
+      "pre": "$",
+      "post": "billion in cryptocurrency"
+     }
+    },
+    {
+     "text": "The estimate includes October's Binance theft, which American investigators blame on North Korea.",
+     "focus": "North Korea",
+     "zoom": "country",
+     "red": [
+      "Binance"
+     ],
+     "props": []
+    },
+    {
+     "text": "Pyongyang has denied the allegations, calling them absurd.",
+     "focus": "Pyongyang",
+     "zoom": "city",
+     "red": [
+      "denied"
+     ],
+     "props": [],
+     "headline": true
+    }
+   ],
+   "clips": [
+    {
+     "url": "https://bsky.app/profile/thepeoplesadvertiser.com/post/3n5sbuymxn22k",
+     "time": "2026-12-29T08:56:08.041+00:00",
+     "text": "💻🇰🇵 $6.9B STOLEN: North Korea stole $6.95B in virtual assets in 2026 — the most on record, South Korea's NIS says, including the Binance heist the FBI blamed on Pyongyang. Source: Reuters ThePeoplesAD.one 🇺🇸 #ThePeoplesAdvertiser #SocialMedia",
+     "media": [
+      {
+       "kind": "video",
+       "url": "https://video.bsky.app/watch/did%3Aplc%3Ao6wbwxdejlddyrhyhwg5a66l/bafkreiasdjsyvvojgmkvvrekiss2ufi5wd64dzeg6eb2jk3bgnvo654vde/playlist.m3u8"
+      }
+     ],
+     "name": "@thepeoplesadvertiser.com",
+     "site": "bluesky",
+     "countries": [],
+     "sure": false,
+     "title": "Pyongyang Riverfront Skyline",
+     "best": 0.0
+    }
+   ]
+  },
+  {
+   "headline": "Taiwan says Trump's repeated suggestions the island is part of China hurt chip supply chain efforts",
+   "strap": "Taiwan rejects Trump's China claim",
+   "people": [
+    "Donald Trump"
+   ],
+   "source": "Euronews",
+   "url": "https://www.euronews.com/2026/12/30/taiwan-says-trumps-repeated-suggestions-the-island-is-part-of-china-hurt-chip-supply-chain",
+   "countries": [
+    "TW",
+    "US",
+    "CN"
+   ],
+   "photos": [
+    "Taiwan",
+    "China"
+   ],
+   "search": [
+    "Taiwan Trump",
+    "Trump chips"
+   ],
+   "beats": [
+    {
+     "text": "Taiwan has rejected President Donald Trump's suggestions that the island belongs to China.",
+     "focus": "Taiwan",
+     "zoom": "country",
+     "red": [
+      "rejected"
+     ],
+     "props": [
+      {
+       "type": "parliament",
+       "on": "rejected",
+       "place": "Taiwan"
+      }
+     ]
+    },
+    {
+     "text": "His Sunday post described chips from Taiwan as made in China.",
+     "focus": "China",
+     "zoom": "country",
+     "red": [
+      "chips"
+     ],
+     "props": [
+      {
+       "type": "money",
+       "on": "chips",
+       "place": "China"
+      }
+     ],
+     "headline": true
+    },
+    {
+     "text": "Taiwan says those remarks undermine joint semiconductor supply efforts with the United States.",
+     "focus": "United States",
+     "zoom": "wide",
+     "red": [
+      "undermine",
+      "supply"
+     ],
+     "props": [
+      {
+       "type": "money",
+       "on": "supply",
+       "place": "United States"
+      }
+     ]
+    }
+   ],
+   "clips": [
+    {
+     "url": "https://bsky.app/profile/atrupar.com/post/3n5qi7lymjc2m",
+     "time": "2026-12-28T15:44:05.452+00:00",
+     "text": "Trump ignores a question about why he said Taiwan is a part of China as he wraps up his press conference about attacking Cuba",
+     "media": [
+      {
+       "kind": "video",
+       "url": "https://video.bsky.app/watch/did%3Aplc%3A4llrhdclvdlmmynkwsmg5tdc/bafkreifgu55egvmuedb36xbm243xqjzbpbo3fl6kauoc7qfmofagwlzffi/playlist.m3u8"
+      }
+     ],
+     "name": "@atrupar.com",
+     "site": "bluesky",
+     "countries": [],
+     "sure": true,
+     "title": "Trump Leaves Press Conference",
+     "best": 0.0
+    }
+   ]
+  }
+ ]
+}
