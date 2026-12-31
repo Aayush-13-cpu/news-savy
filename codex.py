@@ -1,6 +1,7 @@
 """ChatGPT through the codex command line, on this computer's own ChatGPT login. The login never goes to GitHub."""
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -8,6 +9,8 @@ from pathlib import Path
 
 # The owner's own skills, plugins and account apps have no place here, and their descriptions make every small question expensive.
 BARE = [w for f in ("apps", "plugins", "browser_use", "image_generation", "tool_suggest", "skill_search") for w in ("--disable", f)]
+if not shutil.which("bwrap"):  # Ubuntu lets only the system's bwrap build the usual sandbox; this one needs no root and blocks writing and network as well
+    BARE += ["--enable", "use_legacy_landlock"]
 MODEL = os.environ.get("CODEX_MODEL", "gpt-6-astra")
 SPARE = "gpt-5.6-luna"  # has its own limit: answers small questions while MODEL is busy, and the big ones only when nothing else is left
 
