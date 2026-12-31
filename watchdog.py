@@ -25,17 +25,16 @@ import upload
 # The viewers with the highest ad prices: the US first, then the UK, Canada and Australia. All times are New York time, also in summer.
 # 14:00 there is 19:00 in London. The reasons are in README.md, "When".
 ZONE = ZoneInfo("America/New_York")
-START, WEEKEND_START = time(9, 30), time(5, 30)  # four and a half hours before the bulletin: two of work, the rest for corrections
+START = time(9, 30)  # the same every day, so each edition has exactly the 24 hours since the last one. Four and a half hours before the bulletin: two of work, the rest for corrections
 LATE = timedelta(hours=6)  # an edition that has not begun by then is left out: old news, and all its times would have passed
 SLOTS = {"youtube-long": time(14), "facebook-reel": time(18), "youtube-reel": time(19)}
-WEEKEND = {"youtube-long": time(10)}
 POSTS, POSTS_EVERY = time(12, 30), timedelta(hours=2)
 TRIES = 3
 OUTPUT = generate.OUTPUT
 
 
 def begins(day: date) -> datetime:
-    return datetime.combine(day, WEEKEND_START if day.weekday() > 4 else START, ZONE)
+    return datetime.combine(day, START, ZONE)
 
 
 def edition_of(moment: datetime) -> date:
@@ -85,8 +84,7 @@ class Edition:
 
 
 def slot(day: str, name: str) -> datetime:
-    d = date.fromisoformat(day)
-    return datetime.combine(d, WEEKEND.get(name, SLOTS[name]) if d.weekday() > 4 else SLOTS[name], ZONE)
+    return datetime.combine(date.fromisoformat(day), SLOTS[name], ZONE)
 
 
 def ahead(when: datetime) -> datetime | None:

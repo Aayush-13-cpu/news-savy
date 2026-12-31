@@ -111,9 +111,9 @@ class Round(Base):
 
 
 class Times(Base):
-    def test_slots_follow_new_york_in_summer_and_at_the_weekend(self):
+    def test_slots_follow_new_york_in_summer_and_are_the_same_at_the_weekend(self):
         utc = lambda day, name: f"{watchdog.slot(day, name).astimezone(watchdog.ZoneInfo('UTC')):%H:%M}"
-        self.assertEqual([utc("2026-01-05", "youtube-long"), utc("2026-07-06", "youtube-long"), utc("2026-01-04", "youtube-long"), utc("2026-01-04", "youtube-reel")], ["19:00", "18:00", "15:00", "00:00"])
+        self.assertEqual([utc("2026-01-05", "youtube-long"), utc("2026-07-06", "youtube-long"), utc("2026-01-04", "youtube-long"), utc("2026-01-04", "youtube-reel")], ["19:00", "18:00", "19:00", "00:00"])
         now = datetime.now(watchdog.ZONE)
         self.assertIsNone(watchdog.ahead(now + timedelta(minutes=5)))
         self.assertTrue(watchdog.ahead(now + timedelta(hours=1)))
@@ -143,7 +143,8 @@ class Schedule(Base):
         at = lambda *a: watchdog.edition_of(datetime(*a, tzinfo=watchdog.ZONE)).isoformat()
         self.assertEqual(at(2026, 12, 31, 9, 29), "2026-12-30")
         self.assertEqual(at(2026, 12, 31, 9, 30), "2026-12-31")
-        self.assertEqual(at(2027, 1, 2, 5, 30), "2027-01-02")  # Saturday
+        self.assertEqual(at(2027, 1, 2, 9, 29), "2027-01-01")  # Saturday, like every day
+        self.assertEqual(watchdog.begins(watchdog.date(2027, 1, 3)) - watchdog.begins(watchdog.date(2027, 1, 2)), timedelta(hours=24))
 
     def test_a_server_that_starts_at_night_does_not_publish_the_past_day(self):
         class Night(datetime):

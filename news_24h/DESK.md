@@ -20,6 +20,8 @@ Order by impact on the world: how many people a story affects, how serious and l
 ## 2. Facts and balance
 
 - Use only facts in the story's own sources. Never invent numbers, names, quotes, causes or consequences. Drop a story that cannot be written truthfully and log it with `audit_logger.py`.
+- People watch up to a day later: name the weekday or the date in a story, never today, tonight, tomorrow or yesterday.
+- An analyst's view is said as that analyst's view, with the name. Add no conclusion of your own.
 - Attribute every claim to whoever makes it. Every side gets the same plain verbs (said, denied). No judging words (regime, brutal, heroic, slammed) outside a quotation.
 - Say what is not confirmed. Allegations stay allegations.
 - Never talk about the input itself ("the related headlines give no details").

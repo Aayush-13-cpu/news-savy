@@ -73,7 +73,7 @@ Then, in a second terminal on your computer: `scp secrets.json newssavy@server:n
 
 ## Every day by itself
 
-`watchdog.py` makes one edition a day from 9:30 New York time, 5:30 at the weekend (24 hours of news), publishes the package on GitHub when all of it is there, and uploads it for the times below. cron starts it every 30 minutes, and each round goes on with what is not done. cron does not know your shell's PATH, so the first line names the folders of `codex`, `gh` and `ffmpeg` (`which codex gh ffmpeg`):
+`watchdog.py` makes one edition a day from 9:30 New York time (the last 24 hours of news), publishes the package on GitHub when all of it is there, and uploads it for the times below. On a server, `server.sh start` sets a timer for every 30 minutes; elsewhere cron does it. Each round goes on with what is not done. cron does not know your shell's PATH, so the first line names the folders of `codex`, `gh` and `ffmpeg` (`which codex gh ffmpeg`):
 
 ```
 PATH=/folder/of/codex:/usr/local/bin:/usr/bin:/bin
@@ -94,15 +94,15 @@ The viewers with the highest ad prices are in the US, then the UK, Canada and Au
 
 | New York | London | Kathmandu (winter) | |
 |---|---|---|---|
-| 9:30, weekend 5:30 | 14:30, 10:30 | 20:15, 16:15 | work starts; about two hours, more when something is corrected |
+| 9:30 | 14:30 | 20:15 | work starts; about two hours, more when something is corrected |
 | 12:30, then every 2 hours | 17:30 | 23:15 | posts on Facebook |
-| 14:00, weekend 10:00 | 19:00, 15:00 | 00:45, 20:45 | bulletin on YouTube |
+| 14:00 | 19:00 | 00:45 | bulletin on YouTube |
 | 18:00 | 23:00 | 04:45 | reel on Facebook |
 | 19:00 | 00:00 | 05:45 | Short on YouTube |
 
-Why: no study gives hours for news alone. vidIQ (40 million US uploads, 2026) recommends 14:00 to 16:00 Eastern for long videos and evenings for Shorts, and finds that timing matters more for news than for most subjects; Buffer (1.8 million videos) has Sunday 10:00 as the best slot of the week for long ones, and 19:00 to 20:00 on most days for Shorts. On Facebook, Sprout Social has weekdays from 12:00 to 20:00. 14:00 also reaches London at 19:00. After four weeks, YouTube Studio's *When your viewers are on YouTube* knows better than any study.
+Why: no study gives hours for news alone. vidIQ (40 million US uploads, 2026) recommends 14:00 to 16:00 Eastern for long videos and evenings for Shorts, and finds that timing matters more for news than for most subjects; Buffer (1.8 million videos) has 19:00 to 20:00 on most days for Shorts. On Facebook, Sprout Social has weekdays from 12:00 to 20:00. 14:00 also reaches London at 19:00. After four weeks, YouTube Studio's *When your viewers are on YouTube* knows better than any study.
 
-An edition that has not begun six hours after its start is left out, so a server that starts at night publishes nothing old.
+Every day has the same times, also the weekend, so an edition begins exactly 24 hours after the last one (an hour more or less on the two days a year when New York changes its clocks). An edition that has not begun six hours after its start is left out, so a server that starts at night publishes nothing old.
 
 ### Title, text and tags
 

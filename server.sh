@@ -57,10 +57,10 @@ TimeoutStartSec=20h
 StandardOutput=append:$here/logs/watchdog.log
 StandardError=append:$here/logs/watchdog.log
 EOF
-  printf '[Timer]\nOnCalendar=*:0/30\n[Install]\nWantedBy=timers.target\n' > "$units/news-savy.timer"
+  printf '[Timer]\nOnCalendar=*:0/30\nAccuracySec=1s\n[Install]\nWantedBy=timers.target\n' > "$units/news-savy.timer"
   systemctl --user daemon-reload
   systemctl --user enable --now news-savy.timer
-  echo "Started. It looks for work every 30 minutes and begins an edition at 9:30 New York time (weekends 5:30). Log: logs/watchdog.log" ;;
+  echo "Started. It looks for work every 30 minutes and begins an edition at 9:30 New York time. Log: logs/watchdog.log" ;;
 stop)
   systemctl --user disable --now news-savy.timer; echo "Stopped. A round that is running now still finishes." ;;
 *) sed -n 2,6p "$0"; exit 1 ;;

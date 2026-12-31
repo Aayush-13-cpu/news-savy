@@ -325,3 +325,9 @@ def test_the_cover_says_only_what_the_story_says(monkeypatch, tmp_path, words, k
     monkeypatch.setattr(footage, "ask", lambda *a, **k: {"seen": "x", "pick": 1, "words": words})
     footage.cover("s", [{"kind": "photo", "file": "a.jpg", "credit": "BBC"}], [], {"headline_ne": "Fire in Havana port", "beat1": "A fire burns in the port of Havana."}, tmp_path)
     assert json.loads((tmp_path / "production/cover.json").read_text()) == {"words": kept, "credit": "BBC"} and (tmp_path / "production/cover.jpg").exists()
+
+
+def test_a_word_that_is_wrong_tomorrow_is_sent_back():
+    late = copy.deepcopy(STORY)
+    late["beats"][1]["text"] = "The army says it will send more ships tomorrow."
+    assert any("tomorrow" in p for p in problems(late, SOURCE))

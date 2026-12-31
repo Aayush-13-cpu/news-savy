@@ -123,7 +123,9 @@ Rules for the story:
 - Beat 3 is the payoff: the consequence, the reaction, what is still not known, or the next date or decision, if the sources have it.
 - Each sentence follows from the one before and adds something new. Never repeat a fact, and never say that something "matters", "raises questions" or "remains to be seen".
 - Short, strong verbs in the active voice. Plain, neutral English. Present perfect for what just happened ("Turkey has closed..."). No hype, no opinion, no question.
-- An example of the rhythm: "Romania has closed two border crossings after a flood. Police are sending drivers to a third one and ask them to delay trips. Engineers inspect the damaged bridges tomorrow before anyone decides on opening them again."
+- An example of the rhythm: "Romania has closed two border crossings after a flood. Police are sending drivers to a third one and ask them to delay trips. Engineers inspect the damaged bridges on Friday before anyone decides on opening them again."
+- One event only. When the sources tell of two separate incidents, tell the bigger one; the strap, the places and all three beats are about that one.
+- People watch this up to a day later: write the weekday or the date, never today, tonight, tomorrow or yesterday.
 - The sources are listed newest first. Where they differ, the first one is right.
 - Use only facts from the sources. Give people exactly the job the sources give them. If someone answers a claim or denies it, say so.
 - Claims need the person or group who makes them ("The army says..."). Copy names and numbers exactly, numbers as digits.
@@ -202,6 +204,8 @@ def problems(story: dict, source: str) -> list[str]:
     said = " ".join(b["text"] for b in story["beats"])
     if not 22 <= len(said.split()) <= 52:
         out.append(f"The story has {len(said.split())} words, it needs 28 to 40.")
+    if late := re.search(r"\b(?:today|tonight|tomorrow|yesterday)\b", said, re.I):
+        out.append(f"\"{late[0]}\" is wrong when people watch later. Write the weekday or the date.")
     for b in story["beats"]:
         out += invented(b["text"], source)
         if b["number"] and (not re.search(r"\d", b["number"]) or not numbers(b["number"]) <= numbers(b["text"])):

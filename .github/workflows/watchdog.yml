@@ -3,7 +3,7 @@ name: watchdog
 # gh variable set WATCHDOG --body on
 on:
   schedule:
-    - cron: "0 22 * * *" # the edition starts at 9:30 in New York (weekends 5:30) and is ready before 14:00
+    - cron: "0 22 * * *" # the edition starts at 9:30 in New York and is ready before 14:00
   workflow_dispatch:
 permissions:
   contents: read
