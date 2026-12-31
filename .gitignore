@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 logs/
 output/
+# programs and logins of server.sh
+.home/
 # upload logins
 secrets.json
 client_secret*.json

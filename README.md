@@ -44,30 +44,18 @@ python3 -m venv .venv && .venv/bin/pip install -r shorts/requirements.txt   # en
 
 ### Move it to a server
 
-Any Linux server with systemd, 2 processors, 4 GB of memory and 10 GB of free disk; it may have other work. News Savy gets its own user without administrator rights, and half of the machine at most. Once, as root, with your computer's public key:
+Any Linux server with systemd, 2 processors, 4 GB of memory and 10 GB of free disk; it may have other work. News Savy runs as your normal user, takes half of the machine at most, and keeps its programs and logins in its own folder, away from your other apps:
 
 ```bash
-useradd -m -s /bin/bash newssavy && chmod 700 /home/newssavy
-install -d -m 700 -o newssavy -g newssavy /home/newssavy/.ssh
-echo 'ssh-ed25519 YOUR-PUBLIC-KEY' > /home/newssavy/.ssh/authorized_keys && chown newssavy: /home/newssavy/.ssh/authorized_keys
-d=/etc/systemd/system/user-$(id -u newssavy).slice.d && mkdir -p $d
-printf '[Slice]\nCPUQuota=%s%%\nCPUWeight=20\nIOWeight=20\nMemoryMax=50%%\nTasksMax=500\n' $(($(nproc) * 50)) > $d/news-savy.conf
-systemctl daemon-reload && loginctl enable-linger newssavy
-```
-
-Everything else as that user:
-
-```bash
-ssh -L 8724:127.0.0.1:8724 newssavy@server                  # from your computer; the tunnel is for the vidIQ login
+ssh -L 8724:127.0.0.1:8724 you@server          # from your computer; the tunnel is for the vidIQ login
+sudo loginctl enable-linger "$USER"            # so that it runs on after you log out
+mkdir -p ~/automation && cd ~/automation
 git clone https://github.com/Aayush-13-cpu/news-savy.git && cd news-savy
-bash server.sh && export PATH="$HOME/.local/bin:$PATH"      # installs everything inside the home folder
-gh auth login --web                                         # opens nothing; type its code on your computer
-codex login --device-auth                                   # the same
-codex mcp add vidiq --url https://mcp.vidiq.com/mcp
-codex -c mcp_oauth_callback_port=8724 mcp login vidiq       # open its link on your computer
+bash server.sh                                 # installs everything inside this folder
+bash server.sh login                           # shows links and codes; open them on your computer
 ```
 
-Then, in a second terminal on your computer: `scp secrets.json newssavy@server:news-savy/`. Last, on the server: `bash server.sh start`. It tests every login and starts nothing while one is missing. `bash server.sh stop` stops it. Run the watchdog in one place only, or everything is uploaded twice.
+Then, in a second terminal on your computer: `scp secrets.json you@server:automation/news-savy/`. Last, on the server: `bash server.sh start`. It tests every login and starts nothing while one is missing. `bash server.sh stop` stops it. Run the watchdog in one place only, or everything is uploaded twice.
 
 `CODEX_MODEL` chooses another ChatGPT model than the one in `codex.py`. To develop the scraper or the long renderer locally, install `requirements.txt` and the system tools it names.
 

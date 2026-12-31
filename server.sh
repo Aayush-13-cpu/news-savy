@@ -1,13 +1,18 @@
 #!/usr/bin/env bash
-# Puts News Savy on a Linux server (x86-64, systemd) that may have other work to do. Run it as its own user without sudo:
-#   bash server.sh          installs everything inside this user's home; safe to run again
+# Puts News Savy on a Linux server (x86-64, systemd) that may have other work to do. Run it without sudo:
+#   bash server.sh          installs everything inside this folder; safe to run again
+#   bash server.sh login    the logins of GitHub, ChatGPT and vidIQ, also inside this folder
 #   bash server.sh start    checks every login, then a timer of this user starts the watchdog every 30 minutes
 #   bash server.sh stop     stops the timer; a round that is running finishes
-# It opens no port, installs no system package, and touches nothing outside the home folder.
+# It opens no port and installs no system package. Programs and logins live in .home, so other apps of this user keep
+# theirs. Outside this folder there are only the two timer files in ~/.config/systemd/user.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; cd "$here"
-[ "$(id -u)" != 0 ] || { echo "Run this as its own user, not as root (README.md, Move it to a server)."; exit 1; }
-bin="$HOME/.local/bin"; opt="$HOME/.local/opt"; units="$HOME/.config/systemd/user"
+[ "$(id -u)" != 0 ] || { echo "Run this as a normal user, not as root (README.md, Move it to a server)."; exit 1; }
+units="$HOME/.config/systemd/user"
+export HOME="$here/.home"; mkdir -p "$HOME"; chmod 700 "$HOME"
+unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME CODEX_HOME GH_CONFIG_DIR
+bin="$HOME/.local/bin"; opt="$HOME/.local/opt"
 export PATH="$bin:$PATH" XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 
 unpack() {  # name, address, sha256 list: a program into ~/.local/opt/<name>
@@ -28,16 +33,22 @@ install)
   unpack gh "https://github.com/cli/cli/releases/download/v$gh/gh_${gh}_linux_amd64.tar.gz" "https://github.com/cli/cli/releases/download/v$gh/gh_${gh}_checksums.txt"
   unpack ffmpeg "$ff/ffmpeg-n8.1-latest-linux64-gpl-8.1.tar.xz" "$ff/checksums.sha256"
   for p in node/bin/node node/bin/npm gh/bin/gh ffmpeg/bin/ffmpeg ffmpeg/bin/ffprobe; do ln -sf "$opt/$p" "$bin/$(basename "$p")"; done
-  command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh
+  [ -x "$bin/uv" ] || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 UV_INSTALL_DIR="$bin" sh
   [ -x .venv/bin/python ] || uv venv -q --python 3.13 .venv
   uv pip install -q --python .venv/bin/python -r shorts/requirements.txt
   npm install --silent --global --prefix "$HOME/.local" @openai/codex@0.153.4
-  grep -q 'local/bin' ~/.profile 2>/dev/null || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.profile
   for p in node gh ffmpeg codex; do command -v "$p"; done
-  echo "Installed. Now make the logins from README.md, then: bash server.sh start" ;;
+  echo "Installed. Next: bash server.sh login" ;;
+login)
+  echo "1 of 3: GitHub";  gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web
+  echo "2 of 3: ChatGPT"; codex login status >/dev/null 2>&1 || codex login --device-auth
+  echo "3 of 3: vidIQ";   codex mcp list 2>/dev/null | grep vidiq | grep -qiv "not logged in" ||
+    codex -c mcp_oauth_callback_port=8724 mcp add vidiq --url https://mcp.vidiq.com/mcp  # opens the login by itself
+  echo "Logins are done. Next: secrets.json, then: bash server.sh start" ;;
 start)
   bad=0
   check() { if timeout 180 "${@:2}" >/dev/null 2>&1; then echo "ok       $1"; else echo "MISSING  $1"; bad=1; fi; }
+  check "Runs on after you log out (sudo loginctl enable-linger $(id -un))" test -e "/var/lib/systemd/linger/$(id -un)"
   check "GitHub login" gh api repos/{owner}/{repo} --jq 'if .permissions.push then "yes" else error("no write access") end'
   check "ChatGPT login" codex login status
   check "ChatGPT can read files here" .venv/bin/python -c 'import codex, pathlib; assert "News Savy" in codex.run("Read the first line of README.md with a shell command and answer with exactly that line.", pathlib.Path.cwd(), effort="low", minutes=2)'
@@ -50,10 +61,15 @@ start)
 [Service]
 Type=oneshot
 WorkingDirectory=$here
+Environment="HOME=$HOME"
 Environment=PATH=$bin:/usr/local/bin:/usr/bin:/bin
 ExecStartPre=-/usr/bin/git pull -q --ff-only
 ExecStart=$here/.venv/bin/python -u watchdog.py
 TimeoutStartSec=20h
+CPUQuota=$(($(nproc) * 50))%
+CPUWeight=20
+MemoryMax=50%
+TasksMax=500
 StandardOutput=append:$here/logs/watchdog.log
 StandardError=append:$here/logs/watchdog.log
 EOF
@@ -63,5 +79,5 @@ EOF
   echo "Started. It looks for work every 30 minutes and begins an edition at 9:30 New York time. Log: logs/watchdog.log" ;;
 stop)
   systemctl --user disable --now news-savy.timer; echo "Stopped. A round that is running now still finishes." ;;
-*) sed -n 2,6p "$0"; exit 1 ;;
+*) sed -n 2,8p "$0"; exit 1 ;;
 esac
