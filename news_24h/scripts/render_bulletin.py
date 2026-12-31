@@ -964,8 +964,6 @@ def render(dossier):
             behind[sid] = row[0][0]
         tint = work / "tint.png"
         tint_layer(tint)
-        lead_photo = next((photo(b) for b in board if b.get("role") == "lead"), None)
-        lead_photo = next((pic for b in board if b.get("role") == "lead" for pic, credit in footage.get(b["story_id"], []) if credit.startswith("Photo")), lead_photo)
         for n, (beat, p) in enumerate(zip(board, plans)):
             sidecar = audio_dir / f"{beat['beat_id']}.json"
             parts = sentences(beat["narration_text_ne"])
@@ -977,11 +975,8 @@ def render(dossier):
             if still is None and real[n] is None and beat.get("story_id"):
                 still = cards[n]                              # the map is the picture: full screen, not dimmed behind a card
             back = cards[n]
-            if kind == "SEGMENT_BUMPER":                      # open and close: the first picture of the day; a segment: its own first one
-                fits = [c for b, c in zip(board, cards) if c and beat["segment"] in ("open", "close", b["segment"])]
-                back = next((c for c in fits if not isinstance(c, tuple)), fits[0] if fits else None)   # photo first: clips carry burned-in captions
-                if beat["segment"] in ("open", "close"):
-                    back = lead_photo or back
+            if kind == "SEGMENT_BUMPER":                      # our own background: a newsroom's photo brings its logo onto our title card
+                back = None
             shots, items, chrome_png, show_ticker = [(0.0, back or bg)], [], None, True
             tinted = secs if back and still is None else 0.0
             if beat.get("headline_ids"):                      # cold open and recap: each sentence over its own story's picture
