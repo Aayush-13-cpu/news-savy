@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Puts News Savy on a Linux server (x86-64, systemd) that may have other work to do. Run it as any user, also root:
 #   bash server.sh          installs everything inside this folder; safe to run again
-#   bash server.sh login    the logins of GitHub, ChatGPT and vidIQ, also inside this folder
+#   bash server.sh login    the logins of GitHub, ChatGPT, vidIQ and Claude, also inside this folder
 #   bash server.sh start    checks every login, then a timer of this user starts the watchdog every 30 minutes
 #   bash server.sh stop     stops the timer; a round that is running finishes
 # It opens no port and installs no system package. Programs and logins live in .home, so other apps of this user keep
@@ -39,14 +39,15 @@ install)
   [ -x "$bin/uv" ] || curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 UV_INSTALL_DIR="$bin" sh
   [ -x .venv/bin/python ] || uv venv -q --python 3.13 .venv
   uv pip install -q --python .venv/bin/python -r shorts/requirements.txt
-  npm install --silent --global --prefix "$HOME/.local" @openai/codex@0.153.4
-  for p in node gh ffmpeg codex; do command -v "$p"; done
+  npm install --silent --global --prefix "$HOME/.local" @openai/codex@0.153.4 @anthropic-ai/claude-code@2.1.358
+  for p in node gh ffmpeg codex claude; do command -v "$p"; done
   echo "Installed. Next: bash server.sh login" ;;
 login)
-  echo "1 of 3: GitHub";  gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web
-  echo "2 of 3: ChatGPT"; codex login status >/dev/null 2>&1 || codex login --device-auth
-  echo "3 of 3: vidIQ";   codex mcp list 2>/dev/null | grep vidiq | grep -qiv "not logged in" ||
+  echo "1 of 4: GitHub";  gh auth status >/dev/null 2>&1 || gh auth login --hostname github.com --git-protocol https --web
+  echo "2 of 4: ChatGPT"; codex login status >/dev/null 2>&1 || codex login --device-auth
+  echo "3 of 4: vidIQ";   codex mcp list 2>/dev/null | grep vidiq | grep -qiv "not logged in" ||
     codex -c mcp_oauth_callback_port=8724 mcp add vidiq --url https://mcp.vidiq.com/mcp  # opens the login by itself
+  echo "4 of 4: Claude";  claude auth status >/dev/null 2>&1 || claude auth login --claudeai
   echo "Logins are done. Next: secrets.json, then: bash server.sh start" ;;
 start)
   bad=0; [ "$(id -u)" != 0 ] || loginctl enable-linger root
@@ -60,6 +61,7 @@ start)
   check "vidIQ login" sh -c 'codex mcp list | grep vidiq | grep -qiv "not logged in"'
   check "YouTube login" .venv/bin/python -c 'import upload; assert upload.ready("youtube") and upload.access("youtube")'
   check "Facebook login" .venv/bin/python -c 'import upload; assert upload.ready("facebook")'
+  claude auth status >/dev/null 2>&1 && echo "ok       Claude login" || echo "note     no Claude login: ChatGPT does all the work"
   [ "$bad" = 0 ] || { echo "Nothing was started. Repair what is MISSING and run this again."; exit 1; }
   chmod 600 secrets.json; mkdir -p logs "$units"
   cat > "$units/news-savy.service" <<EOF

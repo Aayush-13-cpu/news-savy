@@ -1,9 +1,12 @@
-"""ChatGPT through the codex command line, on this computer's own ChatGPT login. The login never goes to GitHub."""
+"""ChatGPT through the codex command line, and Claude through its own, on this computer's own logins. The logins never go to GitHub.
+
+Claude answers the many small questions and steps in when ChatGPT's usage limit is reached. Without a Claude login ChatGPT does everything."""
 import json
 import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import time
 from datetime import datetime
@@ -26,8 +29,39 @@ def pause(fault: str, now: datetime) -> int:
     return 0 if 5.2 * 3600 < left < 86000 else int(left % 86000) + 90  # nearly a day: that minute has just begun
 
 
+resting = False  # Claude failed in this run (limit, no login): ChatGPT goes on alone
+
+
+def claude(prompt: str, folder: Path, images: list[Path], schema: dict | None, write: bool, effort: str, minutes: int) -> str | None:
+    """The same as run(), or None when Claude cannot. It has no shell and no network, and sees only `folder` and the folders of `images`."""
+    global resting
+    if resting or not shutil.which("claude"):
+        return None
+    if images:
+        prompt += "\n\nThe pictures of this task, in this order. Look at each one with Read before you answer:\n" + "\n".join(str(Path(i).resolve()) for i in images)
+    cmd = ["claude", "-p", "--model", "sonnet" if effort == "low" else "opus", "--effort", effort, "--output-format", "json", "--no-session-persistence", "--setting-sources", "",
+           "--strict-mcp-config", "--disable-slash-commands", "--tools", "Read,Glob,Grep" + (",Edit,Write" if write else ""), "--permission-mode", "acceptEdits" if write else "dontAsk"]
+    for d in sorted({str(Path(i).resolve().parent) for i in images}):
+        cmd += ["--add-dir", d]
+    if schema:
+        cmd += ["--json-schema", json.dumps(schema)]
+    try:
+        done = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=minutes * 60, cwd=folder)
+        said = json.loads(done.stdout)
+        if not said["is_error"]:
+            return json.dumps(said["structured_output"]) if schema else said["result"]
+        fault = str(said.get("result"))[-300:]
+    except (subprocess.TimeoutExpired, OSError, ValueError, KeyError) as e:
+        fault = type(e).__name__
+    resting = True
+    print(f"  Claude cannot answer, ChatGPT goes on: {fault}", file=sys.stderr, flush=True)
+    return None
+
+
 def run(prompt: str, folder: Path, images: list[Path] = (), schema: dict | None = None, write: bool = False, effort: str = "medium", minutes: int = 10, config: list[str] = ()) -> str:
     """The last message of one session. It can read `folder`, and change it only with write=True. No network, and no other tools than `config` adds."""
+    if effort == "low" and not config and (said := claude(prompt, folder, images, schema, write, effort, minutes)) is not None:
+        return said
     with tempfile.TemporaryDirectory() as tmp:
         out, shape = Path(tmp) / "answer", Path(tmp) / "schema.json"
         cmd = ["codex", "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check", *BARE, "-c", f"model_reasoning_effort={effort}",
@@ -48,6 +82,9 @@ def run(prompt: str, folder: Path, images: list[Path] = (), schema: dict | None 
                 fault = (done.stderr or done.stdout)[-400:]
             except (subprocess.TimeoutExpired, FileNotFoundError) as e:
                 fault = type(e).__name__
+            if "usage limit" in fault and not config and (said := claude(prompt, folder, images, schema, write, effort, minutes)) is not None:
+                print("  ChatGPT's usage limit is reached, Claude answered", flush=True)
+                return said
             if wait and (rest := pause(fault, datetime.now())):
                 print(f"  ChatGPT's usage limit is reached, going on in {rest // 60} minutes", flush=True)
                 time.sleep(rest)

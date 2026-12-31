@@ -1,3 +1,4 @@
+import json
 import subprocess
 import sys
 import tempfile
@@ -108,6 +109,36 @@ class Correct(unittest.TestCase):
 
 
 class Codex(unittest.TestCase):
+    def setUp(self):
+        import codex
+        for p in (mock.patch.object(codex.shutil, "which", lambda name: self.installed), mock.patch.object(codex, "resting", False)):
+            p.start()
+            self.addCleanup(p.stop)
+        self.installed = None  # no Claude, unless a test says so
+
+    def test_claude_takes_the_small_questions_and_steps_in_at_the_limit(self):
+        import codex
+        self.installed, works, asked = "/bin/claude", True, []
+
+        def fake(cmd, **k):
+            asked.append(cmd[0])
+            if cmd[0] == "claude":
+                return subprocess.CompletedProcess(cmd, 0, json.dumps({"is_error": not works, "result": "from claude"}), "")
+            if "gpt-ok" in k["input"]:
+                Path(cmd[cmd.index("-o") + 1]).write_text("from codex")
+                return subprocess.CompletedProcess(cmd, 0, "", "")
+            return subprocess.CompletedProcess(cmd, 1, "", "You've hit your usage limit. Try again at Jan 6th, 2027 3:27 AM.")
+        with mock.patch.object(codex.subprocess, "run", fake), mock.patch.object(codex.time, "sleep"):
+            for prompt, more, answer, order in (("gpt-ok", {"effort": "low"}, "from claude", ["claude"]), ("gpt-ok", {"effort": "high"}, "from codex", ["codex"]),
+                                                ("full", {"effort": "high"}, "from claude", ["codex", "claude"]),
+                                                ("gpt-ok", {"effort": "low", "config": ["vidiq"]}, "from codex", ["codex"])):  # only codex has vidIQ
+                asked.clear()
+                self.assertEqual((codex.run(prompt, Path("."), **more), asked), (answer, order))
+            works = False
+            asked.clear()
+            self.assertEqual([codex.run("gpt-ok", Path("."), effort="low") for _ in "ab"], ["from codex"] * 2)
+            self.assertEqual(asked, ["claude", "codex", "codex"])  # a Claude that failed is not asked again
+
     def test_a_busy_model_is_replaced_at_once_for_small_questions_and_last_for_big_ones(self):
         import codex
         for effort, waits in ("low", []), ("high", [60, 180, 300]):
