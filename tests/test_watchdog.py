@@ -113,7 +113,7 @@ class Round(Base):
 class Times(Base):
     def test_slots_follow_new_york_in_summer_and_at_the_weekend(self):
         utc = lambda day, name: f"{watchdog.slot(day, name).astimezone(watchdog.ZoneInfo('UTC')):%H:%M}"
-        self.assertEqual([utc("2026-01-05", "youtube-long"), utc("2026-07-06", "youtube-long"), utc("2026-01-04", "youtube-long"), utc("2026-01-04", "youtube-reel")], ["14:00", "13:00", "15:00", "21:00"])
+        self.assertEqual([utc("2026-01-05", "youtube-long"), utc("2026-07-06", "youtube-long"), utc("2026-01-04", "youtube-long"), utc("2026-01-04", "youtube-reel")], ["19:00", "18:00", "15:00", "00:00"])
         now = datetime.now(watchdog.ZONE)
         self.assertIsNone(watchdog.ahead(now + timedelta(minutes=5)))
         self.assertTrue(watchdog.ahead(now + timedelta(hours=1)))
@@ -122,7 +122,7 @@ class Times(Base):
         class Clock(datetime):
             @classmethod
             def now(cls, tz=None):
-                return cls(2026, 1, 5, 12, 40, tzinfo=tz)
+                return cls(2026, 1, 5, 14, 40, tzinfo=tz)
         (self.tmp / "l").mkdir()
         (self.tmp / "r").mkdir()
         for i in (1, 2, 3):
@@ -135,7 +135,27 @@ class Times(Base):
         with mock.patch.object(watchdog, "datetime", Clock), mock.patch.object(upload, "ready", lambda p: p == "facebook"), mock.patch.object(upload, "facebook_photo", lambda p, text: out.append(text) or "id"):
             for _ in range(4):
                 watchdog.tick(ed)
-        self.assertEqual(out, ["1", "2"])  # 10:30 and 12:30; the third waits for 14:30
+        self.assertEqual(out, ["1", "2"])  # 12:30 and 14:30; the third waits for 16:30
+
+
+class Schedule(Base):
+    def test_an_edition_runs_until_the_next_one_begins(self):
+        at = lambda *a: watchdog.edition_of(datetime(*a, tzinfo=watchdog.ZONE)).isoformat()
+        self.assertEqual(at(2026, 12, 31, 9, 29), "2026-12-30")
+        self.assertEqual(at(2026, 12, 31, 9, 30), "2026-12-31")
+        self.assertEqual(at(2027, 1, 2, 5, 30), "2027-01-02")  # Saturday
+
+    def test_a_server_that_starts_at_night_does_not_publish_the_past_day(self):
+        class Night(datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 12, 30, 23, 0, tzinfo=tz)
+        with mock.patch.object(watchdog, "datetime", Night), mock.patch.object(watchdog, "tick") as tick, mock.patch.object(sys, "argv", ["watchdog.py"]):
+            watchdog.main()
+            tick.assert_not_called()
+            watchdog.Edition("2026-12-30").set("long", tries=1)  # begun in time: it goes on
+            watchdog.main()
+            tick.assert_called_once()
 
 
 class Package(Base):

@@ -322,6 +322,7 @@ seen: what is in the picture, in a few words.
 filmed: true if a camera recorded this real scene, also if it is dark, shaky or blurred or has a caption or logo. False for drawings, computer graphics, animations and screenshots.
 lettering: true if the picture is mostly a text card, an article or a chart. Signs, flags and banners held by people do not count.
 talking: true if it only shows a reporter, a presenter or a commentator talking. False for a leader or an official who speaks in public.
+packaged: true if another publisher's design covers a large part of the picture: a big title or button such as "WATCH NOW", a breaking news banner, a studio screen, a split screen. A small logo, a place name or subtitles do not count.
 wounded: true if any of the three shows a dead or bleeding person, a body bag, or a body wrapped in a sheet.
 cheerful: true if people smile, laugh, sing, dance or celebrate.
 best: 1, 2 or 3, the moment that is the best news photo: the event itself or a whole face, clear and bright, without a title or caption over it.
@@ -329,7 +330,7 @@ related: the post says "{text}". True if the scene could belong to this news: {s
 title: 2 to 4 English words for the caption, what is seen and where, such as "Protest in Havana"."""
 
 
-VERDICT = {"seen": text(120), **{k: {"type": "boolean"} for k in ("filmed", "lettering", "talking", "wounded", "cheerful", "related")}, "best": {"type": "integer", "minimum": 1, "maximum": 3}, "title": text(32)}
+VERDICT = {"seen": text(120), **{k: {"type": "boolean"} for k in ("filmed", "lettering", "talking", "packaged", "wounded", "cheerful", "related")}, "best": {"type": "integer", "minimum": 1, "maximum": 3}, "title": text(32)}
 TOGETHER = """You get {n} pictures. Each one is another social media video. Judge every video only by its own picture and its own post, and answer in the same order, with its number.
 The posts:
 {posts}
@@ -379,7 +380,7 @@ def looks_right(post: dict, told: str) -> dict | None:
 
 def usable(post: dict, v: dict, seconds: float, told: str) -> dict | None:
     print("  look:", post["url"], v)
-    if not v["filmed"] or not v["related"] or v["lettering"] or v["talking"] or v["wounded"] or v["cheerful"] and re.search(DEAD, told, re.I):  # no smiles over the dead
+    if not v["filmed"] or not v["related"] or v["lettering"] or v["talking"] or v["packaged"] or v["wounded"] or v["cheerful"] and re.search(DEAD, told, re.I):  # no smiles over the dead
         return None
     return {"title": v["title"].strip() or "Video", "best": (v["best"] - 1) / 2, "seconds": seconds}
 

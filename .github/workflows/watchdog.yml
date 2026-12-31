@@ -3,7 +3,7 @@ name: watchdog
 # gh variable set WATCHDOG --body on
 on:
   schedule:
-    - cron: "0 18 * * *" # the edition starts at 04:30 in New York
+    - cron: "0 22 * * *" # the edition starts at 9:30 in New York (weekends 5:30) and is ready before 14:00
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +17,6 @@ jobs:
       GH_REPO: ${{ github.repository }}
     steps:
       - run: |
-          today=$(date -u +%F)
+          today=$(date -u -d '12 hours ago' +%FT%TZ) # GitHub starts this up to some hours late
           n=$(gh release list --limit 50 --json tagName,publishedAt --jq "[.[] | select((.tagName | startswith(\"news-savy-\")) and .publishedAt >= \"$today\")] | length")
-          [ "$n" -gt 0 ] || gh issue create --title "Watchdog: no package on $today" --body "No news-savy release was published today. Is the server up? See logs/watchdog.log on it."
+          [ "$n" -gt 0 ] || gh issue create --title "Watchdog: no package since $today" --body "No news-savy release was published in the last 12 hours. Is the server up? See logs/watchdog.log on it."

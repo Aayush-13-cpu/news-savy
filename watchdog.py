@@ -23,14 +23,24 @@ import generate
 import upload
 
 # The viewers with the highest ad prices: the US first, then the UK, Canada and Australia. All times are New York time, also in summer.
-# 9:00 there is 14:00 in London; 16:00 is 21:00 in London. The reasons are in README.md, "When".
+# 14:00 there is 19:00 in London. The reasons are in README.md, "When".
 ZONE = ZoneInfo("America/New_York")
-START = timedelta(hours=4, minutes=30)  # two to three hours of work, and time to do one half again before 9:00
-SLOTS = {"youtube-long": time(9), "facebook-reel": time(12), "youtube-reel": time(16)}
+START, WEEKEND_START = time(9, 30), time(5, 30)  # four and a half hours before the bulletin: two of work, the rest for corrections
+LATE = timedelta(hours=6)  # an edition that has not begun by then is left out: old news, and all its times would have passed
+SLOTS = {"youtube-long": time(14), "facebook-reel": time(18), "youtube-reel": time(19)}
 WEEKEND = {"youtube-long": time(10)}
-POSTS, POSTS_EVERY = time(10, 30), timedelta(hours=2)
+POSTS, POSTS_EVERY = time(12, 30), timedelta(hours=2)
 TRIES = 3
-OUTPUT = generate.ROOT / "output"
+OUTPUT = generate.OUTPUT
+
+
+def begins(day: date) -> datetime:
+    return datetime.combine(day, WEEKEND_START if day.weekday() > 4 else START, ZONE)
+
+
+def edition_of(moment: datetime) -> date:
+    """The edition that runs at this moment: today's, or yesterday's until today's begins."""
+    return moment.date() if moment >= begins(moment.date()) else moment.date() - timedelta(days=1)
 
 
 class Edition:
@@ -97,6 +107,7 @@ def bulletin(ed: Edition) -> str:
     tag = ed.steps["long"].get("tag") or generate.long("24", "")
     ed.set("long", tag=tag)
     generate.deliver("long", tag)
+    generate.approve("long", tag)
     return tag
 
 
@@ -114,6 +125,7 @@ def reel(ed: Edition) -> str:
         generate.deliver("short", tag)
     if lacks():
         raise RuntimeError(f"the reel lacks {lacks()}")
+    generate.approve("short", tag)
     return tag
 
 
@@ -128,7 +140,7 @@ def verdict(kind: str, tag: str) -> str:
 
 def approved(kind: str, tag: str) -> bool:
     text = verdict(kind, tag).strip()
-    if not re.match(r"\W*UPLOAD:\W*YES\b", text):
+    if not generate.YES.match(text):
         raise RuntimeError(f"the last look says no. To upload it all the same, change the first line of output/{tag}/CODEX_REVIEW.md to UPLOAD: YES. {text[:200]}")
     return True
 
@@ -179,11 +191,14 @@ def main() -> None:
     args.add_argument("what", nargs="?", choices=["retry", "done"])
     args.add_argument("step", nargs="?")
     a = args.parse_args()
-    ed = Edition(f"{datetime.now(ZONE) - START:%F}")
+    moment = datetime.now(ZONE)
+    ed = Edition(f"{edition_of(moment):%F}")
     if a.what:
         if a.step not in ed.steps and a.what == "retry" or not a.step:
             args.error(f"steps of {ed.day}: {', '.join(ed.steps) or 'none'}")
         return ed.set(a.step, **({"tries": 0, "busy": False} if a.what == "retry" else {"done": True}))
+    if not ed.steps and moment > begins(edition_of(moment)) + LATE:
+        return print(f"too late to begin the edition of {ed.day}, the next one begins {begins(edition_of(moment) + timedelta(days=1)):%a %H:%M} New York time", flush=True)
     tick(ed)
 
 

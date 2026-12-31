@@ -31,7 +31,7 @@ start)
   [ "$bad" = 0 ] || { echo "Nothing was started. Repair what is MISSING and run this again."; exit 1; }
   chmod 600 secrets.json; mkdir -p logs
   { others; echo "*/30 * * * * cd \"$here\" && PATH=\"$PATH\" flock -n -o .lock timeout 20h .venv/bin/python watchdog.py >> logs/watchdog.log 2>&1 # news-savy"; } | crontab -
-  echo "Started. It looks for work every 30 minutes and begins an edition at 4:30 New York time. Log: logs/watchdog.log" ;;
+  echo "Started. It looks for work every 30 minutes and begins an edition at 9:30 New York time (weekends 5:30). Log: logs/watchdog.log" ;;
 stop)
   others | crontab -; echo "Stopped. A round that is running now still finishes." ;;
 *) sed -n 2,5p "$0"; exit 1 ;;

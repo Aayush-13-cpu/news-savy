@@ -32,7 +32,7 @@ class Generate(unittest.TestCase):
 
     def test_the_package_is_published_whole_or_not_at_all(self):
         calls = []
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(generate, "ROOT", Path(tmp)), mock.patch.object(generate, "gh", lambda *a: calls.append(a) or "[]"):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(generate, "OUTPUT", Path(tmp) / "output"), mock.patch.object(generate, "gh", lambda *a: calls.append(a) or "[]"):
             for tag, names in {"bulletin-1": ["v.mp4", "thumbnail.png", "youtube_title.txt", "youtube_description.md", "CODEX_REVIEW.md"],
                                "news-1": ["r.mp4", "description.md", "post-captions.txt", "CODEX_REVIEW.md", *(f"post-{i}.jpg" for i in range(1, 4))]}.items():
                 (Path(tmp) / "output" / tag).mkdir(parents=True)
@@ -79,6 +79,32 @@ class Generate(unittest.TestCase):
             generate.build_reel("news-1")
         with mock.patch.object(generate, "build", side_effect=RuntimeError("render")), mock.patch.object(generate, "gh", return_value=""), self.assertRaises(RuntimeError):
             generate.build_reel("news-1")
+
+
+class Correct(unittest.TestCase):
+    STORY = {"url": "u", "strap": "Fire in Havana port", "headline": "Fire", "clips": [{"url": "a"}, {"url": "b"}], "photo": {"url": "p"}, "beats": [{"text": "A fire burns in Havana.", "red": ["fire"], "props": [{"on": "burns"}]}]}
+
+    def refused(self, **new):
+        old = {"stories": [self.STORY | {"url": str(i)} for i in range(5)]}
+        stories = [dict(s) for s in old["stories"]]
+        stories[0] |= new
+        return generate.refused(old, {"stories": stories}, "The fire in Havana killed 3 people.")
+
+    def test_a_correction_may_take_out_and_reword_but_not_invent(self):
+        self.assertEqual(self.refused(clips=[{"url": "b"}], photo=None, strap="Havana port burns", beats=[{"text": "The fire killed 3 in Havana and still burns.", "red": ["fire"], "props": [{"on": "burns"}]}]), [])
+        for wrong in ({"clips": [{"url": "new"}]}, {"photo": {"url": "new"}}, {"headline": "x"}, {"strap": "Fire kills 900 in Havana"}, {"beats": [{"text": "It is over.", "red": ["fire"], "props": []}]}):
+            self.assertTrue(self.refused(**wrong), wrong)
+
+    def test_two_rounds_at_most_and_none_after_a_yes(self):
+        for verdicts, rounds in ((["UPLOAD: YES"], 0), (["UPLOAD: NO", "**UPLOAD: YES**"], 1), (["UPLOAD: NO"] * 4, 2)):
+            with tempfile.TemporaryDirectory() as tmp, mock.patch.object(generate, "OUTPUT", Path(tmp)), mock.patch.object(generate, "revise_long") as revise:
+                left = list(verdicts)
+                look = lambda *a: (Path(tmp) / "t/CODEX_REVIEW.md").write_text(left.pop(0))
+                (Path(tmp) / "t").mkdir()
+                look()
+                with mock.patch.object(generate, "deliver", look):
+                    generate.approve("long", "t")
+                self.assertEqual(revise.call_count, rounds)
 
 
 class Codex(unittest.TestCase):

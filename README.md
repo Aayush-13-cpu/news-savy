@@ -25,7 +25,8 @@ The only public release is the package `news-savy-<id>`, and it appears when the
 | Clips, photos, articles | `shorts/pipeline/footage.py` for both kinds of story; **ChatGPT** looks at each one | `shorts/pipeline/clips.py` | this computer |
 | Voice | Microsoft neural voice (`voice_open.py`) | Kokoro, open source (`audio.py`) | GitHub |
 | Render | `render_bulletin.py`, `package_youtube.py` | `build.py`, `posts.py`, `render.mjs` | GitHub |
-| Last look | **ChatGPT** writes `CODEX_REVIEW.md` | the same | this computer |
+| Thumbnail | **ChatGPT** picks the picture and the words (`footage.py`), `package_youtube.py` draws it; the same picture opens the video | no, YouTube takes a frame | this computer / GitHub |
+| Last look and corrections | **ChatGPT** writes `CODEX_REVIEW.md` | the same | this computer |
 | Publish, upload, repair | `watchdog.py`, `upload.py` | the same | this computer |
 
 If codex cannot write (usage limit, no login), an open model on GitHub writes that day's script: Gemma 4 for the bulletin, Qwen 3.5 for the reel. The program says so.
@@ -62,7 +63,7 @@ Then, in a second terminal on your computer: `scp secrets.json you@server:news-s
 
 ## Every day by itself
 
-`watchdog.py` makes one edition a day from 4:30 New York time (24 hours of news), publishes the package on GitHub when all of it is there, and uploads it for the times below. cron starts it every 30 minutes, and each round goes on with what is not done. cron does not know your shell's PATH, so the first line names the folders of `codex`, `gh` and `ffmpeg` (`which codex gh ffmpeg`):
+`watchdog.py` makes one edition a day from 9:30 New York time, 5:30 at the weekend (24 hours of news), publishes the package on GitHub when all of it is there, and uploads it for the times below. cron starts it every 30 minutes, and each round goes on with what is not done. cron does not know your shell's PATH, so the first line names the folders of `codex`, `gh` and `ffmpeg` (`which codex gh ffmpeg`):
 
 ```
 PATH=/folder/of/codex:/usr/local/bin:/usr/bin:/bin
@@ -83,20 +84,21 @@ The viewers with the highest ad prices are in the US, then the UK, Canada and Au
 
 | New York | London | Kathmandu (winter) | |
 |---|---|---|---|
-| 4:30 | 9:30 | 15:15 | work starts |
-| as soon as it is approved | | about 17:30 to 20:00 | TikTok drafts |
-| 9:00, weekend 10:00 | 14:00 | 19:45 | bulletin on YouTube |
-| 10:30, then every 2 hours | 15:30 | 21:15 | posts on Facebook |
-| 12:00 | 17:00 | 22:45 | reel on Facebook |
-| 16:00 | 21:00 | 02:45 | Short on YouTube |
+| 9:30, weekend 5:30 | 14:30, 10:30 | 20:15, 16:15 | work starts; about two hours, more when something is corrected |
+| 12:30, then every 2 hours | 17:30 | 23:15 | posts on Facebook |
+| 14:00, weekend 10:00 | 19:00, 15:00 | 00:45, 20:45 | bulletin on YouTube |
+| 18:00 | 23:00 | 04:45 | reel on Facebook |
+| 19:00 | 00:00 | 05:45 | Short on YouTube |
 
-Why: Buffer's 1.8 million YouTube videos put long ones in the morning (Monday and Tuesday 9:00, Sunday 10:00) and Shorts from 16:00 to 21:00; its 14 million Facebook posts favour weekday mornings. None of these studies has numbers for news, and news gets old, so nothing waits for the late evening. After four weeks, YouTube Studio's *When your viewers are on YouTube* knows better than any study.
+Why: no study gives hours for news alone. vidIQ (40 million US uploads, 2026) recommends 14:00 to 16:00 Eastern for long videos and evenings for Shorts, and finds that timing matters more for news than for most subjects; Buffer (1.8 million videos) has Sunday 10:00 as the best slot of the week for long ones, and 19:00 to 20:00 on most days for Shorts. On Facebook, Sprout Social has weekdays from 12:00 to 20:00. 14:00 also reaches London at 19:00. After four weeks, YouTube Studio's *When your viewers are on YouTube* knows better than any study.
+
+An edition that has not begun six hours after its start is left out, so a server that starts at night publishes nothing old.
 
 ### Title, text and tags
 
 `pack.py` lets ChatGPT look at similar channels with vidIQ and write `upload.json`: title, first lines, tags, and the videos it learned from. Numbers and names that are not in the script are sent back. Chapters, sources and credits stay as they are. Set up once: `codex mcp add vidiq --url https://mcp.vidiq.com/mcp && codex mcp login vidiq`. It is asked for at most 6 calls for each video, about 60 credits a day. When vidIQ does not answer, the plain title is used and the log says so. ChatGPT gets only vidIQ's research tools, none that publish or change anything.
 
-Nothing is uploaded unless `CODEX_REVIEW.md` says `UPLOAD: YES`, and a post only with `POST`. To overrule it, change that line in `output/<release>/CODEX_REVIEW.md`, then `python watchdog.py retry approved-long` (or `approved-reel`).
+When the last look says no, ChatGPT corrects what it found, the video is rendered and looked at again, twice at most (`python3 generate.py correct TAG` does it by hand). Nothing is uploaded unless `CODEX_REVIEW.md` says `UPLOAD: YES`, and a post only with `POST`. To overrule it, change that line in `output/<release>/CODEX_REVIEW.md`, then `python watchdog.py retry approved-long` (or `approved-reel`).
 
 Logins, once, on a computer with a browser. Write what `upload.py` asks for into `secrets.json`, then `python upload.py login youtube` (`facebook`, `tiktok`), and move the file to the server. Use it in one place only: TikTok changes its key at every use. The Google app must be *In production*, because a login of an app in *Testing* ends after 7 days.
 

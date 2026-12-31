@@ -6,13 +6,13 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from pipeline import clips, media, posts, write
+from pipeline import clips, footage, media, posts, write
 from pipeline.audio import spoken
 from pipeline.build import chunks, frame, outline, seen, when
 from pipeline.audio import tidy
 from pipeline.clips import cut, fetch_media, flat, from_bluesky, from_telegram, from_x
 from pipeline.common import locate
-from pipeline.footage import excerpt, order
+from pipeline.footage import order
 from pipeline.media import near
 from pipeline.people import fits
 from pipeline.scrape import cluster, newest
@@ -147,7 +147,7 @@ def test_only_two_clips_that_look_right_are_used(monkeypatch):
 
 
 def test_all_clips_of_a_story_are_looked_at_in_one_question(monkeypatch):
-    good = {"seen": "x", "filmed": True, "lettering": False, "talking": False, "wounded": False, "cheerful": False, "related": True, "best": 2, "title": "Port"}
+    good = {"seen": "x", "filmed": True, "lettering": False, "talking": False, "packaged": False, "wounded": False, "cheerful": False, "related": True, "best": 2, "title": "Port"}
     posts, asked = [{"url": u, "text": u} for u in "abc"], []
     monkeypatch.setattr(write, "moments", lambda p: None if p["url"] == "b" else (p["url"], 8.0))  # b cannot be downloaded
     answers = [good | {"number": 1, "wounded": True}, good | {"number": 2}]
@@ -253,7 +253,7 @@ def test_the_model_can_refuse_every_article_photo(monkeypatch):
 
 
 def test_no_smiles_over_the_dead(monkeypatch):
-    seen = {"filmed": True, "related": True, "lettering": False, "talking": False, "wounded": False, "cheerful": True, "title": "People in Gaza", "best": 3}
+    seen = {"filmed": True, "related": True, "lettering": False, "talking": False, "packaged": False, "wounded": False, "cheerful": True, "title": "People in Gaza", "best": 3}
 
     def fake(wanted, folder, n):
         (folder / "0_0").mkdir(parents=True)
@@ -309,6 +309,19 @@ def test_an_unreachable_site_is_asked_only_once(monkeypatch):
     assert clips.posts() == [] and len(asked) == 3
 
 
-def test_article_card_has_whole_words_and_no_page_labels():
-    assert excerpt("- Published\n Google said on Tuesday") == "Google said on Tuesday"
-    assert excerpt("Leaders met, then left", 13) == "Leaders met…"
+def test_file_photos_that_mean_nothing_are_left_out(monkeypatch, tmp_path):
+    for n in "ab":
+        Image.new("RGB", (900, 500)).save(tmp_path / f"{n}.jpg")
+    shots = {"s": [{"kind": "map"}, {"kind": "photo", "file": "a.jpg", "credit": "File, x"}, {"kind": "photo", "file": "b.jpg", "credit": "File, y"}, {"kind": "photo", "file": "c.jpg", "credit": "BBC"}]}
+    monkeypatch.setattr(footage, "ask", lambda *a, **k: {"pictures": [{"seen": "buses", "fits": False}, {"seen": "bank", "fits": True}]})
+    footage.drop_strangers(shots, {"stories": {"s": {"headline_ne": "Theft", "beat1": "b"}}}, tmp_path)
+    assert [s.get("file") for s in shots["s"]] == [None, "b.jpg", "c.jpg"]
+
+
+@pytest.mark.parametrize("words, kept", [("Fire in Havana port", "Fire in Havana port"), ("900 dead in Paris", "")])
+def test_the_cover_says_only_what_the_story_says(monkeypatch, tmp_path, words, kept):
+    (tmp_path / "production/shots").mkdir(parents=True)
+    Image.new("RGB", (1200, 700)).save(tmp_path / "production/shots/a.jpg")
+    monkeypatch.setattr(footage, "ask", lambda *a, **k: {"seen": "x", "pick": 1, "words": words})
+    footage.cover("s", [{"kind": "photo", "file": "a.jpg", "credit": "BBC"}], [], {"headline_ne": "Fire in Havana port", "beat1": "A fire burns in the port of Havana."}, tmp_path)
+    assert json.loads((tmp_path / "production/cover.json").read_text()) == {"words": kept, "credit": "BBC"} and (tmp_path / "production/cover.jpg").exists()

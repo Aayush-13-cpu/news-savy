@@ -91,6 +91,9 @@ def thumbnail(dossier, board, beat, day_ne, path):
             frame = path.with_name("thumbnail_frame.jpg")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{shot['seconds'] / 2:.2f}", "-i", str(src), "-frames:v", "1", "-q:v", "2", str(frame)], check=True)
             src = frame
+    cover, words = dossier / "production/cover.jpg", ""       # chosen by ChatGPT in shorts/pipeline/footage.py
+    if cover.is_file():
+        src, words = cover, json.loads(cover.with_suffix(".json").read_text(encoding="utf-8"))["words"]
     img = None
     if src and src.is_file():
         try:
@@ -104,18 +107,22 @@ def thumbnail(dossier, board, beat, day_ne, path):
         d.line([(0, y), (1280, y)], fill=(*rb.NAVY, int(235 * (y - 300) / 420)))
     img = Image.alpha_composite(img, shade)
     d = ImageDraw.Draw(img)
-    f = rb.font(78, True)
-    lines = rb.wrap(beat.get("lower_third_title_ne", ""), f, 1160, 2)
-    y = 690 - 96 * len(lines)
-    d.rectangle([60, y - 26, 72, 690], fill=rb.RED)
+    words, size = words or beat.get("lower_third_title_ne", ""), 132      # as large as two lines allow: most people see it on a phone
+    while size > 78 and (len(rb.wrap(words, rb.font(size, True), 1140, 9)) > 2 or any(rb.font(size, True).getlength(w) > 1140 for w in words.split())):
+        size -= 6
+    f, step = rb.font(size, True), int(size * 1.2)
+    lines = rb.wrap(words, f, 1140, 2)
+    y = 690 - step * len(lines)
+    d.rectangle([48, y + 8, 64, 690], fill=rb.RED)
     for line in lines:
         d.text((92, y), line, font=f, fill=rb.WHITE)
-        y += 96
-    mark = rb.logo(150)
-    img.alpha_composite(mark, (1280 - mark.width - 30, 24))
-    tag = rb.font(36, True)
-    d.rectangle([40, 30, 80 + int(tag.getlength(day_ne)), 86], fill=rb.RED)
-    d.text((60, 58), day_ne, font=tag, fill=rb.WHITE, anchor="lm")
+        y += step
+    mark, tag = rb.wordmark(34), rb.font(30, True)            # one small line in the corner, away from the faces
+    img.alpha_composite(mark, (30, 26))
+    d = ImageDraw.Draw(img)
+    x = 30 + mark.width
+    d.rectangle([x, 26, x + 32 + int(tag.getlength(day_ne)), 26 + mark.height - 1], fill=rb.RED)
+    d.text((x + 16, 26 + mark.height // 2), day_ne, font=tag, fill=rb.WHITE, anchor="lm")
     img.convert("RGB").save(path)
 
 
@@ -158,11 +165,14 @@ def package(dossier):
 
     thumbnail(dossier, board, lead, day_ne, out / "thumbnail.png")
 
-    clips = [b for b in board if b["visual_type"] == "BROLL_CLIP"]
+    clips = [f"{b['beat_id']} `{b['asset_ref']}` — {b['lower_third_title_ne']}" for b in board if b["visual_type"] == "BROLL_CLIP"]
+    chosen = dossier / "production/shots.json"
+    clips += [f"{s['title']} ({s['credit']}) — {stories.get(sid, {}).get('headline', sid)}" for sid, row in (json.loads(chosen.read_text(encoding="utf-8")) if chosen.is_file() else {}).items()
+              for s in row if s["kind"] == "clip" and not s.get("start")]
     review = [f"# Review before upload — {day}", "", "Tick every box; do not upload with an open box.", "",
               f"- [ ] Watch the whole video ({len(board)} beats): narration matches the pictures and lower thirds.",
-              "- [ ] Every clip shows the same event as its story (evidence: facts/clip_matches.json):",
-              *([f"  - [ ] {b['beat_id']} `{b['asset_ref']}` — {b['lower_third_title_ne']}" for b in clips] or ["  - (no clips today)"]),
+              "- [ ] Every clip shows the same event as its story (ChatGPT looked at each one before):",
+              *([f"  - [ ] {c}" for c in clips] or ["  - (no clips today)"]),
               "- [ ] No dead, injured or grieving people shown; nothing graphic in the first 15 seconds.",
               "- [ ] Spot-check 3 numbers against the source articles (links in youtube_description.md).",
               "- [ ] Allegations are said as allegations; every story names its source.",

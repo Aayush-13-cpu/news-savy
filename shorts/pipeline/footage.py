@@ -4,8 +4,9 @@ WRITER=codex python -m pipeline.footage <dossier>      after ChatGPT wrote produ
 Writes production/shots.json (story id -> shots in playing order) and the files in production/shots/. ChatGPT looks at every clip and photo first,
 with the same rules as for the reel: the right event, filmed for real, no blood, bodies, wounded or grieving people.
 """
+import base64
+import io
 import json
-import re
 import subprocess
 import sys
 import tempfile
@@ -14,12 +15,13 @@ from datetime import datetime
 from pathlib import Path
 
 import requests
+from PIL import Image
 
 from . import clips as loader
 from .clips import FPS, SITES, fetch_media, posts
 from .common import countries, locate
 from .media import open_photo, photos
-from .write import ask, event_photo, obj, pick, text
+from .write import ask, event_photo, invented, obj, pick, text
 
 DEEP = 5                      # like desk_open.py: these stories have up to three beats, the others one
 CLIPS, PLACES = (6, 2), (3, 1)  # for a story in depth, for a short one
@@ -33,6 +35,70 @@ search: 3 short search phrases, 2 to 4 words each, that people who post a video 
 places: {most} places in the story to show in a photo, the exact city, building, port or landmark first. Each with its city or country in the name."""
 
 
+FITS = """These {n} pictures are file photos for a news bulletin, in this order. The story that each one is for:
+{stories}
+
+For each picture: fits is true only if a viewer sees at once what it has to do with its story: the place of the event, the building of the institution, the thing or the people the story is about.
+False for a general view that could stand for anything, for another matter in the same city, such as buses for a theft or a harbour for banks, and for a satellite picture in which the subject cannot be seen."""
+COVER = """One of these {n} pictures will stand behind the title of today's world news bulletin on YouTube and open the video. The top story:
+{story}
+
+pick: the number of the best picture, or 0 if none will do. A real photograph of this story, strong and clear on a small phone screen: the event itself, or a whole face with open eyes. The lower third gets covered by the title.
+Never one with a caption, a title or a graphic in it, a blurred one, or one that shows blood, a body, or wounded or grieving people. Another channel's small logo only if no clean picture is good.
+words: the title on the picture, 2 to 5 words that say what happened, true and exact, with the names and words of the story. No question, no exclamation mark, nothing that the story does not say."""
+
+
+def shown(picture: Image.Image) -> str:
+    small, data = picture.convert("RGB"), io.BytesIO()
+    small.thumbnail((960, 960))
+    small.save(data, "JPEG", quality=88)
+    return "data:image/jpeg;base64," + base64.b64encode(data.getvalue()).decode()
+
+
+def drop_strangers(shots: dict, written: dict, folder: Path) -> None:
+    """File photos are found by a name alone, so ChatGPT looks whether they mean anything in their story. Not looked at: not used."""
+    files = [(sid, s) for sid, row in shots.items() for s in row if s.get("credit", "").startswith("File")]
+    if not files:
+        return
+    try:
+        told = "\n".join(f"{i}. {written['stories'][sid]['headline_ne']}. {written['stories'][sid]['beat1'][:250]}" for i, (sid, _) in enumerate(files, 1))
+        row = {"type": "array", "minItems": len(files), "maxItems": len(files), "items": obj(seen=text(80), fits={"type": "boolean"})}
+        answers = ask(FITS.format(n=len(files), stories=told), obj(pictures=row), 60 * len(files), image=[shown(Image.open(folder / s["file"])) for _, s in files])["pictures"]
+    except (RuntimeError, OSError, ValueError, KeyError) as e:
+        print("file photos not looked at, so not used:", str(e)[:120])
+        answers = [{"seen": "", "fits": False}] * len(files)
+    for (sid, s), v in zip(files, answers):
+        print(f"  file photo for {sid}:", v)
+        if not v["fits"]:
+            shots[sid].remove(s)
+
+
+def cover(sid: str, shots: list[dict], images: list[dict], w: dict, dossier: Path) -> None:
+    """The picture and the words of the thumbnail: production/cover.jpg and cover.json. Without them package_youtube.py takes the first photo."""
+    folder, found = dossier / "production/shots", []
+    for s in [s for s in shots if s["kind"] == "photo" and not s["credit"].startswith("File")]:
+        found.append((Image.open(folder / s["file"]), s["credit"]))
+    for r in [r for r in images if r.get("story_id") == sid and (dossier / "images" / r["filename"]).is_file()][:4]:
+        found.append((Image.open(dossier / "images" / r["filename"]), r.get("outlet", "")))
+    for s in [s for s in shots if s["kind"] == "clip" and not s.get("start")][:4]:
+        for part in (0.15, 0.5, 0.85):
+            jpg = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{s['seconds'] * part:.2f}", "-i", str(folder / s["file"]), "-frames:v", "1", "-q:v", "2", "-f", "mjpeg", "-"], capture_output=True, timeout=60).stdout
+            if jpg:
+                found.append((Image.open(io.BytesIO(jpg)), s["credit"]))
+    found = [(p, c) for p, c in found if p.width >= 640 and p.width > p.height][:14]
+    if not found:
+        return
+    told = w["headline_ne"] + "\n" + " ".join(w[b] for b in ("beat1", "beat2", "beat3") if w.get(b))
+    got = ask(COVER.format(n=len(found), story=told), obj(seen=text(120), pick={"type": "integer", "minimum": 0, "maximum": len(found)}, words=text(40)), 120, image=[shown(p) for p, _ in found])
+    print("cover:", len(found), "pictures", got)
+    if not got["pick"]:
+        return
+    picture, credit = found[got["pick"] - 1]
+    picture.convert("RGB").save(dossier / "production/cover.jpg", quality=95)
+    good = 2 <= len(got["words"].split()) <= 6 and not invented(got["words"], told)
+    (dossier / "production/cover.json").write_text(json.dumps({"words": got["words"].strip(" .!") if good else "", "credit": credit}, ensure_ascii=False))
+
+
 def order(clips: list[dict], stills: list[dict]) -> list[dict]:
     """Footage first and most, with a still after the first clip and then after every second one. Second halves of clips come late."""
     moving = [c | {"start": 0.0} for c in clips] + [c | {"start": round(c["seconds"] - PIECE, 2)} for c in clips if c["seconds"] >= 2 * PIECE]
@@ -42,12 +108,6 @@ def order(clips: list[dict], stills: list[dict]) -> list[dict]:
         if i % 2 == 0 and still:
             out.append(still.pop(0))
     return out + still
-
-
-def excerpt(said: str, most: int = 165) -> str:
-    """The first words of an article for its card, without the page's own labels and never broken off inside a word."""
-    said = re.sub(r"^\W*(Published|Updated)\b\W*", "", " ".join(said.split()))
-    return said if len(said) <= most else said[:most].rsplit(" ", 1)[0].rstrip(",;:- ") + "…"
 
 
 def save(post: dict, folder: Path, name: str) -> dict | None:
@@ -107,7 +167,7 @@ def main(dossier: Path) -> None:
         except (requests.RequestException, OSError, ValueError) as e:
             print(f"article photo failed for {sid}: {str(e)[:80]}")
         stills.append({"kind": "map"})
-        stills.append({"kind": "article", "outlet": fact["outlet"], "headline": fact["headline"], "published": fact["published_npt"][:10], "excerpt": excerpt(fact.get("text_excerpt") or fact.get("summary") or ""), "page": fact["url"]})
+        stills.append({"kind": "article", "outlet": fact["outlet"], "headline": fact["headline"], "published": fact["published_npt"][:10], "page": fact["url"]})
         for p in photos(find[n]["places"], [iso] if iso else [], folder, n + 100, used_photos, PLACES[short], (1920, 1080)):
             stills.append({"kind": "photo", "file": Path(p["src"]).name, "credit": f"File, {p['full_credit']}", "page": p["page"]})
         print(f"{n + 1}. {w['headline_ne']}: {len(clips)} clips, {len(stills)} stills", flush=True)
@@ -120,6 +180,13 @@ def main(dossier: Path) -> None:
             shots[sid] = [s for s in row if s["kind"] in ("map", "article") or (s["page"], s.get("start")) not in seen]
             seen |= {(s["page"], s.get("start")) for s in shots[sid] if "page" in s}
             (dossier / "production/shots.json").write_text(json.dumps(shots, indent=1, ensure_ascii=False))  # after each story: a time limit keeps what is there
+    drop_strangers(shots, written, folder)
+    (dossier / "production/shots.json").write_text(json.dumps(shots, indent=1, ensure_ascii=False))
+    try:
+        fact = facts[ids[0]]
+        cover(ids[0], shots[ids[0]], [r | {"outlet": fact["outlet"]} for r in images], written["stories"][ids[0]], dossier)
+    except (RuntimeError, OSError, ValueError, KeyError, subprocess.SubprocessError) as e:
+        print("no cover chosen, the thumbnail takes the first photo:", str(e)[:120])
     print(sum(s["kind"] == "clip" for r in shots.values() for s in r), "moving shots,", sum(s["kind"] != "clip" for r in shots.values() for s in r), "stills for", len(ids), "stories")
 
 

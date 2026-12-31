@@ -481,6 +481,9 @@ def camera(n, run, offset):
 COLOUR = "scale=out_range=tv:out_color_matrix=bt709,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709"
 
 
+COVER_SECS = 2.4   # the thumbnail picture opens the video for so long
+
+
 def render_segment(shots, items, p, chrome_png, ticker, panel, n, out, tint=None):
     """tint: (full-frame png, end_s) over the picture, under everything else. shots: [(start_s, still or ('clip', path))]; items: [(png, (x, y), start, end, motion)] motion: up|left|None."""
     secs = p["frames"] / FPS
@@ -838,7 +841,7 @@ def picture(beat, files, dossier, work, cache):
 
 
 def article_still(shot, path):
-    """The report that the story rests on: who published it, its own headline and first words, on a News Savy card."""
+    """The report that the story rests on: who published it, its date and its own headline, on a News Savy card."""
     bw, bh = big_size()
     s = bw / (W * 1.12)
     img = ImageOps.fit(Image.open(BACKDROP).convert("RGB"), (bw, bh)).point(lambda v: v * 0.45)
@@ -846,16 +849,13 @@ def article_still(shot, path):
     box = lambda x0, y0, x1, y1, fill: d.rectangle([int(v * s) for v in (x0, y0, x1, y1)], fill=fill)
     say = lambda x, y, t, size, fill, bold=False: d.text((int(x * s), int(y * s)), t, font=font(int(size * s), bold), fill=fill)
     head = wrap(shot["headline"], font(62, True), 1290, 3)
-    more = wrap(shot["excerpt"], font(36), 1290, 3) if shot.get("excerpt") else []
-    bottom = 330 + 78 * len(head) + 52 * len(more) + 40
+    bottom = 330 + 78 * len(head) + 40
     box(375, 170, 1775, bottom, (247, 248, 251))
     box(375, 170, 387, bottom, RED)
     say(430, 205, shot["outlet"].upper(), 40, RED, True)
     say(430, 258, f"{date.fromisoformat(shot['published']):%d %B %Y}", 30, (96, 108, 134))
     for i, line in enumerate(head):
         say(430, 310 + 78 * i, line, 62, BLUE, True)
-    for i, line in enumerate(more):
-        say(430, 325 + 78 * len(head) + 52 * i, line, 36, (60, 72, 98))
     img.save(path)
 
 
@@ -996,10 +996,15 @@ def render(dossier):
                         items.append((png(f"h{k}"), title_card(beat.get("lower_third_title_ne", ""), today_ne, png(f"h{k}")), start + 0.15, end - 0.1, "up"))
                         continue
                     pic, credit = next(((p, c) for p, c in footage.get(sid, [])[2 if recap else 0:] if isinstance(p, tuple)), (behind.get(sid, bg), ""))   # the recap shows other footage than the open
+                    cover = dossier / "production/cover.jpg"
+                    opens = COVER_SECS if k == 0 and not recap and end > 2 * COVER_SECS and cover.is_file() and fresh_still(cover) else 0.0
+                    if opens:                                 # the picture that people clicked on
+                        source = json.loads(cover.with_suffix(".json").read_text(encoding="utf-8"))["credit"]
+                        items.append((png("cover"), corner_tag(source, 660, png("cover")), 0.0, opens, None))
                     if credit:
-                        items.append((png(f"c{k}"), corner_tag(credit, 660, png(f"c{k}")), start, end, None))
+                        items.append((png(f"c{k}"), corner_tag(credit, 660, png(f"c{k}")), start + opens, end, None))
                     if k == 0:
-                        shots = [(0.0, pic)]
+                        shots = [(0.0, fresh_still(cover)), (opens, pic)] if opens else [(0.0, pic)]
                     elif shots[-1][1] != pic:                 # already running: let it play on
                         shots.append((start, pic))
                     tag = f"NUMBER {k}" if recap else "THE BIG STORY" if sid == ids[0] else "ALSO TODAY"
