@@ -44,7 +44,7 @@ python3 -m venv .venv && .venv/bin/pip install -r shorts/requirements.txt   # en
 
 ### Move it to a server
 
-Any Linux server with systemd, 2 processors, 4 GB of memory and 10 GB of free disk; it may have other work. News Savy runs as your normal user, takes half of the machine at most, and keeps its programs and logins in its own folder, away from your other apps:
+Any Linux server with systemd, 2 processors, 4 GB of memory and 10 GB of free disk; it may have other work. News Savy takes half of the machine at most and keeps its programs and logins in its own folder. It runs as a normal user or as root; as root, its timer can write nowhere else:
 
 ```bash
 ssh -L 8724:127.0.0.1:8724 you@server          # from your computer; the tunnel is for the vidIQ login
