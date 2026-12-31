@@ -26,7 +26,7 @@ unpack() {  # name, address, sha256 list: a program into ~/.local/opt/<name>
 }
 
 # half of the machine at most, and no writing outside this folder (Ubuntu ignores the second for a normal user)
-limits=(CPUQuota=$(($(nproc) * 50))% CPUWeight=20 MemoryMax=50% TasksMax=500 ProtectSystem=strict PrivateTmp=yes "ReadWritePaths=\"$here\"")
+limits=(CPUQuota=$(($(nproc) * 50))% CPUWeight=20 MemoryMax=50% TasksMax=500 ProtectSystem=strict ProtectHome=read-only PrivateTmp=yes "ReadWritePaths=\"$here\"")
 
 case "${1:-install}" in
 install)
@@ -55,7 +55,7 @@ start)
   check "Runs on after you log out (sudo loginctl enable-linger $(id -un))" test -e "/var/lib/systemd/linger/$(id -un)"
   check "GitHub login" gh api repos/{owner}/{repo} --jq 'if .permissions.push then "yes" else error("no write access") end'
   check "ChatGPT login" codex login status
-  [ "$(id -u)" != 0 ] || check "The timer can write only here" "${boxed[@]}" sh -c 'test -w . && ! test -w /etc && ! test -w /root'
+  [ "$(id -u)" != 0 ] || check "The timer can write only here" "${boxed[@]}" sh -c 'test -w . && ! test -w /etc && ! test -w /root && ! test -w /home'
   check "ChatGPT can read files here" "${boxed[@]}" "$here/.venv/bin/python" -c 'import codex, pathlib; assert "News Savy" in codex.run("Read the first line of README.md with a shell command and answer with exactly that line.", pathlib.Path.cwd(), effort="low", minutes=2)'
   check "vidIQ login" sh -c 'codex mcp list | grep vidiq | grep -qiv "not logged in"'
   check "YouTube login" .venv/bin/python -c 'import upload; assert upload.ready("youtube") and upload.access("youtube")'
