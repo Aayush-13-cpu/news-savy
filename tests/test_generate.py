@@ -123,6 +123,27 @@ class Codex(unittest.TestCase):
             self.assertEqual(slept, waits)
             self.assertEqual(asked, [codex.MODEL] * max(1, len(waits)) + [codex.SPARE])
 
+    def test_a_used_up_limit_is_waited_for_when_it_ends_in_hours(self):
+        import codex
+        from datetime import datetime
+        said = "ERROR: You've hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at {}."
+        now = datetime(2026, 12, 31, 6, 55)
+        self.assertEqual(codex.pause(said.format("8:05 AM"), now), 70 * 60 + 90)
+        self.assertEqual(codex.pause(said.format("1:05 AM"), datetime(2026, 12, 31, 23, 5)), 2 * 3600 + 90)  # past midnight
+        self.assertLess(codex.pause(said.format("6:55 AM"), datetime(2026, 12, 31, 6, 55, 4)), 600)  # over this very minute
+        for other in (said.format("Jan 6th, 2027 3:27 AM"), said.format("6:00 PM"), "last status: 429 Too Many Requests"):
+            self.assertEqual(codex.pause(other, now), 0)
+        slept, asked = [], []
+
+        def fake(cmd, **k):
+            asked.append(cmd[cmd.index("-m") + 1])
+            if len(asked) == 2:
+                Path(cmd[cmd.index("-o") + 1]).write_text("ok")
+            return subprocess.CompletedProcess(cmd, len(asked) == 1, "", said.format(f"{datetime.now():%I:%M %p}"))
+        with mock.patch.object(codex.subprocess, "run", fake), mock.patch.object(codex.time, "sleep", slept.append):
+            self.assertEqual(codex.run("x", Path(".")), "ok")
+        self.assertEqual((len(slept), asked), (1, [codex.MODEL] * 2))
+
 
 if __name__ == "__main__":
     unittest.main()

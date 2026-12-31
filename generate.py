@@ -11,7 +11,7 @@ python3 generate.py correct TAG          correct what the last look refused, ren
 python3 generate.py publish LONG REEL    publish the package of a bulletin-* and a news-* release
 
 Each half is made in a draft release that only the owner sees; a copy is downloaded to output/<release>/. The public release
-news-savy-<id> is made when the bulletin, the reel and the posts are all there. If codex cannot write (limit, no login),
+news-savy-<id> is made when the bulletin, the reel and the posts are all there. If codex cannot write (weekly limit, no login),
 the open models on GitHub write instead, so no day is lost.
 """
 import argparse
@@ -164,7 +164,7 @@ def write_long(dossier: Path, ask: str = "") -> None:
 def footage(dossier: Path) -> None:
     """Clips, photos and articles for every story. Without them the bulletin still has its maps and photos."""
     try:
-        subprocess.run([PY, "-m", "pipeline.footage", str(dossier)], cwd=ROOT / "shorts", env=os.environ | {"WRITER": "codex", "PYTHONUNBUFFERED": "1"}, check=True, timeout=2 * 3600)
+        subprocess.run([PY, "-m", "pipeline.footage", str(dossier)], cwd=ROOT / "shorts", env=os.environ | {"WRITER": "codex", "PYTHONUNBUFFERED": "1"}, check=True, timeout=8 * 3600)  # a wait for ChatGPT's usage limit can be in it
     except (subprocess.SubprocessError, OSError) as e:
         print(f"long: NO FOOTAGE, the bulletin will be mostly maps: {e}", file=sys.stderr, flush=True)
 
@@ -223,7 +223,7 @@ def short(story: str, redo: str) -> str:
         return made("news-", build("short", story=story))
     try:
         for step in ("scrape", "write"):
-            subprocess.run([PY, "-m", f"pipeline.{step}"], cwd=ROOT / "shorts", env=os.environ | {"WRITER": "codex", "PYTHONUNBUFFERED": "1"}, check=True, timeout=2 * 3600)
+            subprocess.run([PY, "-m", f"pipeline.{step}"], cwd=ROOT / "shorts", env=os.environ | {"WRITER": "codex", "PYTHONUNBUFFERED": "1"}, check=True, timeout=8 * 3600)  # a wait for ChatGPT's usage limit can be in it
         tag = f"news-{now('%Y-%m-%d-%H%M')}"
         told = {s["url"] for s in json.loads((ROOT / "shorts/stories/today.json").read_text())["stories"]}
         groups = json.loads((ROOT / "shorts/work/news.json").read_text())

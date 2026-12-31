@@ -50,7 +50,7 @@ login)
   echo "Logins are done. Next: secrets.json, then: bash server.sh start" ;;
 start)
   bad=0; [ "$(id -u)" != 0 ] || loginctl enable-linger root
-  boxed=(systemd-run --user --wait --collect -qP "${limits[@]/#/-p}" --working-directory="$here" -E HOME="$HOME" -E PATH="$PATH")
+  boxed=(systemd-run --user --wait --collect -qP -pRuntimeMaxSec=170 "${limits[@]/#/-p}" --working-directory="$here" -E HOME="$HOME" -E PATH="$PATH")
   check() { if timeout 180 "${@:2}" >/dev/null 2>&1; then echo "ok       $1"; else echo "MISSING  $1"; bad=1; fi; }
   check "Runs on after you log out (sudo loginctl enable-linger $(id -un))" test -e "/var/lib/systemd/linger/$(id -un)"
   check "GitHub login" gh api repos/{owner}/{repo} --jq 'if .permissions.push then "yes" else error("no write access") end'

@@ -1,10 +1,12 @@
 """ChatGPT through the codex command line, on this computer's own ChatGPT login. The login never goes to GitHub."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
 import time
+from datetime import datetime
 from pathlib import Path
 
 # The owner's own skills, plugins and account apps have no place here, and their descriptions make every small question expensive.
@@ -13,6 +15,15 @@ if not shutil.which("bwrap"):  # Ubuntu lets only the system's bwrap build the u
     BARE += ["--enable", "use_legacy_landlock"]
 MODEL = os.environ.get("CODEX_MODEL", "gpt-6-astra")
 SPARE = "gpt-5.6-luna"  # has its own limit: answers small questions while MODEL is busy, and the big ones only when nothing else is left
+
+
+def pause(fault: str, now: datetime) -> int:
+    """Seconds until the five-hour usage limit is over, 0 when it is something else. The weekly limit names a date: too long to wait for."""
+    if "usage limit" not in fault or not (at := re.search(r"try again at (\d{1,2}:\d\d [AP]M)", fault)):
+        return 0
+    end = datetime.strptime(at[1], "%I:%M %p").replace(year=now.year, month=now.month, day=now.day)
+    left = (end - now).total_seconds() % 86400
+    return 0 if 5.2 * 3600 < left < 86000 else int(left % 86000) + 90  # nearly a day: that minute has just begun
 
 
 def run(prompt: str, folder: Path, images: list[Path] = (), schema: dict | None = None, write: bool = False, effort: str = "medium", minutes: int = 10, config: list[str] = ()) -> str:
@@ -37,6 +48,10 @@ def run(prompt: str, folder: Path, images: list[Path] = (), schema: dict | None 
                 fault = (done.stderr or done.stdout)[-400:]
             except (subprocess.TimeoutExpired, FileNotFoundError) as e:
                 fault = type(e).__name__
+            if wait and (rest := pause(fault, datetime.now())):
+                print(f"  ChatGPT's usage limit is reached, going on in {rest // 60} minutes", flush=True)
+                time.sleep(rest)
+                continue
             busy = "429" in fault and "usage limit" not in fault.lower()
             if not wait or not busy and wait > 60:
                 break

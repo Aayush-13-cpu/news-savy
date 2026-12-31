@@ -29,7 +29,7 @@ The only public release is the package `news-savy-<id>`, and it appears when the
 | Last look and corrections | **ChatGPT** writes `CODEX_REVIEW.md` | the same | this computer |
 | Publish, upload, repair | `watchdog.py`, `upload.py` | the same | this computer |
 
-If codex cannot write (usage limit, no login), an open model on GitHub writes that day's script: Gemma 4 for the bulletin, Qwen 3.5 for the reel. The program says so.
+When ChatGPT's five-hour usage limit is reached, the work waits until it is over and goes on; that edition can be late. If codex cannot write at all (weekly limit, no login), an open model on GitHub writes that day's script: Gemma 4 for the bulletin, Qwen 3.5 for the reel. The program says so.
 
 The ChatGPT login stays on this computer. Never put it into this public repository, not even as a secret.
 
