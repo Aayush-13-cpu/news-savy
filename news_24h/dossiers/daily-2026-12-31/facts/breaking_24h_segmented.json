@@ -1,0 +1,2225 @@
+{
+  "contract_version": 1,
+  "generated_at_npt": "2026-12-31T20:16:49.838320+05:45",
+  "window": {
+    "hours": 24.0,
+    "start_npt": "2026-12-30T20:16:49.838320+05:45",
+    "end_npt": "2026-12-31T20:16:49.838320+05:45",
+    "timezone": "Asia/Kathmandu (UTC+05:45)"
+  },
+  "feeds": {
+    "polled": 56,
+    "ok": 56,
+    "dead": [],
+    "entries": 1915,
+    "undated_dropped": 0,
+    "outside_window_dropped": 624,
+    "in_window": 1291,
+    "unclassified_dropped": 0,
+    "not_news_dropped": 0,
+    "disabled": [
+      {
+        "id": "nrb_notices",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "nrb_main",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "mof",
+        "reason": "feed endpoint HTTP 404 (and broken TLS chain) on 2026-12-01"
+      },
+      {
+        "id": "lawcommission",
+        "reason": "no RSS/Atom endpoint (HTTP 404 on 2026-11-30)"
+      },
+      {
+        "id": "ciaa",
+        "reason": "no RSS/Atom endpoint (HTTP 404 on 2026-11-30)"
+      },
+      {
+        "id": "nepalitimes",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "recordnepal",
+        "reason": "/feed redirects to /not-found (HTTP 200 HTML) on 2026-12-01"
+      },
+      {
+        "id": "himal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "cijnepal",
+        "reason": "TLS certificate does not match cijnepal.org.np or www. host on 2026-12-01"
+      },
+      {
+        "id": "onlinekhabar",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "onlinekhabar_en",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "setopati",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "ratopati",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bbc_nepali",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "rising_nepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bizmandu",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "arthasarokar",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "khabarhub",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "khabarhub_en",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "newsofnepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "kathmandupress",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "hamrokhelkud",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "kathmandupost",
+        "reason": "RSS items carry no dates, so the strict 24h window drops them; covered by gn_kathmandupost"
+      },
+      {
+        "id": "ekantipur",
+        "reason": "no RSS endpoint (HTTP 404 on 2026-11-30); covered by gn_ekantipur"
+      },
+      {
+        "id": "merolagani",
+        "reason": "endpoint returns no entries; covered by gn_share_market"
+      },
+      {
+        "id": "sharesansar",
+        "reason": "no RSS endpoint (HTTP 404 on 2026-11-30); covered by gn_share_market"
+      },
+      {
+        "id": "investing_markets",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "bbc_sport",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "bbc_cricket",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "bbc_football",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "espncricinfo",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_politics",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_economy",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_market",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_sports",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ekantipur",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "gn_en_nepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "gn_kathmandupost",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "gn_share_market",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "yt_nepal_television",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_news_of_nepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_yoho",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_kantipur_tv",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_bbc_nepali",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_onlinekhabar",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bsky_breaknlinks",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bsky_nepalnews",
+        "reason": "no posts since 2025-03-26 (checked 2026-12-01)"
+      },
+      {
+        "id": "bsky_nepalfactcheck",
+        "reason": "no public posts (checked 2026-12-01)"
+      },
+      {
+        "id": "guardian_sport",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "politico_eu",
+        "reason": "HTTP 403, needs a 2-minute browser fetch (2026-12-30)"
+      },
+      {
+        "id": "gn_nepal_foreign",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "arab_news",
+        "reason": "article pages HTTP 403 to the first fetch tier (2026-12-30)"
+      }
+    ]
+  },
+  "repeats_dropped": [
+    {
+      "headline": "Russia and Ukraine swap more prisoners despite mutual attacks before ceasefire",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Russia and Ukraine begin prisoner swap despite barrages and before brief ceasefire begins"
+    },
+    {
+      "headline": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows"
+    },
+    {
+      "headline": "Iran says Israel behind assassination of scientist near Tehran",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Iran accuses Israel of assassinating scientist near Tehran"
+    },
+    {
+      "headline": "China joins global condemnation of US attack as Trump vows a 'free Cuba'",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Trump vows 'free Cuba' as he defends attack at summit of Latin American allies"
+    },
+    {
+      "headline": "Bishop says more than 30 Christians beheaded in Mozambique",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Bishop says more than 30 Christians beheaded in Mozambique"
+    },
+    {
+      "headline": "Pakistan central bank says financial firms may suspend online services due to cyber risks",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Pakistan central bank says financial firms may suspend online services due to cyber risks"
+    },
+    {
+      "headline": "Rescuers end search after suspected intentional blast kills 8 in German flats",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "German police suspect Leverkusen explosion that killed eight was deliberate"
+    },
+    {
+      "headline": "Russia, Ukraine swap 350 POWs each in US-brokered exchange",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Russia, Ukraine swap 350 prisoners of war each in U.S.-brokered exchange: Moscow"
+    },
+    {
+      "headline": "Russia bombards Kyiv with missiles hours before 2nd holiday ceasefire",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Russia bombards Kyiv with missiles hours before 2nd holiday ceasefire"
+    },
+    {
+      "headline": "Fears of a wider war grow as fighting escalates along the Sudan-Ethiopia border",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Ethiopia accuses Sudan’s army of trying to drag it into civil war as thousands flee border fighting"
+    },
+    {
+      "headline": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire"
+    },
+    {
+      "headline": "Ethiopia accuses Sudan’s army of trying to drag it into civil war as thousands flee border fighting",
+      "covered_in": "daily-2026-12-30",
+      "covered_as": "Ethiopia accuses Sudan’s army of trying to drag it into civil war as thousands flee border fighting"
+    }
+  ],
+  "stale_dropped": [],
+  "buckets": [
+    {
+      "segment": "world",
+      "scope": "international",
+      "segment_label_ne": "विश्व",
+      "scope_label_ne": "विश्व भूराजनीति",
+      "stories": [
+        {
+          "story_id": "wor-int-1",
+          "rank": 1,
+          "headline": "Russia and Ukraine enter 2-day New Year's ceasefire, swap hundreds more prisoners",
+          "lang": "en",
+          "url": "https://www.cbc.ca/news/world/russia-ukraine-war-new-year-ceasefire-prisoner-swap-9.7477906?cmp=rss",
+          "outlet": "CBC News",
+          "tier": 3,
+          "published_npt": "2026-12-31T18:20:42+05:45",
+          "latest_update_npt": "2026-12-31T18:42:31+05:45",
+          "velocity_score": 21,
+          "outlet_count": 21,
+          "corroborating_outlets": [
+            "AP News",
+            "BBC News Europe",
+            "BBC News World",
+            "Bozeman Daily Chronicle",
+            "CBC News",
+            "CBS News",
+            "Daily Herald",
+            "Free Press Kashmir",
+            "Herald Bulletin",
+            "Lowell Sun",
+            "NPR",
+            "News-Press NOW",
+            "Norwalk Hour",
+            "Oskaloosa Herald",
+            "Pioneer Press",
+            "Reporter-Herald",
+            "The Globe and Mail",
+            "The Hindu",
+            "The Tribune-Democrat",
+            "Trentonian",
+            "WTHR"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Russia and Ukraine began a 48-hour ceasefire Thursday to mark the new year and swapped 700 more prisoners of war as part of the largest exchange since Moscow began its all-out invasion of its neighbor almost five years ago.",
+          "related": [
+            {
+              "title": "Russia and Ukraine enter 2-day New Year ceasefire and swap hundreds more prisoners",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYlNTN2Z6TkpJQVFScFh6SE9LQ2lrSF85SUpFWFJNdEozU0dVblp2RFpiVmNrMk1UYWF3QVlBTTJndFdteG5yaXFTaXpycVFpZ1BKbzNSazNGdnpyVDZkOVh3NmlCV2VFQU5NUHVhUHBrdjM3NXdINUFrOU1ZNnF1MlF6VUk1MnU5bHMxWlNPMTZHQTJp?oc=5",
+              "outlet": "Trentonian",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:42:31+05:45"
+            },
+            {
+              "title": "Russia and Ukraine enter 2-day New Year ceasefire and swap hundreds more prisoners",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPSlZ1RUp0NlZIamJSQWJGYkxoVzRCYjBzcC1qaVZxbmdvRUphc01xSFZ6eFpaRHRNX25CajExVHViNUZuWGRoTUpkdGludlY2SnBUMWxIVnk5OU9PSEZwb1dzZ1RwUUhCcmQ3Yzc3azRpcnEzQ0xDVVZiMFhjM2kzYml2UkJ0TUZIUTVYZ3pHekpJWU90cUlDLXB3?oc=5",
+              "outlet": "Reporter-Herald",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:40:47+05:45"
+            },
+            {
+              "title": "Russia and Ukraine enter 2-day New Year ceasefire and swap hundreds more prisoners",
+              "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPaF9NZVVtanFQOWR5TkRIU3d3bVE3QTVqV18tMklOa3c3OTFBUzExUG1BRU0zLWNvNHFhc2xvVlJxdVVlQUxHMDNoZnVFUWUzLXJmRFk3ZVJKeENuNEF3MXVKeG5SUi1rVjNBV3RsQUdOYzZZUWpINEdUek5FX1pSb29FMDh2RTk2bHc2QTFJeC1YcUZ2SUE?oc=5",
+              "outlet": "Daily Herald",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:40:42+05:45"
+            },
+            {
+              "title": "Russia and Ukraine enter 2-day New Year ceasefire and swap hundreds more prisoners",
+              "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOemx3UnZvU2d0WVhZSjM3U010RTJ1b1N5WVhMOVZDSzNGREtaMHdSeTN2OURSck9DOXhmejY1dzlEYUlWXzdfS1k0QWpnNmlSRWpvSDBhS3JQc2RPX3JXcklEdzlQY0dkVm1PQk5WVmR4OThhbE1FZzltMjg5cUduNnpSWkgtMWhaQnpiRmlHZDQyLTQ?oc=5",
+              "outlet": "Lowell Sun",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:40:37+05:45"
+            },
+            {
+              "title": "Russia and Ukraine enter 2-day New Year ceasefire and swap hundreds more prisoners",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZDNlV2RPU0RLTUJubjI2QlIyUkFGVXN1RGt2OGhPeWNEV0RPemZ6RTMtZGQtYnZOUktFTGgya2N1Q3ExUTBIcTlUbkhjcnhpZ2hRN05Tdkx5NmUwazA2VzhUbUszeVZ5ZHRLTHRBVERrb0E4cTNKY0hEMXBJMnVROGF3Y0ktUzNtckF5dkZaM3JUQ2VZ?oc=5",
+              "outlet": "Pioneer Press",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:30:47+05:45"
+            },
+            {
+              "title": "Russia and Ukraine enter 2-day New Year ceasefire and swap hundreds more prisoners",
+              "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTWJid0hGRXRoc1ZLcXF3VjNIWjl5MkJ6b0U5SWwwbjF4VURKV2R1T1BmVkNkdGgzTUVwcjh6b1hMdDVxb2xtV1k2VXN4eVhlQTVMYTc5UjJVeUo2am1Za0JoaXRaTFctTmhsTUtYX210aVlIY19ybkNMd25tNlVkNlRZbnlFVFRtUXRaSFpZTzlvZlBRNlNUWU01bWZTenQ5TDFXeENaOEJBUWxRYXdpNGNya2ZoQ3BLVVRPalJLVG9PN1RrREgxV3dZWXo2UXA1OU1OR0VQaDJjVzJaYnRNTmVTVnEzbVBDOFJJ?oc=5",
+              "outlet": "WTHR",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:42:00+05:45"
+            },
+            {
+              "title": "Russia, Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQl94dEkwaEFLRE5OUGYwT1lrakxOZHE2MW4wM1hhN2RsaEdLbWktMTRKYTRPNXpYZDVQR2sxSi05QXZnQ19jVlFLX2xWRV9CME5ZY1VTLVdSbHFPTXFkM0FLa2FxcWFMbXA1cXNYRGJwUjJGVlgxNlZHcC1WNmJEOHh5dXdubDNoV2xiYVd2bmY1Rzh4WVFqa2tJSFZybjhoMUdmc3lYTXI0cWdiV3B4Vk5VdVHSAboBQVVfeXFMTzFkcUpCdVRfUWVrSXBocHlNaHM3Zk1VdHF2bnlGSDNyZ2lJVzN2YVp5dUFTeUswUEtYWUlvVXQxb0hFRTc5LTF4czZFQkRyNlVvNDBnMjFTYjNCd3ROa1Z3eWIyUHF0bEo3QjVMM1lEUmxQUlJZUHVvMEVGTDRTcWQta2lkY25NaGxfUFdEMnRpRWNDeG0wNlJ3Ny1fSVQxYlRpbmJOVGJ1Skd0SjRWX0JWeERpTDJhcFFn?oc=5",
+              "outlet": "Free Press Kashmir",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:25:28+05:45"
+            },
+            {
+              "title": "Russia and Ukraine enter two-day New Year ceasefire, swap 700 more prisoners of war",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMUtuQUQ0X2FzQW9FbVgxemUtQUM5d1lId3FvdXh5Q2NZZzJVT1ZjUzZYd0VsVXAtLVdRY3VkdWZPNEd1anJqenJ1V2QtY1N3dmxOZm9QQ2V1VFJGNHBMV3gtYWhaMUNWX1prSTJwRjUyVE96Um9yRDdXNTV0YjJpZ1RXdE5MdnZCbkdZa3NhdTVaN0hwVG80UVZR?oc=5",
+              "outlet": "The Globe and Mail",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:19:46+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-1.txt",
+          "text_chars": 5309,
+          "text_excerpt": "Russia and Ukraine enter 2-day New Year's ceasefire, swap hundreds more prisoners\nMore than 3,400 prisoners of war returned home, further swap planned next month\nRussia and Ukraine began a 48-hour ceasefire Thursday to mark the new year and swapped 700 more prisoners of war as part of the largest exchange since Moscow began its all-out invasion of its neighbor almost five years ago.\nFollowing a 48-hour ceasefire around Christmas last week, a second two-day truce started at midnight Moscow time. A third holiday ceasefire is set to last from Jan. 6 to Jan. 8 for Orthodox Christmas.\nRussia and Ukraine accused each other of violating last week's ceasefire, and heavy fighting has continued despite the compromises. Previous attempts at temporary truces mostly have unravelled.\nIn parallel, Russia and Ukraine exchanged 350 soldiers from each side at an operation in Belarus, which shares a border with both countries, Moscow and Kyiv officials said. The Belarusian state news agency Belta reported that two planes carrying Ukrainian prisoners landed in Homel near the border early Thursday. They boarded buses and waved at TV cameras.\nAfter swapping the same number the previous day, the two sides wrapped up a series of exchanges that began earlier this month and returned home a total of more than 3,400 prisoners.\nA further swap of 500 prisoners on each side is planned for around Jan. 7, according to Davyd Arakhamia, the parliamentary head of Ukraine's governing party.\nU.S. President Donald",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-a3fc0063c03f86d167709a10e27dd37ec74cc63871c45dc8dae762accbf9a94a"
+          ],
+          "news_value": 22,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-2",
+          "rank": 2,
+          "headline": "Iran’s foreign minister says his country is ready for war, a...",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQU9RekExdlBOdlE3SVM0V2tkNnJEczhfellMQjhfT2t3dGh5dm8tWENGbjBEeVNZTlRIcW1kRUhDaUhobEU2V0czcUp3UFpEZVJQaHNZTDU3aTZSYkxOUjBXZDF3MnJIMVJwQlRWU2pic1NybU5PcC00ckFWdmdjXzZiTS1Zb05vRXpFM3YyTVhjX1JVS2NCakFBaUpFUDBKSEIzcUtRVlZnU05vTGswR19BNlFqaUdsY0NscHlCOXZiZw?oc=5",
+          "outlet": "seMissourian",
+          "tier": 3,
+          "published_npt": "2026-12-31T16:58:20+05:45",
+          "latest_update_npt": "2026-12-31T16:58:20+05:45",
+          "velocity_score": 9,
+          "outlet_count": 9,
+          "corroborating_outlets": [
+            "Arab News PK",
+            "Richmond Register",
+            "Star Beacon",
+            "The Killeen Daily Herald",
+            "Toronto Star",
+            "WTOP News",
+            "couriernews.com",
+            "seMissourian",
+            "アラブニュース"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Iran’s foreign minister says his country is ready for war, a... seMissourian",
+          "related": [
+            {
+              "title": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+              "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQb2ZtNzY3ZzdacElVS3lGcW1zMm5MYnpUU19RTmpHb1d0d0s3YmVMQzBFN0wtM1BVdk1iQjRzSEYzdDRWYmFoSGtocHVIUEJDX3BibVl2VWRXemNSaHplSGtXU0pMdG9XZTdmWFI1cVJXTFBrRUc3NllsMUU5cHFlN29lTjZKRjV6bVBYTVB5VDVqNVF4dlNLZ3RTTGZWTUd1ZmxPUFR4YmlpN2hhUWNHNVlQNXBTcUFGU0pLdDRsLURqRENkYURHbi1MTmhfVGRfb2NMVklKS19PanFrQnJWa3l5Qjl2MjJfMExtUVdkTmFreWtRUU04N3dkaWIyenl4RHcteUh0ak0?oc=5",
+              "outlet": "Toronto Star",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:24:00+05:45"
+            },
+            {
+              "title": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQOW9Zb1lzcEdNWlU2ZmgzZVBLeFFiNUxrcnJDVkRoWkZUS1BoNVdScTVQdFI4VldpbHNpU3RlbHNpcUhtb2VkemhtdWpsTTN0TE53TU5lTzU3ZHMyOGQ0VnVDZjBtakFtcm5MMFdRVUZ5bVNNTDBVeHVnUUhZWV9WSEpOUEtIVUpoSC1ZMHRXZlF0a1pzZGpHVzRRdkI2c2tNVWk0TDl1ZVpFTGhaWlNzTG1qM2w?oc=5",
+              "outlet": "WTOP News",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:23:56+05:45"
+            },
+            {
+              "title": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+              "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPcjcwX21CM1MzLVNDbktLQ0ZaM2RIZHJRZk84WEtOUlF6eUQweWRrd2RpQ3p0RmpNYnVsZ2NSN2lmbFpTT2VSdVA2ZVpici1FbTZwUjU0a3RxRUQtXzhMYTNOV2tPc2dWWU5WUVZ5NldKRzRjd183Y0d6UzhDblVveEt5UGJadUg1bDRUZnhqU1k4eHhTSTl5NExlUmpqREtIVnQ4cFl2RERXX25QVW1iLUVOT1hrT0xtZWFxTHRBcmhoTzhiOFRJaEtPVlZTdU1RR1lremZiYy1PLTIwSFNfQ1VsS0VTV3Y0SGtoOEVyMjdtbjhC?oc=5",
+              "outlet": "The Killeen Daily Herald",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:23:56+05:45"
+            },
+            {
+              "title": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+              "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxORm1xN2RRNlZUejVfbEdBeGFvLVJGanBqY1E0RG1FbkJpOC04eEJoX3hESmFqaWNLX3NsdFlIWVJXeGN0ZjBfODJfMzJXVTk5M2w1VGllbTR6VTRxMUVEMGNPZ3o0V2VCTUh5OWtsYlF4QUpiTEZDUVhIcGVyTk1qQ091TXU3ZExhZXNuY2tWcUlrUXJUNTRjbm1XUG84XzNvdlJNVzFtanM2d3pPOGE4bkhuWjVobTFvbDJiY1h6Qm43SlNuS1BfSm9QMTc5b2FpZTNYU0ljWWdhamxBMlN0SHZjMWU2Z0ZaMGdIZzFyT0ZyZnlNU0Fn?oc=5",
+              "outlet": "Star Beacon",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:23:56+05:45"
+            },
+            {
+              "title": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+              "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOWlhqU3JvVjFQcklmUm5IQ1FvSG43NnRBb3JGcmUyVEhZSFNrLXJUX2VjdFF4VWNZYVdHLXpBSl9VWFNpNjd6R3JBc0Eyd2FaNGxENU56NDRsUmhFOUJZZGtlbVNnY3BpVjNvbDJIcWtWLWFEYldHeGg0THFQUHlwUWVnTUVsWXctanFYM3lzZ3d4alZmUTBVTFJ2enRNLWNqOHQwSW02OGlldjVxYUs5YWVjMTU1QkxlYmxzNnJ4M1kzLTVmNFlNWi1HdElrRy1iLVFvNXNnTlF2Rl9KU0owLThUWTl4SzJyMEszS2JiUFZCVlQwc0NfVXFvTVE1UHJvckpraE93?oc=5",
+              "outlet": "Richmond Register",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:23:56+05:45"
+            },
+            {
+              "title": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+              "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPR1pTZmZEbGJBb2ZxdHY3dk4wOHdKYUhXdWtDRjhpclRyYzNpNDBGYl9kcGNDUjhGMHBKdnNVSFV5SlY3cmx2bHBPOVFPYnR0aWV4R29fMTBVUERQU09VZlJBeXoxdkVzMVF0S1k5c2w0TjlWdnFkdVlIQWZWZ1VvczNEMG1rb19icmNLWE1oY2swYWhrWGlqUVFuc09LNmFVenZnenhCTWFNNEFselNQUHNQWnRQWG5mR1lUeFcyeTRaQ29sV2RyS3B2VG9OTVRjTWFXSzZ0Q0Q3bDdGX1lqX2FvYUNQLVNVODFUREV6UllIY1dzRDJkMElRcXIza3d3Y3c?oc=5",
+              "outlet": "couriernews.com",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:23:56+05:45"
+            },
+            {
+              "title": "Iran foreign minister says country is ready for war",
+              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRFhUTlNSeXBjR0FkWE9JQnFnV2FrR2t3Zkc2QXAzaGhoMlRJZ3NkaDJPSHRjSzVSQUh5NFM0c3dOcmpTX0pIVnNXVzE3VXlvTUlIOHlmdmxLbHRpeDRodl8xNUlBNmszYTFnaURhdkFjcnFWNVpmdlVXclVmT2kxakhMSFFsOUVxM19mZkpVTjJabjNwSHpIbE1jWHU5a0E?oc=5",
+              "outlet": "アラブニュース",
+              "tier": 3,
+              "published_npt": "2026-12-31T14:26:47+05:45"
+            },
+            {
+              "title": "Iran foreign minister says country is ready for war",
+              "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOVkFhQW1RcFZWM1hBd2FpMkprY29uMkY3VFhtaVZ0eFhxMGw5NWt5N01ZQXpKVnJBbGpLQXlsMnVPazFUTTdEU002SUppU2lHaVFtU0FldzA3bzRfSHJrZy1wUzdHQlpGakdxUGMwazJwYjFyTFctaFBpWlRxOVRFV2k5STBWSHI4Ui1fenBNam9vNWZrSHVvcUdmTQ?oc=5",
+              "outlet": "Arab News PK",
+              "tier": 3,
+              "published_npt": "2026-12-31T13:55:50+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Iran’s foreign minister says his country is ready for war, a... seMissourian",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 8,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-3",
+          "rank": 3,
+          "headline": "Trump signs legislation to ban Chinese cars through at least 2042",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/business/2026/12/31/trump-ban-chinese-cars-2042/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2026-12-31T12:22:00+05:45",
+          "latest_update_npt": "2026-12-31T16:58:48+05:45",
+          "velocity_score": 5,
+          "outlet_count": 5,
+          "corroborating_outlets": [
+            "CNA",
+            "Dawn",
+            "Reuters",
+            "The Hindu",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The measure comes after U.S. lawmakers sounded the alarm on national security and job concerns.",
+          "related": [
+            {
+              "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+              "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcGhweTVpTDFOaDlWeDkzLUdjODRUWmhEN0I2M2p0Z0NQMTVHa3M3ellEc05fUGtZR25ULTgtR1ZJX2szT2VkU0tNZktpdG5DWnRMOE1JSjlKVGRTOVpOWEtCWHZPSzAzUGlTVTBqbXIwSUFjTmtOQTNSS3lxdHc5TkRpZTU5YlA2Mzk5UHVtTWFGREQzM0FHQUc0Y2haX1N4ZVg5YW4xQQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:58:48+05:45"
+            },
+            {
+              "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+              "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcGhweTVpTDFOaDlWeDkzLUdjODRUWmhEN0I2M2p0Z0NQMTVHa3M3ellEc05fUGtZR25ULTgtR1ZJX2szT2VkU0tNZktpdG5DWnRMOE1JSjlKVGRTOVpOWEtCWHZPSzAzUGlTVTBqbXIwSUFjTmtOQTNSS3lxdHc5TkRpZTU5YlA2Mzk5UHVtTWFGREQzM0FHQUc0Y2haX1N4ZVg5YW4xQQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:58:48+05:45"
+            },
+            {
+              "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+              "url": "https://www.dawn.com/news/2054963/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042",
+              "outlet": "Dawn",
+              "tier": 3,
+              "published_npt": "2026-12-31T11:15:55+05:45"
+            },
+            {
+              "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+              "url": "https://www.thehindu.com/news/international/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042/article71875274.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2026-12-31T10:01:21+05:45"
+            },
+            {
+              "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+              "url": "https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-31T08:58:00+05:45"
+            },
+            {
+              "title": "Trump signs legislation to ban Chinese cars through at least 2042",
+              "url": "https://www.channelnewsasia.com/world/trump-signs-legislation-ban-chinese-cars-least-2042-6744106",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-31T08:58:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-3.txt",
+          "text_chars": 985,
+          "text_excerpt": "U.S. President Donald Trump signed legislation on Wednesday to ban Chinese cars through at least 2042 after U.S. lawmakers sounded the alarm on national security and job concerns, a White House official said.\nThe measure, one of the most significant automotive actions by Washington in decades, will allow the Commerce Department to extend the ban indefinitely and could effectively keep Chinese vehicles out of the U.S. market, the world’s most profitable place to sell cars, for at least a generation. It will also extend the prohibitions on Chinese heavy-duty trucks and buses to 2032.\nLawmakers argue Chinese automakers could win a significant share of the U.S. auto market, forcing plant closures and imperiling U.S. national security because the cars collect data from American drivers.\nWith your current subscription plan you can comment on stories. However, before writing your first comment, please create a display name in the Profile section of your subscriber account page.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-d40fc8fef0937cd20c26027b9c6bce48646e05320e2dc5b1d8aabf5c67acfccb"
+          ],
+          "news_value": 5,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-4",
+          "rank": 4,
+          "headline": "Missile launchers on the shoreline: Trump’s Palm Beach defenses staying longer",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVDdUUHREUl9WVDQyVkYyUnlUY3EyZ2E0NnBrYUwzWmN1YUVxWDg0QTJtU2RrYWhWbncybFFUN1Y3Q2U3Q3BTb1kwVzByMWNrb1FPd2pfNnNzTXFILWVhZUtrbGxZaTlyYU5HSTNWYUFSX3E4NVZIU0Z6RmMwSExHYy1zZG9DWi1jNEZQZ0tpWThuXzNkdGpIN05uTDdsWUN2MmNWSk03Rk5jdFJCVWpXbVR5ZkNLamhL?oc=5",
+          "outlet": "Baltimore Sun",
+          "tier": 3,
+          "published_npt": "2026-12-31T19:53:57+05:45",
+          "latest_update_npt": "2026-12-31T19:53:57+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "Baltimore Sun",
+            "KTUL",
+            "WBFF",
+            "WPMI Local 15 News"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Missile launchers on the shoreline: Trump’s Palm Beach defenses staying longer Baltimore Sun",
+          "related": [
+            {
+              "title": "Missile launchers on the shoreline: Trump's Palm Beach defenses staying longer",
+              "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZVdqS0FjRjQzWi14WXN5QS04WVJ2MlRXRWhWWmxtWGg5MnJ2ZEF2OXl5aWRJY1RlVzZROVlwMmtRc1ozelNSV2hmZWZ0bTd6Nk1WN21kM1phNG9NV0NFVDBxQ2pqS2RCY2k5OWJtMlh4b2RMTk14RHFkcGRScmpZSEJ5ZEIwTXhhVVl1b1AzYjNmSUtDbEZ3MXczME5fUUJ2dTdjZzd1ZDFtVFRKZHFIaTRKbUs?oc=5",
+              "outlet": "WPMI Local 15 News",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:42:11+05:45"
+            },
+            {
+              "title": "Missile launchers on the shoreline: Trump's Palm Beach defenses staying longer",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMUFidnkzMUNWR09nZzhUWUx0bmJ6X2hEbU1PSUktZXF5elN0QnVNSWtIR3E5MUFPdjUwVDlFdHdUQm9lWnQydjYwZ0FsTGRJMmtRU2xqT3BmbGVRc1FZVjZEYmNudE5GczE1OFhueWVXelNIX3FCc1RnZ0xvQTB3S0N0UlJrbUFvdFBuVmJ3V20zei04eTZ3eFlUYkhSZklIT3FLelZUN2ZSOE5lUEsyLVJFMTNLY3ZZRWtz?oc=5",
+              "outlet": "WBFF",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:41:38+05:45"
+            },
+            {
+              "title": "Missile launchers on the shoreline: Trump's Palm Beach defenses staying longer",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRlQySFluYnpmZC1YQXNBZWQ3aFhTUjhKc0VDVGt6QjRqNjhReEFneVpZLWVyQU1fME1FUTRKSVg2ajRUZ0lZVGl1TEpWSm9WQ29aN19CQVhjcjZNc19XN08wRHI4dG9vSllhSVctRWtwQlFKX2w3RkVmeTlieEdyUmt6S0g0OU1GZVNLWGw2T1dTR3pSZ1FVR25iWllQVGxZbGdvNGgwNVVTcE5IbXpCVg?oc=5",
+              "outlet": "KTUL",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:40:57+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Missile launchers on the shoreline: Trump’s Palm Beach defenses staying longer Baltimore Sun",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-5",
+          "rank": 5,
+          "headline": "At least 65 dead in avalanche in India-occupied Kashmir amid worst snowfall in decades",
+          "lang": "en",
+          "url": "https://www.dawn.com/news/2054992/at-least-65-dead-in-avalanche-in-india-occupied-kashmir-amid-worst-snowfall-in-decades",
+          "outlet": "Dawn",
+          "tier": 3,
+          "published_npt": "2026-12-31T19:26:59+05:45",
+          "latest_update_npt": "2026-12-31T19:26:59+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "CBC News",
+            "CNA",
+            "Dawn",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "At least 65 people have been killed by a massive avalanche in a remote village in India-occupied Kashmir that was only reported on Thursday when survivors managed to reach a network signal and seek help, Indian officials said. The avalanche, which buried GG Sheikh village in Gurez valley in the Himalayas, likely struck two or three days ago, and many remain missing, federal minister Jitendra Singh said. The village had already been completely cut off for a week following the heaviest snowfall in decades. The avalanche could become one of the country’s deadliest such disasters in years. “More t",
+          "related": [
+            {
+              "title": "At least 65 dead in avalanche in Indian Kashmir amid worst snowfall in decades",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZDAwc21qMlRfUEQxZ0ttb1Robjd3cDVENlZBZmYxbnVlS2pIZk5qODRfbGhGSU5nbWp3cXU3TkNoWENHMFMzY2xHMTZ2bG1pbDBNeWQ0c29iRUVkUHNEem1tREM3cmk1bHhScHNVTnoxdC1fRWtMM0RxNzd2cDN2UEszZUNXSnpiN251WkFUbzdRb2lJd1VVcW5Fa1k4NU5hcXN4ODVMZVYxWWNuY05OYmRFYUZET05xT04yay1YTQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:38:28+05:45"
+            },
+            {
+              "title": "At least 65 dead in avalanche in Indian Kashmir amid worst snowfall in decades",
+              "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZDAwc21qMlRfUEQxZ0ttb1Robjd3cDVENlZBZmYxbnVlS2pIZk5qODRfbGhGSU5nbWp3cXU3TkNoWENHMFMzY2xHMTZ2bG1pbDBNeWQ0c29iRUVkUHNEem1tREM3cmk1bHhScHNVTnoxdC1fRWtMM0RxNzd2cDN2UEszZUNXSnpiN251WkFUbzdRb2lJd1VVcW5Fa1k4NU5hcXN4ODVMZVYxWWNuY05OYmRFYUZET05xT04yay1YTQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:38:28+05:45"
+            },
+            {
+              "title": "At least 65 people killed in avalanche in Indian Kashmir amid worst snowfall in decades",
+              "url": "https://www.cbc.ca/news/world/kashmir-avalanche-snow-people-killed-9.7477876?cmp=rss",
+              "outlet": "CBC News",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:28:02+05:45"
+            },
+            {
+              "title": "Around 60 feared dead in avalanche in Indian Kashmir amid worst snowfall in decades",
+              "url": "https://www.channelnewsasia.com/asia/60-people-feared-dead-avalanche-indian-kashmir-6743431",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-31T14:27:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-5.txt",
+          "text_chars": 3487,
+          "text_excerpt": "At least 65 people have been killed by a massive avalanche in a remote village in India-occupied Kashmir that was only reported on Thursday when survivors managed to reach a network signal and seek help, Indian officials said.\nThe avalanche, which buried GG Sheikh village in Gurez valley in the Himalayas, likely struck two or three days ago, and many remain missing, federal minister Jitendra Singh said. The village had already been completely cut off for a week following the heaviest snowfall in decades.\nThe avalanche could become one of the country’s deadliest such disasters in years.\n“More than 65 lives have been lost, and the recovery of the bodies is proving difficult,” Singh told news agency ANI.\n“It was only when some villagers managed to climb down and reach an area with network that they were able to report it,” he said.\nExtreme snowfall has triggered multiple avalanches, isolated mountain villages and stranded thousands, with weather-related incidents killing at least 25 more people in India-occupied Kashmir in recent days.\nExperts have blamed unusually wet winter storms for the exceptional snowfall in December — usually a month that draws many tourists to the picturesque Himalayan region for New Year celebrations.\nFootage from the occupied Gurez area showed rescuers trying to shift snow with excavators and locals shovelling deep snow from the roofs of their houses.\nPakistan expressed its deep grief at the “tragic loss of precious lives” caused by the avalanche.\n“We ",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-3877c65eb0a65fa668febdab30b20ade3e947bb3f621efe9db44ce36974a7626"
+          ],
+          "news_value": 5,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-6",
+          "rank": 6,
+          "headline": "Turkey wants US to end sanctions 'as soon as possible'",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPdHV2R255UldibWlzT19ObEtTTlM2dHc3UTRkZjF0V1JhMGctWGdLcUg5bkJScVQwWmJSUmdxN2VBaTFKQTRlUU5ZWWJkMGlNQmZ3eTFjem5vMlRCR3JfNFpabDFSNGNPZ3VxYmRieU92UGltbHF0MXZTWktxME9hRVhvcEV6X0RVNmpRV0drUy0tRWQ5REhYb0V4Z0pjSWVaUTFwSg?oc=5",
+          "outlet": "RFI",
+          "tier": 3,
+          "published_npt": "2026-12-31T18:53:24+05:45",
+          "latest_update_npt": "2026-12-31T18:53:24+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "Arab News",
+            "Arab News PK",
+            "RFI",
+            "The New Arab"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Turkey wants US to end sanctions 'as soon as possible' RFI",
+          "related": [
+            {
+              "title": "Turkey wants US to end sanctions 'as soon as possible'",
+              "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9PNUJGSlFFM2ZPN3B3aE9RZGxodk5kVk4xTE1qc3c4OGo3bnFualRMQS1QN0xCZ3VhUDdaMkx5NVo0TUZZNUx3MlFWS3U4aWNyN1BpRnhIUzVTWFBrTEdDYjFxZnEtXzBKRGJ6YjRaNUFLdW83SjdsSzFLV2jSAYIBQVVfeXFMUGY3X21TcVlhS0R2NzNJbkIweGhLNG5RcmRrellyU2s4R0wtMjhXZG9sUVJPamRIZk1WQTJsZDR5RVlQTFgtczFQUnFIMHFObTMyVk13amt0U1lZWmZ2dHZka3FzZVlPUldDMXhJSXZCZUVPNHo2WTN3YUpySERLV2ZUQQ?oc=5",
+              "outlet": "The New Arab",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:44:20+05:45"
+            },
+            {
+              "title": "Turkiye wants US to end sanctions ‘as soon as possible’",
+              "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRVpIU2JXNkpyZzFOUTZINkxSQUt0Y1k3X1U5amZMWFgtOEQxMVZTQi00dS0zaWtGX0hvd2JjRGk4eFVfS2FEM2tGYlhpVVNYdExQQm14ZmZ6dGwxSWUwbEg3NUYwSXZvb190bm95dG5mY1RPWjUwYTBDdFBGeG0tbUpTU2FnMFI1U0NsN1owdXVhMDlyeUJsWk90NXhJUQ?oc=5",
+              "outlet": "Arab News PK",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:00:35+05:45"
+            },
+            {
+              "title": "Turkiye wants US to end sanctions ‘as soon as possible’",
+              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNLWQ2WXNhdFZsZWxmUy1zd3pLR1BRNUU4WEh5YnVGaGtLZDRDM05LTTV5Vzc5bFFVazlJcm5WeXVUMVM5alRQY2FFbWRmX2NadkFrS3FRRUliVUZ5WFVESDg2WVJxODRKUUhlWGJKMTVYN3dQSWtkZWJwYllleHYtLUozODhfZndXN2pad1VCSjE5OGtDNkZadkMwMURNajg?oc=5",
+              "outlet": "Arab News",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:00:33+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Turkey wants US to end sanctions 'as soon as possible' RFI",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-7",
+          "rank": 7,
+          "headline": "Cuba vows never to 'kneel' before US in wake of airstrike",
+          "lang": "en",
+          "url": "https://www.france24.com/en/video/20261231-cuba-vows-never-to-kneel-before-us-in-wake-of-airstrike",
+          "outlet": "France 24",
+          "tier": 3,
+          "published_npt": "2026-12-31T16:10:17+05:45",
+          "latest_update_npt": "2026-12-31T16:10:17+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "CNA",
+            "France 24",
+            "The Hindu",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "A defiant Cuban President Miguel Diaz-Canel vowed Wednesday that his country will never \"kneel\" before the US \"empire,\" as Washington pressed for an end to the communist government following an airstrike on Havana. Diaz-Canel denied that Cuba's weapons ever posed a threat to the United States and vowed to defend the legacy of the 1959 communist revolution led by the late Fidel Castro. FRANCE 24's International Affairs Commentator Douglas Herbert tells us more.",
+          "related": [
+            {
+              "title": "Cuba vows never to 'kneel' before US in wake of airstrike",
+              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPeGwzU3R2bllwQ1VHRzM4VVN6UXVRd3FoeWlCUzNOaGRXenJ0X3J6b2xyZXBhOC1Kbm9OUHNQRVpDUjViVVVhSHZuOHFBajRaeTVub3I3TUxsMFZsZFFnUGxLMnM0emdwOHI4Sm1QdlVvN2xlRldPRlI0SXVmdEJOdDFrVlV0dmpOU1lHNjYybDdsZHFYZmV5YUFaZk1lUDg?oc=5",
+              "outlet": "France 24",
+              "tier": 3,
+              "published_npt": "2026-12-31T15:53:00+05:45"
+            },
+            {
+              "title": "Cuba vows never to ‘kneel’ before U.S. in wake of airstrike",
+              "url": "https://www.japantimes.co.jp/news/2026/12/31/world/cuba-us-airstrike/",
+              "outlet": "The Japan Times",
+              "tier": 3,
+              "published_npt": "2026-12-31T07:06:00+05:45"
+            },
+            {
+              "title": "Cuba vows never to 'kneel' before US in wake of airstrike",
+              "url": "https://www.channelnewsasia.com/world/cuba-never-kneel-us-airstrike-6743576",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2026-12-30T23:41:00+05:45"
+            },
+            {
+              "title": "Cuba vows never to ‘kneel’ before U.S. in wake of airstrike",
+              "url": "https://www.thehindu.com/news/international/cuba-vows-never-to-kneel-before-us-in-wake-of-airstrike/article71874007.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2026-12-30T23:04:51+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-7.txt",
+          "text_chars": 809,
+          "text_excerpt": "To display this content from YouTube, you must enable advertisement tracking and audience measurement.\nOne of your browser extensions seems to be blocking the video player from loading. To watch this content, you may need to disable it on this site.\nVideo content Video\nCuba vows never to 'kneel' before US in wake of airstrike\nIssued on:\nShare\nA defiant Cuban President Miguel Diaz-Canel vowed Wednesday that his country will never \"kneel\" before the US \"empire,\" as Washington pressed for an end to the communist government following an airstrike on Havana. Diaz-Canel denied that Cuba's weapons ever posed a threat to the United States and vowed to defend the legacy of the 1959 communist revolution led by the late Fidel Castro. FRANCE 24's International Affairs Commentator Douglas Herbert tells us more.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-e33564b0f180757d3f095756078dcc96f9875eeaba3a3d1ca7b067a23ccb89ff"
+          ],
+          "news_value": 5,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-8",
+          "rank": 8,
+          "headline": "U.S. intelligence has not found Cuba is developing missiles cited by Trump, sources say",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/news/2026/12/31/world/us-intelligence-no-cuba-missiles/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2026-12-31T13:55:00+05:45",
+          "latest_update_npt": "2026-12-31T14:47:01+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "PrimeXBT",
+            "Reuters",
+            "The Hindu",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Trump said he ordered the operation to destroy a covert program that was building, developing and testing missiles and drones that threatened the U.S.",
+          "related": [
+            {
+              "title": "US intelligence has not found the Cuban missile program Trump cited, sources say",
+              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPTXdjZ2NyOVA3QVZmUGQ3RFZfSTV4VV9GR0kxcHh4VXg0V05FdlhHaXNaVTlMWDBmcXB3ZE9hWUQ0U255MUxZa3hKLXk0LS1FZjdENllyRXhUSnpGLW8yYmhKODJ6TFZDMjBtdHl4ZmlnaE9mRGpYN3BabFVwcWZZS01LOTdDWURvamNIcmRmQmg0UE5HSkMxMFh5a0Z5SnZua0RMd3B2bXY?oc=5",
+              "outlet": "PrimeXBT",
+              "tier": 3,
+              "published_npt": "2026-12-31T14:47:01+05:45"
+            },
+            {
+              "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+              "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOUktZmdQSmhkaWVwa2NCY3hCYzFGaGhlNnYwSW1TN0hISGduRjBIRzNkLTVyNGU0NWNkWlAydGRsVEFYTG9SbjdoMjJsOUg5QTRqdHVZS0lRYXFjUnl5VG1PYWJ3WW5Ga0dMaFlLanFPdXRzOUduWXl6cjhIS0JIck8wOWVSdEpRZEhvcUdadEFVdHVXOGt6Zms0c2VGcWtQS3dEWXdJY3FMTzRRR29GNTk1T0RGQVkybWtaRERFcmtnR1RiVDdkNUlFajh5RU82eEtxWXJzTQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T14:19:27+05:45"
+            },
+            {
+              "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+              "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOUktZmdQSmhkaWVwa2NCY3hCYzFGaGhlNnYwSW1TN0hISGduRjBIRzNkLTVyNGU0NWNkWlAydGRsVEFYTG9SbjdoMjJsOUg5QTRqdHVZS0lRYXFjUnl5VG1PYWJ3WW5Ga0dMaFlLanFPdXRzOUduWXl6cjhIS0JIck8wOWVSdEpRZEhvcUdadEFVdHVXOGt6Zms0c2VGcWtQS3dEWXdJY3FMTzRRR29GNTk1T0RGQVkybWtaRERFcmtnR1RiVDdkNUlFajh5RU82eEtxWXJzTQ?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T14:19:27+05:45"
+            },
+            {
+              "title": "U.S. intelligence has not found Cuba developing missiles cited by Trump: report",
+              "url": "https://www.thehindu.com/news/international/us-intelligence-has-not-found-cuba-developing-missiles-cited-by-trump-report/article71875622.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2026-12-31T12:38:57+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-8.txt",
+          "text_chars": 860,
+          "text_excerpt": "WASHINGTON – U.S. intelligence assessments do not support a claim by President Donald Trump this week that Cuba is developing missiles that can hit the United States, three people familiar with the findings said.\nSpeaking to reporters on Monday after the early-morning strikes on military sites in Havana, Trump said he ordered the operation to destroy a covert program that was building, developing and testing “aerial drones, menacing missiles, and unmanned underwater attack systems” that threatened the U.S.\nBut U.S. intelligence agencies have not determined that Cuba has a missile development program, said the three people, who spoke on condition of anonymity.\nWith your current subscription plan you can comment on stories. However, before writing your first comment, please create a display name in the Profile section of your subscriber account page.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-a3960fdfd950cc9d320ebe6309d905bb519093a97c14c986c0d281f49bccdcac"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-9",
+          "rank": 9,
+          "headline": "PHOTOS: Russia, Ukraine swap 700 prisoners as 48-hour New Year ceasefire begins",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxQVlNHT0FNcVZqUTZ2bndzaHRmckJfZUVrZXl1V2ZHWHgzbWl2U05rRWFQaFZ6OTBrT25KOHdNaUw0dU1pajlfRHVZQWJ1VHBYTXJXUldDLVRVaEg1dE1qanBaOFMtS0hyWGZuLTBrN29EYlpXSGdEMHFha3JScG9KUGl5ZThMSHhEc0h6c285SmJVVElTLXAtUFVOOG5UeV9qWUozSU1KeHlCRld0RTVyQWJQSF94YTVIVFh2RG1oeFVjWUVDOVRGS3dvcjd0cTZkbl82T3lqMWJiVi1zLWp2SjlYUG5SRFQ3cFZWaVlETTY1MFZBeVZwa2VMckdGNDhFQ2tubFUzbmVYYzBqYkl2dGZXeTZzSHdVNmQ5RmE0OHVRRnBXSnI5Ml9IVHgyM2VDOHlibDNocGRna1NzamE2MzdGb1dWc1VtN1E?oc=5",
+          "outlet": "KDBC",
+          "tier": 3,
+          "published_npt": "2026-12-31T19:50:52+05:45",
+          "latest_update_npt": "2026-12-31T19:50:52+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "KDBC",
+            "WPDE",
+            "WPEC"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "PHOTOS: Russia, Ukraine swap 700 prisoners as 48-hour New Year ceasefire begins KDBC",
+          "related": [
+            {
+              "title": "PHOTOS: Russia, Ukraine swap 700 prisoners as 48-hour New Year ceasefire begins",
+              "url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxOMi1SXzNkcDdhXzhELWdBQ3QwWWtOVXQ1M1JDLWZkbWJ4T3JiV1dseF9NYW9wNnhDaUlUR2tSY3N0eWRta0xvR3dxalF3WjhseTk0TzNqalBEd1AzRnBoQm9EMXk2OXVoTE9HalBPRG50eS1qZ1NFRExaMVdFbVB6akFidHI3VkZLSGdYQXJNbVc5d3RGNFBPczNleENfbnVvYUd1MkdMTUhoSUs2U1Q1cTVucExNNkdHWllZQVNiRzBxbm9xS3VqN1NrcDNLa0JZdmpJZkxUeFBDS1VuTl93c3hobmhTZFZZQlU2Tk0xLWhZTXQ4VEdTV3g0UFJCR2V0UDh5dFB5TTZmSy1uYTlod2hweGQ5Z1RIWGItUVZsRWhXSjYzOE8yVVB4Y0laaUNPV01sd3JBSDN3bDZFRUhGM0hMTQ?oc=5",
+              "outlet": "WPDE",
+              "tier": 3,
+              "published_npt": "2026-12-31T19:49:44+05:45"
+            },
+            {
+              "title": "PHOTOS: Russia, Ukraine swap 700 prisoners as 48-hour New Year ceasefire begins",
+              "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxQZ19ueDNpV0VxbTVxbEZzSTZwVDY2eDBQM1lkMGU3MU5zdHFTUjlOWE9GVDFvSzhYV2VidlJGcjdfQ3loWjhHc0EySUNtTmNjQ1BMSFlrZ1Y2cGpqNy16NzRLSTJzcmEwbEFUNjhlamVSOFdYZGlBYW9YQUZjMGNLZHRQRUhiUW5UQjNwOTBZOVZKLUE5a0wwak5HQXgzWXZvTFREMnJBdFF4SGlzSjI3b2pJRkF6anFRc0FETlBLZUdVVmNyRlEwbkdyc3RqYzlZQTNUcWxZc0d2bl92eEJRUzYwTlpsY3Fnd3RDcW96blU0NS1CZ3NpUzJ0RWNjcFpEbFQ1dlJ4TXFHUUtSdnd3Z3U2SUtrZHBXWEF4THRWdVdzT2NTX2xaaExGVjl6cHpyc3o0ekpoSGg1QQ?oc=5",
+              "outlet": "WPEC",
+              "tier": 3,
+              "published_npt": "2026-12-31T19:45:43+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "PHOTOS: Russia, Ukraine swap 700 prisoners as 48-hour New Year ceasefire begins KDBC",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-10",
+          "rank": 10,
+          "headline": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-31T19:14:33+05:45",
+          "latest_update_npt": "2026-12-31T19:14:33+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC News Asia",
+            "BBC News Science and Environment",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
+          "related": [
+            {
+              "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+              "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Asia",
+              "tier": 3,
+              "published_npt": "2026-12-31T19:14:33+05:45"
+            },
+            {
+              "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+              "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Science and Environment",
+              "tier": 3,
+              "published_npt": "2026-12-31T19:14:33+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-10.txt",
+          "text_chars": 4274,
+          "text_excerpt": "- Published\nAt least 31 people have died and 25 more are missing after a massive avalanche struck a remote village in Indian-administered Kashmir, officials say.\nThe avalanche buried a number of homes in GG Sheikh village in the scenic Gurez valley, a popular tourist destination close to the Line of Control separating Indian- and Pakistan-administered Kashmir, which has seen exceptionally heavy snowfall in recent days.\nLocal police said search, rescue and relief operations were continuing despite \"extremely challenging weather\". One child was rescued alive by emergency responders.\nPrime Minister Narendra Modi has expressed his condolences and announced financial assistance for victims' families.\nIt is unclear when the avalanche struck, with reports of the disaster beginning to emerge on Wednesday afternoon.\nOmar Abdullah, the region's chief minister, said the full scale of the disaster was yet to be established, but early indications suggested the death toll could reach around 60.\n\"Terrible news coming in from Gurez,\" he wrote on X, adding that teams from the National Disaster Response Force (NDRF) were being mobilised.\nRescuers face extremely difficult conditions in the remote Himalayan valley, where roads are blocked, communications are poor and heavy snowfall is preventing helicopters from landing.\nJammu and Kashmir's information department told the BBC that some emergency teams from Bandipora district and neighbouring villages had reached survivors.\nThe village had alread",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-ed099ff55099697a98718c163ef5fc69c9475b4448c4a7d037037c952bcb35e2"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-11",
+          "rank": 11,
+          "headline": "Trump hits refined copper imports with 15% tariff",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/world/trump-15-cent-import-duty-refined-copper-jan-1-6744571",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-31T16:13:00+05:45",
+          "latest_update_npt": "2026-12-31T18:38:24+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Global copper prices surged following US President Donald Trump's tariff announcement, raising concerns over tighter supplies and higher costs for manufacturers worldwide.",
+          "related": [
+            {
+              "title": "Trump hits refined copper imports with 15% tariff",
+              "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS0wzbFFhYTlBOFFPcDlDb1FlWVZuYXR4WDBmQnFINEJzOVNreFJUODl5dGNDWng3S0lYUEt3cHBqc2h5MXZuZ3N5MTNNc1V6V1hFdGd4eURBRFB3RzBZaHdUdkprbTRWY0lSUnVMeGRnekhieDljNGZibVA3Z1NHeTRzQWdkb1ZsblRnX1NvOGxHS2g5aVRfc3hSaWUwTGhlX29NYUtiVzJiVGdhRVJpQjNpck1QSzFmNVE?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:38:24+05:45"
+            },
+            {
+              "title": "Trump hits refined copper imports with 15% tariff",
+              "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS0wzbFFhYTlBOFFPcDlDb1FlWVZuYXR4WDBmQnFINEJzOVNreFJUODl5dGNDWng3S0lYUEt3cHBqc2h5MXZuZ3N5MTNNc1V6V1hFdGd4eURBRFB3RzBZaHdUdkprbTRWY0lSUnVMeGRnekhieDljNGZibVA3Z1NHeTRzQWdkb1ZsblRnX1NvOGxHS2g5aVRfc3hSaWUwTGhlX29NYUtiVzJiVGdhRVJpQjNpck1QSzFmNVE?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:38:24+05:45"
+            },
+            {
+              "title": "Trump hits refined copper imports with 15% import tariff",
+              "url": "https://www.japantimes.co.jp/business/2026/12/31/trump-refined-copper-imports-tariff/",
+              "outlet": "The Japan Times",
+              "tier": 3,
+              "published_npt": "2026-12-31T15:58:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-11.txt",
+          "text_chars": 4214,
+          "text_excerpt": "Trump hits refined copper imports with 15% tariff\nGlobal copper prices surged following US President Donald Trump's tariff announcement, raising concerns over tighter supplies and higher costs for manufacturers worldwide.\nPresident Donald Trump imposed a 15 per cent tariff on refined copper imports starting Jan 1, sending global prices of the metal surging as the White House tries to reduce dependence on overseas supply and expand the domestic refining industry.\nThe late Wednesday (Dec 30) announcement of the tariffs, which will double after one year, ended long-standing speculation over whether Trump would follow through with the duties.\nTrump has used tariffs as a pillar of his foreign and trade policies despite judicial setbacks and concerns over their inflationary impact.\nThe prospect of tariffs had drawn refined copper into the US for nearly two years, leaving supplies of the metal that is key for electrification tight in top consumer China and keeping prices high for most of this year.\n\"The global competition for this strategically important metal is set to intensify following the US tariff announcement,\" said Ole Hansen, head of commodity strategy at Saxo Bank.\n\"At a time when demand for electrification is growing, regional physical supply is already tight, major miners are struggling to meet production targets, and new mining projects face lengthy development timelines, the introduction of tariffs risks further restricting the free flow of available metal,\" he said.\nL",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-1bd8f65ea617ac43b2b614b707698bcf59b00b77a0c01a96094437b88c827df0"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-12",
+          "rank": 12,
+          "headline": "Xi says ‘historic’ meeting with Trump, Putin positive for global stability",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOWEpuRzNhUW1TTmtjM1VNbmhIQURFTWpEd2ltMDFid18tRGU0ZDRIOGNYWGVnU3ROclpkbHdyWWljdlF6X0syclNXRGNIQU5OVXlPbWlHd2JJMkUyZmRvVWNRRDJQRjlHS3RqLWtGQnhGbWxhTGJiZnE5bnlFeEVFTFJhb2M3ODJfaVpickNIS0ZQUWFpbXpTejZzRGJ5Ty0wVzhUYkNnbmZNLUNGY3k3akl2di1Fdw?oc=5",
+          "outlet": "The Straits Times",
+          "tier": 3,
+          "published_npt": "2026-12-31T18:20:00+05:45",
+          "latest_update_npt": "2026-12-31T18:20:00+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "France 24",
+            "RFI",
+            "The Straits Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Xi says ‘historic’ meeting with Trump, Putin positive for global stability The Straits Times",
+          "related": [
+            {
+              "title": "Xi says 'historic' meeting with Trump, Putin positive for global stability",
+              "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUjRpR0cwYXU1b3AxanA4elA0WElOR2J5MDg3aUhwVjV4ZkJ3VklkcEFmeFFEb25FZ3o2dlpvb25ZeEJyaHVfaFBmN2dqTnZFVnZtdVZOQzJFSC1ZREpGNDNaNTNxbEJqSDJ4SUVYM2s0ckpfYVRGX3ItZGt1Y2FtVXR6SjJqeTJOUzJhbVM5LTFpUnZOZ1BtZWNLbXAyMlZCYklSWk1USGRCYnlQSFd2MUZlNk1PZklIdWNxb0RR?oc=5",
+              "outlet": "RFI",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:47:23+05:45"
+            },
+            {
+              "title": "Xi says 'historic' meeting with Trump, Putin positive for global stability",
+              "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQ0p5WVNpejFKdUtYXzl4V2I3RlFMcC1zVE9mLTNoeHNiamZWNHBMR0hUenNrUWwxSWhaN2p0S0dwa1NxX2tJLVpJRVctX1Nzb0tkMVhVd1JnR0ZSa0R5UUlwM0pVUTROUnpSeTlTVVpuUGlsVjJKNWhDMWszYkJtdmNzVXM5SVBaZXJOdEI1WjN0bXVTRG9SbklfQlVWd25hc21Dd1dfUXBkSzRxU1dWVTd3cUYyRG92UFE?oc=5",
+              "outlet": "France 24",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:47:03+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Xi says ‘historic’ meeting with Trump, Putin positive for global stability The Straits Times",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-13",
+          "rank": 13,
+          "headline": "Refugee and migrant deaths at sea rise despite fewer crossings",
+          "lang": "en",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1169092",
+          "outlet": "UN News",
+          "tier": 2,
+          "published_npt": "2026-12-31T17:45:00+05:45",
+          "latest_update_npt": "2026-12-31T17:50:19+05:45",
+          "velocity_score": 3,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AllAfrica",
+            "UN News"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "At least 4,400 refugees and migrants were reported dead or missing across six major maritime routes this year, equivalent to almost 90 people a week, the UN refugee agency, UNHCR, said in a fresh call for action to save lives at sea.",
+          "related": [
+            {
+              "title": "Africa: Refugee and Migrant Deaths At Sea Rise Despite Fewer Crossings",
+              "url": "https://allafrica.com/stories/202612310382.html",
+              "outlet": "AllAfrica",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:50:19+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-13.txt",
+          "text_chars": 3760,
+          "text_excerpt": "At least 4,400 refugees and migrants were reported dead or missing across six major maritime routes this year, equivalent to almost 90 people a week, the UN refugee agency, UNHCR, said in a fresh call for action to save lives at sea.\nUNHCR compiled the figures from UN and government data which represent minimum reported estimates, but the actual toll is likely higher.\nAlthough maritime arrivals fell on many routes, deaths rose in the Mediterranean, Western Africa Atlantic and in South and Southeast Asia.\nDesperation and devastation\nFollow us on WhatsApp | LinkedIn for the latest headlines\n\"For families waiting for news of loved ones who set out across the sea, these tragedies are devastating,\" said Elizabeth Tan, UNHCR's director of international protection and solutions.\nUNHCR pointed to several possible contributing factors, including overcrowded and unseaworthy boats, exploitation by smugglers and traffickers, and gaps in search and rescue capacity and coordination.\nAdditionally, restrictive border measures, limited access to asylum and services and the lack of alternative legal alternatives, can also push people towards longer, more remote and dangerous maritime routes.\nFor many, dangerous sea crossings are only part of a much longer journey during which they may already have experienced violence, exploitation and other threats to their safety.\nDangerous and deadly journeys\nMaritime arrivals are mostly down, the agency said. Some 78,500 migrants and refugees arrived via M",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-9517d2b6e14d85e52517d75c786d4024c92ec2b95636f8f45ca8d66088f4391e"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-14",
+          "rank": 14,
+          "headline": "Yemen’s Houthis threaten Riyadh tower as Saudi Arabia intercepts missile",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUWwtSU0xVWJOYXhwc3A5dFVic3pfeFUybUhzLW1nRlRoU25QTXdEcFVCVkQtUDZyalpXb2Z6T3JiNDlDQnhuZ3NSLTlRQnFMUk1OR2RDbi1BaTNCV0V2ZXV2cFVlQTQtOWZGNDAtdnVFZy1KZENueDdKVDBCYVd0Qm41SDJENE00TzRqdWNNR0k2SUZUbWFlSlBKS1lUZ1pfNE9QU0J4ZTFGNW5HelhWX1pzMNIBuAFBVV95cUxNaWJfczBEbjhCblpFZTJLMHRiM3IwZWFnM3o4aV9BSEh0TS14bUd6ZHhQRGNIeWNSenA0bUw4eTB2amxDcXFwRzdRaDB1MVljVnNhNWM2SXZoNnBtMDJUS0ZiRVBoNzJMcVJDUXR4aXlzWWJ6Vm4xX3dJOGdjdWRMRUxycGpDSjVZWFNVNDFmVDlJUEtTOVBsOVJYQTNrZThoQ0h4TGFEZXZnYTJZMF80WHBCYllXaDBn?oc=5",
+          "outlet": "Free Press Kashmir",
+          "tier": 3,
+          "published_npt": "2026-12-31T17:22:30+05:45",
+          "latest_update_npt": "2026-12-31T17:22:30+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Free Press Kashmir",
+            "Reuters",
+            "The New Arab"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Yemen’s Houthis threaten Riyadh tower as Saudi Arabia intercepts missile Free Press Kashmir",
+          "related": [
+            {
+              "title": "Yemen's Houthis threaten Riyadh commercial tower as Saudi Arabia intercepts missile",
+              "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQelY3ekpEWW5ONGNwVEZyalMzcEJRVVJveXhOSXJKZV96VC1aTm82a3cydGdSZ0NJV182SEt0LURKR0haRm9GVzJNeTNqUVV3TkZoYmNiNlNuZm84U01kWFpvdHptUnFSek9qNEd0VTdvaHhBMHRaLUVTeGZJLW5PeWdZRk5GLTZESFAxeDNPemxHTGFlSjhmMVRyTFZRWElPNFQtTVRCUi1LMjhZZHFhd1VMTUZTcnpwcXUxazBZTWFjWVE?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:09:07+05:45"
+            },
+            {
+              "title": "Yemen's Houthis threaten Riyadh tower as Saudi downs missile",
+              "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZ3R3RzJZRjR4ZjlGbWJJVFpoazBwb1lKNjBySXFRbFJGNk5ydDBSVHBrN3hwVTFFWHphLWxkYWJFX05famJqbG03elh6dk9WRGFxNEtVTXFXWTMzMWpfNmtuNkgyR25GWElMYkNjbzlEUnZkeUpEZDZyWUkwWkc5bGFOSXVjbjdwSXFSNGp30gGTAUFVX3lxTE91TkdvMHhfRW9NRUVTRXl4Q091WDdmM3pSSjZOU3NnYTB1aENOVnM0M3RMVjB3ZnZwNWw3RGxyR3dHNEZQZ0I1T3UwYzktRmY3U2RJU0JKbUxJYW1ONjJMQ1VVNVNUWnhDTlJhaC1zWHVVOERKVlFsVTV2eVNRUzZGTHI1WjVUSF9odDdJQWJNbXUxYw?oc=5",
+              "outlet": "The New Arab",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:06:14+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Yemen’s Houthis threaten Riyadh tower as Saudi Arabia intercepts missile Free Press Kashmir",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-15",
+          "rank": 15,
+          "headline": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-31T16:37:37+05:45",
+          "latest_update_npt": "2026-12-31T16:37:37+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Anadolu Agency",
+            "BBC News Africa",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+          "related": [
+            {
+              "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+              "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Africa",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:37:37+05:45"
+            },
+            {
+              "title": "Al Jazeera cameraman among 3 killed in RSF drone strike on hotel in eastern Sudan",
+              "url": "https://www.aa.com.tr/en/world/al-jazeera-cameraman-among-3-killed-in-rsf-drone-strike-on-hotel-in-eastern-sudan/4176357",
+              "outlet": "Anadolu Agency",
+              "tier": 3,
+              "published_npt": "2026-12-31T08:32:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-15.txt",
+          "text_chars": 5333,
+          "text_excerpt": "- Published\nAn Al Jazeera cameraman has been killed in a drone strike in Sudan, near the border with Ethiopia, the news outlet says.\nAl-Tayeb Hassan died in an attack on the Al-Rabwa hotel in Gedaref as multiple explosions were reported across the city.\n\"Other rooms occupied by AJ staff were damaged, while casualties remain unconfirmed amid reports of further drone strikes,\" Al Jazeera said on X.\nSudan's civil war began in April 2023, and has killed at least 150,000 people and displaced millions.\nThe Sudanese army says it is fighting the paramilitary Rapid Support Forces (RSF) who have entered Sudan from Ethiopia. Ethiopia denies allowing the RSF to launch attacks from its territory.\nHiba Morgan, an Al Jazeera journalist in Khartoum, told Al Jazeera's news channel that several drones targeted the hotel in a \"coordinated\" attack, according to other colleagues staying there with Hassan.\n\"The first drone hit the hotel, specifically hit Al-Tayeb's room,\" Morgan said. She said colleagues tried to evacuate him but a second drone later hit the room, killing him.\nAl Jazeera, citing Sudanese military sources, said the drone that killed Hassan belonged to the paramilitary Rapid Support Forces (RSF). The group has not commented on the allegation.\nThe BBC has contacted the RSF for a response.\n\"This is obviously very personal and something that hits close to home,\" Morgan said.\n\"Al-Tayeb was one of a kind. He was a very cheerful cameraman and never shied away from any duty, from any cover",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-a1d8d2a15e01ca24c56fb3914ed27f57a46a394aef69d60a00643aa75e33f685"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-16",
+          "rank": 16,
+          "headline": "Flood, avalanche warnings posted as California braces for year-end storms",
+          "lang": "en",
+          "url": "https://www.cbc.ca/news/world/california-storm-snow-flood-9.7477861?cmp=rss",
+          "outlet": "CBC News",
+          "tier": 3,
+          "published_npt": "2026-12-31T15:38:14+05:45",
+          "latest_update_npt": "2026-12-31T15:38:14+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "CBC News",
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Los Angeles cancelled its main New Year's Eve celebration, and northern California ski resorts closed their lifts and slopes as a powerful, multi-day El Nino-fuelled storm system drenched the state and unleashed blizzards in the Sierra Nevada mountains.",
+          "related": [
+            {
+              "title": "Flood, avalanche warnings posted as California braces for year-end storms",
+              "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVkdGTjJ5R1pTLUpISFFLUGIydy12dlpGSktfT3VLUWt2VERIU25UWGVPTm1hMGN5QXp0M2p1dmRhRWt0R1lQYjhMdFBBYnVDVC1fNlh2dXlZVVFKTERGVGVfMmRQSWJRVURnemwwemZ5VkkyMXdlQXJjc0l4a3hycDd5VkhTYU9Sb3drRWswck9udXY4bHE3NjBGdWFoOUlDZ1Qyb1JWQmdjV08td3NzNDM5cnpPMmpONjJmai0wSUs3TUc1Zmc2THVR?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T13:49:55+05:45"
+            },
+            {
+              "title": "Flood, avalanche warnings posted as California braces for year-end storms",
+              "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNVkdGTjJ5R1pTLUpISFFLUGIydy12dlpGSktfT3VLUWt2VERIU25UWGVPTm1hMGN5QXp0M2p1dmRhRWt0R1lQYjhMdFBBYnVDVC1fNlh2dXlZVVFKTERGVGVfMmRQSWJRVURnemwwemZ5VkkyMXdlQXJjc0l4a3hycDd5VkhTYU9Sb3drRWswck9udXY4bHE3NjBGdWFoOUlDZ1Qyb1JWQmdjV08td3NzNDM5cnpPMmpONjJmai0wSUs3TUc1Zmc2THVR?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T13:49:55+05:45"
+            },
+            {
+              "title": "Flood, avalanche warnings posted as California braces for year-end storms",
+              "url": "https://www.thehindu.com/news/international/flood-avalanche-warnings-posted-as-california-braces-for-year-end-storms/article71875238.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2026-12-31T09:46:04+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-16.txt",
+          "text_chars": 4575,
+          "text_excerpt": "Flood, avalanche warnings posted as California braces for year-end storms\nPasadena Tournament of Roses Parade called off\nLos Angeles cancelled its main New Year's Eve celebration, and northern California ski resorts closed their lifts and slopes as a powerful, multi-day El Niño-fuelled storm system drenched the state and unleashed blizzards in the Sierra Nevada mountains.\nIn yet another measure of the storm's impact, organizers of the Pasadena Tournament of Roses Parade near Los Angeles announced on Wednesday that the annual, nationally televised procession was being cancelled for Friday, New Year's Day. It might be held on Saturday, the organizers said.\nThe Rose Parade, a spectacle of flower-bedecked floats, marching bands and equestrian teams, has only been cancelled four other times in its 136-year history — in 1942, '43 and '45 during the Second World War and during the COVID-19 pandemic in 2021. The parade, which began in 1891, has never been postponed to a later date.\nIn a statement, the organizers said their decision to call off the event for January 1 was \"based on the most current National Weather Service Forecasts, and we have determined that hosting the parade that day is not a safe or viable option.\"\n- Massive winter storm brings flood, blizzard conditions to California\n- Video Millions under flash flood warnings in southern California\nHeavy downpours were expected to bring \"life-threatening\" flash floods starting on Wednesday to areas ranging from the San Francis",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-010bda27cbd2547da7f0bb253cbef3eb597338b1c879f7ae8449883f6f0ff7d7"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-17",
+          "rank": 17,
+          "headline": "Cambodia detains North Korean on US$1.2 billion cryptocurrency fraud charges",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/asia/cambodia-detains-north-korean-us12-billion-cryptocurrency-fraud-charges-6744241",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-31T12:43:00+05:45",
+          "latest_update_npt": "2026-12-31T12:43:00+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters",
+            "South China Morning Post"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The case is linked to multiple online scam groups targeting American and Canadian nationals, according to local media reports.",
+          "related": [
+            {
+              "title": "Cambodia arrests North Korean over US$1.2 billion cryptocurrency fraud",
+              "url": "https://www.scmp.com/news/asia/southeast-asia/article/3379902/cambodia-arrests-north-korean-over-us12-billion-cryptocurrency-fraud",
+              "outlet": "South China Morning Post",
+              "tier": 3,
+              "published_npt": "2026-12-31T11:20:32+05:45"
+            },
+            {
+              "title": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges",
+              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeUcxMm1BNy13RDBOaWJrMlhQQ0F2RXc2MlJHTjBrRU9ud25OTkc1SzJJdFNKTFZmdHh3bTBfdkpSVURReGNZZmlsWjlUbkpka2FzNEk2NXhPX3JoVzhVTFRGV3VmTXd3WGk3cnBuei12RndCZF92THNzVUQ4R3pqbVJURjRsVUZ5N3RNU3VITklpaUVnWWRDbFhPWDZiZHFpZ2oxSHIzV2ZtTHc5YWdySmdIcFU0c3EzMTBXV2twdm96dw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T10:36:21+05:45"
+            },
+            {
+              "title": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges",
+              "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNeUcxMm1BNy13RDBOaWJrMlhQQ0F2RXc2MlJHTjBrRU9ud25OTkc1SzJJdFNKTFZmdHh3bTBfdkpSVURReGNZZmlsWjlUbkpka2FzNEk2NXhPX3JoVzhVTFRGV3VmTXd3WGk3cnBuei12RndCZF92THNzVUQ4R3pqbVJURjRsVUZ5N3RNU3VITklpaUVnWWRDbFhPWDZiZHFpZ2oxSHIzV2ZtTHc5YWdySmdIcFU0c3EzMTBXV2twdm96dw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T10:36:21+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-17.txt",
+          "text_chars": 1863,
+          "text_excerpt": "Cambodia detains North Korean on US$1.2 billion cryptocurrency fraud charges\nThe case is linked to multiple online scam groups targeting American and Canadian nationals, according to local media reports.\nPHNOM PENH: Cambodia has detained a North Korean national on charges of online fraud and money laundering involving cryptocurrency transactions valued at more than US$1.2 billion, the Phnom Penh municipal court said.\nTong Kang Ryok, 25, was arrested for a range of offences including laundering bitcoin and using forged passports, the court said in a press release on Wednesday (Dec 30).\nIt said Tong also used a Lao passport under the name Xayyasone Phoumek.\nThe case is linked to multiple online scam groups targeting American and Canadian nationals, the Phnom Penh Post newspaper reported.\nPolice seized more than US$768,000 from the suspect along with two vehicles, and a court order is being sought to confiscate the assets, the newspaper said.\nIt was unclear how many people were defrauded in the case, or if the suspect had any links to the North Korean state.\nCalls to the North Korean embassy in Phnom Penh were not answered.\n      \n            Related:\n      \n  \nCambodia has said it will crack down on cybercrime operations within the country, including large-scale scam compounds in which trafficked workers are forced to conduct online fraud.\nNorth Korea has used cryptocurrency to circumvent international sanctions, and the United Nations Office on Drugs and Crime has accused its ",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-5b6e6ca47403626f270b9c8077286579ed9a06d2e2ae5785975ee3306e0aeb59"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-18",
+          "rank": 18,
+          "headline": "Magnitude 6.0 earthquake strikes off Indonesia's Java island",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/asia/magnitude-6-earthquake-indonesia-java-island-6744206",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-31T10:16:09+05:45",
+          "latest_update_npt": "2026-12-31T10:16:09+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The magnitude 6.0 earthquake damaged several government buildings in East Java and was felt in Bali and Lombok.",
+          "related": [
+            {
+              "title": "Magnitude 6 earthquake strikes off Indonesia's Java island",
+              "url": "https://www.thehindu.com/news/international/magnitude-6-earthquake-strikes-off-indonesias-java-island/article71875295.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2026-12-31T10:05:20+05:45"
+            },
+            {
+              "title": "Earthquake of magnitude 6.1 strikes south of Indonesia's Java, GFZ says",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVWdZUGZZRTdLejVmUHpNYW5Rd01vUDV4dGFCZXFraEhFQ1lFT3RzZXRHUy1ERmlpME1xV3A3X2JMRGhmb0UxTDNicjNNTlhOaTJxWnU0RzhVZTZCTjV6dkgxaVRfSE5YQ09mUWJVSnZpbUcyLUhINktmaUd6Tm5taWZPVEpsb3RrZWJWaDhqT2pHNWQ1ZUE1YXNhLUwxcWp3bWVUTk91bFFzcV9lWDZVOVJEd2thaGdIQTJR?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T08:57:48+05:45"
+            },
+            {
+              "title": "Earthquake of magnitude 6.1 strikes south of Indonesia's Java, GFZ says",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQVWdZUGZZRTdLejVmUHpNYW5Rd01vUDV4dGFCZXFraEhFQ1lFT3RzZXRHUy1ERmlpME1xV3A3X2JMRGhmb0UxTDNicjNNTlhOaTJxWnU0RzhVZTZCTjV6dkgxaVRfSE5YQ09mUWJVSnZpbUcyLUhINktmaUd6Tm5taWZPVEpsb3RrZWJWaDhqT2pHNWQ1ZUE1YXNhLUwxcWp3bWVUTk91bFFzcV9lWDZVOVJEd2thaGdIQTJR?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T08:57:48+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-18.txt",
+          "text_chars": 1412,
+          "text_excerpt": "TULUNGAGUNG, Indonesia: A strong earthquake struck off Indonesia's East Java coast on Thursday (Dec 31), damaging buildings but no casualties have been reported, the local disaster agency said.\nThe US Geological Survey initially reported a magnitude of 6.1 before revising it down to 6.0 at a depth of 67km.\n\"I was sitting in the living room having coffee when suddenly I felt something like a shaking. Then the shaking got stronger and stronger. In the end, everyone ran out of the house,\" said 39-year-old Norma Widayati, a resident of Tulungagung in East Java.\nThe epicentre was about 146km south of Boyolangu, East Java, according to the USGS.\nThe quake struck at 9.16am local time (10.16am Singapore time), Indonesia's climate and weather agency, BMKG, reported.\nThe tremor was felt slightly in Lombok and Bali, it added.\nIt was also felt strongly in the popular tourist destination, Yogyakarta, according to an AFP reporter.\nSeveral government offices in towns near the epicentre were damaged, but no casualties were reported, the local disaster agency said.\nIndonesia, a vast archipelago in Southeast Asia, experiences frequent earthquakes due to its position on the Pacific \"Ring of Fire\".\nIn August, a strong 7.7-magnitude earthquake struck off Flores island in eastern Indonesia, killing more than 100 people.\nIn 2018, a 7.5-magnitude quake and subsequent tsunami in Palu killed more than 2,200 people.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-99cfeda033adbc3b61de95095542dcfaeb18567be8518b6f14881e69c52292c5"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-19",
+          "rank": 19,
+          "headline": "California's Rose Parade postponed for first time ever over relentless storm",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-31T08:04:56+05:45",
+          "latest_update_npt": "2026-12-31T08:04:56+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC News Science and Environment",
+            "BBC News US and Canada",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "It is the first time the popular New Year's Day parade with flower-covered floats has been halted due to weather in its 137-year history.",
+          "related": [
+            {
+              "title": "California's Rose Parade postponed for first time ever over relentless storm",
+              "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News US and Canada",
+              "tier": 3,
+              "published_npt": "2026-12-31T08:04:56+05:45"
+            },
+            {
+              "title": "California's Rose Parade postponed for first time ever over relentless storm",
+              "url": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Science and Environment",
+              "tier": 3,
+              "published_npt": "2026-12-31T08:04:56+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-19.txt",
+          "text_chars": 4672,
+          "text_excerpt": "- Published\nThe Rose Parade, a nationally televised event in California watched by millions of Americans on New Year's Day, has been postponed due to severe weather for the first time in its 137-year history.\nThe parade in the city of Pasadena, east of Los Angeles, is known for its large flower-covered floats and marching bands from across the country.\nOrganisers told the BBC it will be moved to a later date, as a powerful storm that has been hitting the state with relentless rain and strong winds is forecast to go on for days.\nThe storm has already caused evacuations and water rescues, the collapse of a beach pier and forced the cancellation of other large New Year's celebrations.\nThousands of spectators line the streets for the Rose Parade each year, with many camping out on the pavement the night before.\nThe pageant of elaborate plant-based floats has only been postponed a handful of times in its history - but never due to weather. The parade was called off in 2021 during the coronavirus pandemic and three times during World War Two.\nFor now, the accompanying Rose Bowl, an American football match for college playoffs, is still set for Friday, when the University of Texas at Austin will take on North Carolina's Wake Forest University.\nThe Tournament of Roses - which organises both the Rose Parade and Rose Bowl football game - told the BBC they would provide an update about the parade's new date on Thursday at a news conference.\nThe organisation said it had consulted the Nat",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-784939324f348dd85c531d10e6bcf9902a1c3ee02f15af6f2719c716e4786761"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-20",
+          "rank": 20,
+          "headline": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-31T07:37:39+05:45",
+          "latest_update_npt": "2026-12-31T07:37:39+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC Business",
+            "BBC News Asia",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
+          "related": [
+            {
+              "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+              "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Asia",
+              "tier": 3,
+              "published_npt": "2026-12-31T07:37:39+05:45"
+            },
+            {
+              "title": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
+              "url": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC Business",
+              "tier": 3,
+              "published_npt": "2026-12-31T07:37:39+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-20.txt",
+          "text_chars": 2609,
+          "text_excerpt": "- Published\nAustralian retail giant Woolworths has revealed A$1bn ($647m, £509m) in losses this month after it suffered a cyber-attack that forced it to shut down its online operations.\nThe country's largest supermarket chain announced in early December that a database containing the information of 14 million customers had been breached.\nDays later, it said it had detected further potential \"unauthorised activity\" and shut the Woolworths and Big W department store websites and Milkrun delivery service.\nOn Thursday it said the worst impact of its losses, between 8 and 30 December, were in the week before Christmas \"as customer demand peaked and availability was most constrained\".\nAround A$860m of the total figure was related to food sales in Australia, the company's largest source of revenue.\nThe outage also cost the firm's Big W department stores A$80m, while its New Zealand food operations took a NZ$90m ($48.1m; £37.9m) hit.\nThe company said it expected online shopping at Woolworths to be restored by the end of January and that customers can now browse its website. Some Milkrun delivery services have also been restored.\nThe supermarket's physical stores have remained open but disruption to its distribution network has led to empty shelves in some stores, particularly regional areas.\nDays after the company said hackers had accessed data including the names, addresses, dates of birth and emails of its customers the Australian national broadcaster, ABC, reported that the data o",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-7368b6e1e972279ac9a9f88448fd7c5edf058acd3c6cfe82b5f1d728eec60739"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-21",
+          "rank": 21,
+          "headline": "Watch: On the ground in Cuba after US strikes",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-31T01:44:03+05:45",
+          "latest_update_npt": "2026-12-31T01:44:03+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC News Latin America",
+            "BBC News US and Canada",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The BBC's Will Grant has landed on the island just days after the US attacked a warehouse in the Port of Havana, claiming it was an \"attack drone\" facility.",
+          "related": [
+            {
+              "title": "Watch: On the ground in Cuba after US strikes",
+              "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Latin America",
+              "tier": 3,
+              "published_npt": "2026-12-31T01:44:03+05:45"
+            },
+            {
+              "title": "Watch: On the ground in Cuba after US strikes",
+              "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News US and Canada",
+              "tier": 3,
+              "published_npt": "2026-12-31T01:44:03+05:45"
+            },
+            {
+              "title": "Watch: On the ground in Cuba after US strikes",
+              "url": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News US and Canada",
+              "tier": 3,
+              "published_npt": "2026-12-31T01:44:03+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-21.txt",
+          "text_chars": 486,
+          "text_excerpt": "Watch: On the ground in Cuba after US strikes\nDays after the US struck a warehouse in the Port of Havana, accusing Cuba of \"covertly building, developing and testing\" weapons at the site, President Donald Trump says the US is communicating regularly with Cuban officials.\nAccording to Trump, Secretary of State Marco Rubio is holding \"extremely good talks\" with Cuban figures on a \"daily basis, an hourly basis\".\nThe BBC's Will Grant is on the ground in Cuba just days after the attack.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-6d65d732e04e066a37e85cf507657a86cf146a40085887d8d4164a9cefb02da2"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-22",
+          "rank": 22,
+          "headline": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/world/us-new-round-russia-ukraine-peace-talks-january-6743546",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-31T01:36:00+05:45",
+          "latest_update_npt": "2026-12-31T01:36:00+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "",
+          "related": [
+            {
+              "title": "U.S. working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+              "url": "https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2026-12-31T00:58:02+05:45"
+            },
+            {
+              "title": "US working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQRnhzWF9PNVRHTnlQeDhIYTU2Q2JKMHVuZDk5WlJmODdJeDBvYWFYeEg4QjF6UjdnamhQNDZXSUlodFk1NFl0WnlTWU1nOThqRTNDYXlhMkVVOEZkSTh4UTJReTZDZEtEUS11QlZNcEJtUHB4ckthOXVZTXhVT3Zzc2xYWDVRYTRRTUZYa0tKN3NXTzRtX3FnU3hJMFpxSUFaY2xDS3lYS1NyNUpqbWNlZE5kNEdLYmhp?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-30T22:56:43+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-22.txt",
+          "text_chars": 1939,
+          "text_excerpt": "MOSCOW: A new round of US-coordinated peace talks between Russia and Ukraine could take place next month, Kremlin aide Yuri Ushakov said on Wednesday (Dec 30), following a phone call between Russian President Vladimir Putin and US President Donald Trump.\nUS envoys Steve Witkoff and Jared Kushner are working towards \"holding a new round of talks in Abu Dhabi as early as January\", Ushakov said in a conference call with reporters.\nA first round of US-brokered peace talks took place in Abu Dhabi in November but did not yield any breakthrough and the fighting has continued unabated.\nThe phone call came on a day when Moscow and Kyiv exchanged 350 prisoners each, the latest in a series of US-brokered swaps, though Russia also pounded Ukraine with drones and missiles.\nRussia and Ukraine will observe a second of three short holiday ceasefires from 9pm GMT on Wednesday (5am, Thursday, Singapore time), lasting until Jan 2.\nUshakov said Putin had told Trump that Russia wanted a \"comprehensive peace settlement\" with Ukraine, not a short-term ceasefire.\nPRESIDENTS DISCUSSED CUBA\nTrump and Putin also discussed Cuba following a US missile strike on Havana on Monday which the Kremlin denounced as an act of unprovoked aggression and a breach of international law.\nCuba has often been been a flashpoint in relations between Moscow and Washington since the communist takeover of the Caribbean island nation during the Cold War. Russia has over the years supplied Cuba with oil, wheat and military ass",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-fa04fd3899c4b2daf50c24c01fa860394039fcb2839ac2d648ac979863c694fc"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-23",
+          "rank": 23,
+          "headline": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-30T21:57:12+05:45",
+          "latest_update_npt": "2026-12-30T21:57:12+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC News Latin America",
+            "BBC News US and Canada",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The Cuban president strikes a defiant note two days after the US military launched an attack against a shipyard in Havana.",
+          "related": [
+            {
+              "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+              "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Latin America",
+              "tier": 3,
+              "published_npt": "2026-12-30T21:57:12+05:45"
+            },
+            {
+              "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+              "url": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News US and Canada",
+              "tier": 3,
+              "published_npt": "2026-12-30T21:57:12+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-23.txt",
+          "text_chars": 3568,
+          "text_excerpt": "- Published\nCuban President Miguel Díaz-Canel has said his country \"will not kneel before the empire\" two days after the US military carried out an attack on a shipyard in the Cuban capital, Havana.\nDíaz-Canel said the strikes had created more unity and stoked \"anti-imperialist feelings\" among Cuba's people.\nThe defiant interview was broadcast on state-run Radio Rebelde just hours after President Donald Trump said that the US was holding \"extremely good talks\" with Cuban figures.\nThe US attack has drawn fierce international criticism not just from Cuba's traditional allies Russia and China but also from UN Secretary-General Antonio Guterres, who said the strikes were in \"violation of international law\".\nUS officials justified the attack by accusing Cuba of \"covertly building, developing and testing\" weapons at the targeted site.\nAt a hastily convened UN Security Council meeting, US ambassador Mike Waltz defended the US's actions, saying that \"there is zero reason to have an arsenal of one-way suicide attack drones...to be developed right off our shores\".\nOn Wednesday, Germany joined the ranks of those who have questioned the justification presented by the US for the attack and its legality.\n\"Based on the information presented so far, the German government does not conclude that the United States' military strike was carried out in accordance with international law,\" a spokesperson said at a news conference in Berlin.\nDuring his weekly general audience, Pope Leo called on both",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-27739aff50b63b385dbc8d4af629bbe1139d1e0c99661ea0dc61b82751ec0b95"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-24",
+          "rank": 24,
+          "headline": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-30T21:17:19+05:45",
+          "latest_update_npt": "2026-12-30T21:17:19+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC Business",
+            "BBC News US and Canada",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Alexandr Wang apologised for his language and said his comments had been taken \"out of context\".",
+          "related": [
+            {
+              "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+              "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC Business",
+              "tier": 3,
+              "published_npt": "2026-12-30T21:17:19+05:45"
+            },
+            {
+              "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+              "url": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News US and Canada",
+              "tier": 3,
+              "published_npt": "2026-12-30T21:17:19+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-24.txt",
+          "text_chars": 2307,
+          "text_excerpt": "- Published\nMeta's chief AI officer Alexandr Wang has apologised after leaked audio captured him calling humans \"stupid\" and using an offensive slur about human intelligence at a private event.\nThe comments were made at a retreat for Silicon Valley start-up founders last summer. The audio was obtained by The New York Times, which reported the story on Tuesday, external.\nWang also suggested AI could outperform humans in business, changing how wealth is distributed.\nThe AI boss apologised for his language, calling it \"totally dumb\" and \"wrong\" on X, external. In a statement sent to the BBC by Meta, Wang said he had been asked to \"explore provocative scenarios\" about AI's future and excerpts were \"clearly taken out of context\".\nWarning: This story contains language some may find offensive\n\"As Meta's Chief AI Officer, I take seriously the risks associated with AI and believe it is important to discuss and debate them, but I firmly believe those risks can be mitigated which is the work we're doing every day in our lab,\" he said.\nIn a statement released on X, external, Neil Mehta, the founder of the investment firm Greenoaks which was holding the private event, said it was \"important context\" that Wang's comments were \"part of a deliberate exercise in exploring intentionally provocative and hypothetical outcomes\".\nIn the recording of the 45-minute meeting, Wang remarked: \"We will all recognise that obviously the AI is going to be better at making money than us.\"\n\"We're such retards",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-398513eeae41263e75b9de8a6f96bc325acf806f6576149b752fce74ae7a9d81"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-25",
+          "rank": 25,
+          "headline": "New Year ceasefire between Russia and Ukraine takes effect",
+          "lang": "en",
+          "url": "https://news.sky.com/story/new-year-ceasefire-between-russia-and-ukraine-takes-effect-after-two-sides-exchange-prisoners-of-war-13628815",
+          "outlet": "Sky News",
+          "tier": 3,
+          "published_npt": "2026-12-31T07:47:00+05:45",
+          "latest_update_npt": "2026-12-31T19:48:45+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Sky News",
+            "The Times of Israel"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "A planned New Year ceasefire between Russia and Ukraine has come into effect - after the two warring countries exchanged prisoners of war (POWs) for the second time in two days.",
+          "related": [
+            {
+              "title": "New Year’s ceasefire between Russia and Ukraine comes into effect",
+              "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdi1jc2I3N3M3cktJVW9tM214ZW5XYjBObjNzdlA4UlR5UFBaUVFFRGdyb1pmc3RmbXZiT2xyYnZDejR0MVhqWGYzb3BnWUdKWFIxSlg3ZEFDTktHclBUNkdDd1IweEZlUmZvM1dkSUxFVE1DenJpb1NwRTF3bHA3VnlicWxQVWF1ODlGaGotSkswRUJCSW9semFPbXk3RDNhNEIxNGx1ZmswWFkxS2U4?oc=5",
+              "outlet": "The Times of Israel",
+              "tier": 3,
+              "published_npt": "2026-12-31T10:38:41+05:45"
+            },
+            {
+              "title": "New Year ceasefire between Russia and Ukraine takes effect - after two sides exchange hundreds of prisoners of war",
+              "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxONGxQOG44ZGpQV0tXNzRQMmVXWThYcTZXSWk0MGx3S1dVdTBaZmZrVV9QZHIwN3VLY1RWZVJ2V1Q1OG9pQ3J6aVdpVXIxSEtOWWdfXzh2Y1lKNHczQ0lMRjFQMUJiY3htbFZHNmdyS3VxSFR6QzdkbjdWUVNjdVNweFc3NFY2MEFBbmJjOTJSRUVBREkyRXFfVEFsRGVrQ2dBd18ta1NCaUh4SjFoamJIRldfS0RTRDdMYjVkaUhWVXZSWXI2eXhWcjExdm1OaXlldmc?oc=5",
+              "outlet": "Sky News",
+              "tier": 3,
+              "published_npt": "2026-12-31T19:48:45+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "A planned New Year ceasefire between Russia and Ukraine has come into effect - after the two warring countries exchanged prisoners of war (POWs) for the second time in two days.",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 0,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-26",
+          "rank": 26,
+          "headline": "Xi calls on more people in Taiwan to join the ‘reunification’ cause in New Year message",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOT25wQU9WczMyZ2Y1U0NPaGJLeDNiNzdRdTJQRmZfQUpFdmJ4Nk9LUnFmTFlha29iQkxKaUJ2b09oN2VtUkZUSGRUYk03aDEyQXc3aHJMSEpOY1dkengwSVZOTGJiRWptaWtxenJhUUdPOUFkdnJ4MHJWR1hxSlRIWDA2T3NMVTJPZF9DdXV3?oc=5",
+          "outlet": "AP News",
+          "tier": 3,
+          "published_npt": "2026-12-31T19:20:18+05:45",
+          "latest_update_npt": "2026-12-31T19:20:18+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AP News",
+            "RochesterFirst"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Xi calls on more people in Taiwan to join the ‘reunification’ cause in New Year message AP News",
+          "related": [
+            {
+              "title": "Xi calls on more people in Taiwan to join the ‘reunification’ cause in New Year message",
+              "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQVE1ZUFF4VHhaanRJakp6RWtUVXpZNk5nUXA3ZmhzUkVaSjlfOGNTZlhMMVBXY0lyaXhKd1BSZWpDVFMtZFFDWS1rMERTYml6X0hCaUZZVTk3djdIbFJnUXdoM2ItVlZva0lQSk1qM1d1akw3SlU1VUpHTGwwbEZJOXhodG1pQU9rbzhvZlh2Uk45YXNQUGNXci1DRVNYTU00NWZvcllLeXM4bmlOZDZFT3BVZkpsUW94MUVQMEpCVk1NR1RyVURYVzZMR2FpV001MDJCLTZn0gHbAUFVX3lxTFBfOC1QRWpha1g3cFdzaXJoNmx1X1JnaXJRZXdPWHZQRkNmSEpJbnJZWUl5YUFscGtJNWNydUNQdGpOclN3NlhmRTJnVE1uOEFsWEhGVEIxd0tDbjJsd0pjT3Q5ZG5fSkJNSk56aElkSDdkZC1naThuZEdOQzZ2RVNYQkJjeHczSklETXNfeXdJcFRhREp6NHhrSWVlMEhJTXZuSGxKejU1N3lXb2podFVsVUhudVA3U3RIZkRGVC1uejFXcnBYVzIxLU5NUVJVTUU1SVFSRjNMeVJ3bw?oc=5",
+              "outlet": "RochesterFirst",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:49:56+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Xi calls on more people in Taiwan to join the ‘reunification’ cause in New Year message AP News",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-27",
+          "rank": 27,
+          "headline": "Iran ‘loaded, locked’ as Trump reportedly mulls new strikes",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2026-12-31T19:17:48+05:45",
+          "latest_update_npt": "2026-12-31T19:17:48+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Middle East Eye",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Abbas Araghchi said Iran is ‘ready for war, more prepared than ever before’ while warning the U.S. not to ‘threaten’ Tehran",
+          "related": [
+            {
+              "title": "Iran 'loaded, locked' as Trump reportedly mulls new strikes",
+              "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-loaded-locked-trump-reportedly-mulls-new-strikes",
+              "outlet": "Middle East Eye",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:50:27+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-27.txt",
+          "text_chars": 3901,
+          "text_excerpt": "Iran's top diplomat on Thursday (December 31, 2026) warned Tehran was \"loaded and locked\" after reports that U.S. President Donald Trump was considering a fresh wave of attacks against the country.\nForeign Minister Abbas Araghchi said Iran, which fired thousands of drones and missiles at America's Gulf allies in the early weeks of the war, would respond to any new strikes.\n\"We have heard that there could be another round of strikes against Iran,\" Mr. Araghchi told reporters in the southern city of Minab.\n\"Our powerful armed forces are loaded and locked to confront any new aggression,\" he said.\nMr. Araghchi made the remarks outside a school that Tehran says was attacked by the United States on the day war began with U.S.-Israeli barrages on February 28.\nThe strike killed at least 155 people, most of them children, according to Iranian authorities.\nThe war has now settled into a stalemate marked by Iran's attempts to choke shipping from the energy-rich Gulf and a U.S. counter-blockade on Iranian ports.\nMr. Araghchi said Iran was \"ready for war, more prepared than ever before\" while warning the U.S. not to \"threaten\" Tehran.\nU.S. media outlets Axios and the New York Times reported on Wednesday that Mr. Trump was weighing a new round of attacks, following a period of limited exchanges of fire in the Gulf.\nThey said the President had convened a meeting with his national security team on Wednesday at Mar-a-Lago, his Florida home, after U.S. officials led by Vice President J.D. Vanc",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-719394c81cb26a6de9489ea85431ec7a10a50e17a040429900cc3ecad32b92ef"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-28",
+          "rank": 28,
+          "headline": "Ukraine War Moves Underground as Russian and Ukrainian Troops Seek Shelter From Deadly Drones",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE50dmZfTVV1STlMQlJBMlAxLU5fejhrMVdkeEtVSTEyTTJRNEQ2YkJ0OGpzSk9zSExIU0VGS0pDNWNINTVUcF9ramJodmJxS2lRcGhGeHJUazZ3Q1FmUm5fQnZtOG9JODNXTV9UVV9xTGdWVDlUT0JIb2VsMFp0Zw?oc=5",
+          "outlet": "International Business Times",
+          "tier": 3,
+          "published_npt": "2026-12-31T19:02:01+05:45",
+          "latest_update_npt": "2026-12-31T19:02:01+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "International Business Times",
+            "Yahoo"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Ukraine War Moves Underground as Russian and Ukrainian Troops Seek Shelter From Deadly Drones International Business Times",
+          "related": [
+            {
+              "title": "Ukraine War Moves Underground as Russian and Ukrainian Troops Seek Shelter From Deadly Drones",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOclg5eW5XYUhwMmdrYndUbW9ibngzUDE3WXhYTmU4RDlPR1ZvRENaU0QwZjE5QTdfd190VGc2RGprRjF4X255ejRrWmMySGNRMWxlS3dQMF9hNlFmcl9sTWVMdHBjTVV0cFdYbDdRZzJMc2FOemtxUnBJUjZncEQxRFdZRV9qLURzMHoweVdSUWUyTk5hVHl1NzhB?oc=5",
+              "outlet": "Yahoo",
+              "tier": 3,
+              "published_npt": "2026-12-31T19:02:01+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Ukraine War Moves Underground as Russian and Ukrainian Troops Seek Shelter From Deadly Drones International Business Times",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-29",
+          "rank": 29,
+          "headline": "Ukraine War, Day 1,771: New Year’s Ceasefire Begins",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5hOUxybzlqNDRGZmlGOXBYZ3pMclFDM1ozTDJrOTA2czB4ZVJpYm0xWFU1STlOc3dMTHZXTmtNTkJMOVJjdmw0eE1iMFpWUlFXSS1kUHAyUG51N0xSMnhScGtIcFdYaEVJNTM2UElmRXotdExQV2NucjBB?oc=5",
+          "outlet": "EA WorldView",
+          "tier": 3,
+          "published_npt": "2026-12-31T18:59:45+05:45",
+          "latest_update_npt": "2026-12-31T18:59:45+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "DW.com",
+            "EA WorldView"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Ukraine War, Day 1,771: New Year’s Ceasefire Begins EA WorldView",
+          "related": [
+            {
+              "title": "Ukraine war: New Year ceasefire begins",
+              "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4yRHlIUzZLaVZ1TVA5QlBLaUcweGs2Y3NiME1RVElRcGFRLS14Njh0a21uZDRNbVV6clNpVGVERFc1TjdfN19kRktRTnNJbkI4dlBPM0RpSzFEXzlmQmtINDhzd3M0WlVkb21WSXB2Y2ZCY2M5X2x4Q1Z6ZmRnQQ?oc=5",
+              "outlet": "DW.com",
+              "tier": 3,
+              "published_npt": "2026-12-31T01:56:51+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Ukraine War, Day 1,771: New Year’s Ceasefire Begins EA WorldView",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-30",
+          "rank": 30,
+          "headline": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/world/iran-warns-ready-war-trump-mull-resuming-strikes-6744566",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-31T16:37:00+05:45",
+          "latest_update_npt": "2026-12-31T18:48:17+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Iranian Foreign Minister Abbas Araqchi said fresh attacks would endanger the wider Middle East and undermine diplomatic efforts.",
+          "related": [
+            {
+              "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:48:17+05:45"
+            },
+            {
+              "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+              "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQaU9LTlZxU2dmdEZLRnZBTWJ2RlgwZ1R4YllhUzV5NjRVN0tiTVZucGc5NXhtNVpkRjhOay1TOGt2S0d2MmVrdnR4ZHBtU3Iwa1F4MFN4TGY0dEdVWVdSV0I0Snh6UWxFR3c0Z1c3QzQ2R3BuYVMyWjYwN05BQlRjaE1DWE93SzQwUE42NnFFWE41ZlFtNzhUTTR3X3lJbkN6ZGx5NG9zUm4?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:48:17+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-30.txt",
+          "text_chars": 4233,
+          "text_excerpt": "Iran warns it is ready for return to war as Trump said to mull resuming strikes\nIranian Foreign Minister Abbas Araqchi said fresh attacks would endanger the wider Middle East and undermine diplomatic efforts.\nDUBAI: Iran warned on Thursday (Dec 31) that it was ready for a return to open warfare after US President Donald Trump met top security officials to discuss next steps in the conflict including a possible resumption of military action.\n\"Do not threaten us. We are ready for war, more ready than any time before,\" said Foreign Minister Abbas Araqchi, 10 months after the war began with US and Israeli strikes on Iran.\nThe year ends with the conflict in a grinding stalemate that has left Iranian ports blockaded, oil tankers hit in the Strait of Hormuz and Saudi Arabian cities under attack from Tehran's Houthi allies in Yemen.\nThe war has also caused a global energy crisis. Oil prices rose 6 per cent on Thursday on the reports that Trump was considering a return to military action.\nTrump has repeatedly warned that he could resume strikes on Iran, and at his Florida club Mar-a-Lago on Wednesday he discussed options with national security officials, two people familiar with the talks said.\nAraqchi, speaking at the site of a girls' school bombed during the US-Israeli strikes with 175 children and teachers killed, and as a crowd chanted \"revenge\", said any new attacks would threaten the wider Middle East. \"The whole region should be careful,\" he said.\nThe conflict has roiled an alr",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-5d7c49c96d41bb4622659173ca84c83b9d58b23acdb99fc593248171a396e636"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-31",
+          "rank": 31,
+          "headline": "What in the World?",
+          "lang": "en",
+          "url": "https://foreignpolicy.com/2026/12/31/news-quiz-us-venezuela-iran-ukraine-russia-elections-midterms/",
+          "outlet": "Foreign Policy",
+          "tier": 2,
+          "published_npt": "2026-12-31T18:45:06+05:45",
+          "latest_update_npt": "2026-12-31T18:45:06+05:45",
+          "velocity_score": 2,
+          "outlet_count": 1,
+          "corroborating_outlets": [
+            "Foreign Policy"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Test yourself on the top headlines of 2026.",
+          "related": [],
+          "text_file": "facts/articles/wor-int-31.txt",
+          "text_chars": 5165,
+          "text_excerpt": "What in the World?\nTest yourself on the top headlines of 2026.\nDid you keep up with the news throughout this eventful year? Find out with an expanded edition of our international news quiz!\nHave feedback? Email [email protected] to let me know your thoughts.\nDid you keep up with the news throughout this eventful year? Find out with an expanded edition of our international news quiz!\n1. The United States on Jan. 3 abducted Venezuelan President Nicolás Maduro and one other individual. Who was captured alongside Maduro?\n2. In early January, which Western leader became the first from their country to visit China since 2017?\n3. The United Nations Human Rights Council held an emergency meeting on Jan. 23 to discuss the “alarming violence” of which event?\n4. African Union foreign ministers convened in Ethiopia in early February for a two-day summit. What was the focus of the gathering?\n5. Barbados held a general election on Feb. 11 that saw Prime Minister Mia Mottley win a third term. There was an unusual result in the vote for the lower house of Parliament. What happened?\nMottley’s party bucked a regional anti-incumbency trend by campaigning on affordability, social justice, and Barbados’s role in the world, FP’s Catherine Osborn reported in that week’s Latin America Brief.\n6. Feb. 24 marked the four-year anniversary of Russia’s full-scale invasion of Ukraine. To date, roughly how much Ukrainian territory has Russia captured? (This figure has remained relatively unchanged from Febr",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-0b4440aadb0807a43048739e5d1816194ef83b1c9abc229b9f3f0ccd1a6023d4"
+          ],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-32",
+          "rank": 32,
+          "headline": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/east-asia/xi-says-china-attains-major-economic-goals-6744661",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2026-12-31T16:23:00+05:45",
+          "latest_update_npt": "2026-12-31T18:40:03+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "China's booming exports have helped sustain economic growth despite weak domestic consumption and a prolonged property market downturn.",
+          "related": [
+            {
+              "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUWZtNlV1eHgtcUhneGxSdzRmNnRnRkNGdHZKUjMwUGUzU2lKMHFWLXMwdFRvZWN3cEpsMm5nREhyVklGcmd2dHFYcGhBSWFBenktMGNxQnlWV213M1M3YkY1SzJ1bVNCMmNiUE11TG1pOTBka3NyN0xMVUp2SFF5U3paR08xcXl6STBYdnhpamJ4ZzZSeThDZHZueWNUVUlCazVtOHZmaDEzaVZNUjM5UTJRZGJfanRhOUlZMw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:40:03+05:45"
+            },
+            {
+              "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUWZtNlV1eHgtcUhneGxSdzRmNnRnRkNGdHZKUjMwUGUzU2lKMHFWLXMwdFRvZWN3cEpsMm5nREhyVklGcmd2dHFYcGhBSWFBenktMGNxQnlWV213M1M3YkY1SzJ1bVNCMmNiUE11TG1pOTBka3NyN0xMVUp2SFF5U3paR08xcXl6STBYdnhpamJ4ZzZSeThDZHZueWNUVUlCazVtOHZmaDEzaVZNUjM5UTJRZGJfanRhOUlZMw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:40:03+05:45"
+            },
+            {
+              "title": "Xi says China attains year's major economic goals, expects growth of about 4.6%",
+              "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUWZtNlV1eHgtcUhneGxSdzRmNnRnRkNGdHZKUjMwUGUzU2lKMHFWLXMwdFRvZWN3cEpsMm5nREhyVklGcmd2dHFYcGhBSWFBenktMGNxQnlWV213M1M3YkY1SzJ1bVNCMmNiUE11TG1pOTBka3NyN0xMVUp2SFF5U3paR08xcXl6STBYdnhpamJ4ZzZSeThDZHZueWNUVUlCazVtOHZmaDEzaVZNUjM5UTJRZGJfanRhOUlZMw?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:40:03+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-32.txt",
+          "text_chars": 2173,
+          "text_excerpt": "Xi says China attains year's major economic goals, expects growth of about 4.6%\nChina's booming exports have helped sustain economic growth despite weak domestic consumption and a prolonged property market downturn.\nBEIJING: China has met its main economic and social development goals in 2026, with growth expected at around 4.6 per cent, President Xi Jinping said on Thursday (Dec 31), indicating that the economy had achieved its official growth target despite slowing momentum towards the end of the year.\n\"China's economy has forged ahead despite headwinds and choppy waters, demonstrating remarkable vitality and resilience, with gross domestic product projected to reach approximately 148 trillion yuan (US$22.2 trillion),\" Xi said in a televised message.\nAnnual economic growth is expected to be around 4.6 per cent, state media Xinhua quoted Xi as saying during a New Year's tea party earlier, in a sign that China's 2026 GDP growth will fall within a target range of 4.5 to 5 per cent set in March.\nA stronger-than-expected expansion of 4.5 per cent in third-quarter GDP had put the economy within reach of the annual target, but momentum sputtered in October and November as domestic consumption stayed sluggish and a property market downturn persisted.\nBooming exports, fuelled by a global AI infrastructure investment race, have underpinned the manufacturing powerhouse's overall growth this year.\nBut uncertainty over the AI market and mounting trade tensions with the European Union an",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-9e9ffe8e2f4bb978646343c100af707b8352a6c6ecd07563a1fe3881a529bb42"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-33",
+          "rank": 33,
+          "headline": "Man shoots dead girl, 9, in Hungary, shocking nation",
+          "lang": "en",
+          "url": "https://www.scmp.com/news/world/europe/article/3379980/man-shoots-dead-girl-9-hungary-shocking-nation",
+          "outlet": "South China Morning Post",
+          "tier": 3,
+          "published_npt": "2026-12-31T18:19:45+05:45",
+          "latest_update_npt": "2026-12-31T18:19:45+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "South China Morning Post"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "A man suspected of posting racist threats on social media shot dead a nine-year-old Roma girl in a village in western Hungary, Prime Minister Peter Magyar said on Thursday, describing the attack as “incomprehensible” and a tragedy for all Hungarians. Hungary’s largest ‌ethnic minority, the Roma have long suffered poverty and discrimination, with a court jailing four neo-Nazis for killing Roma families in a spree of racist violence in 2008 and 2009 that shocked the country at the time. Police...",
+          "related": [
+            {
+              "title": "Man shoots dead 9-year-old Roma girl in Hungary, shocking nation",
+              "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTVVwTXRMNGxTV0U5dGVxbHpaN1lRNEcxTkUxWF9yeEdQdUI5MkR3WG9ub1g0S0lwOUZXYjlrUmhLQXJVdkw1d2pwM3VBSWdRa2NWM1ZTMG1lMUdZbGhzVnlRcmk3cE40eElvMDRkemtacTE1UnFZS2FORnVEZmtIN3RKZk5nUXpWNkxtUTNmY0ZEMDBPNXBIWDhvaDI?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:47:26+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-33.txt",
+          "text_chars": 928,
+          "text_excerpt": "Man shoots dead girl, 9, in Hungary, shocking nation\nThe girl was lying between her parents on the bed watching television when the man walked in and shot at them\nA man suspected of posting racist threats on social media shot dead a nine-year-old Roma girl in a village in western Hungary, Prime Minister Peter Magyar said on Thursday, describing the attack as “incomprehensible” and a tragedy for all Hungarians.\nHungary’s largest ‌ethnic minority, the Roma have long suffered poverty and discrimination, with a court jailing four neo-Nazis for killing Roma families in a spree of racist violence in 2008 and 2009 that shocked the country at the time.\nPolice said a 56-year-old man carrying an illegal weapon walked into a neighbour’s home on Wednesday evening in the village of Zalaszentbalazs, where he shot and killed the girl. The man was detained at the scene. Police were due to hold a press conference later on Thursday.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-7c8faf1334f861a9976c8f46c244112f456d11f4df6dd57bff110c7368ec834a"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-34",
+          "rank": 34,
+          "headline": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-31T18:18:17+05:45",
+          "latest_update_npt": "2026-12-31T18:18:17+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "BBC News Middle East",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
+          "related": [
+            {
+              "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+              "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Middle East",
+              "tier": 3,
+              "published_npt": "2026-12-31T18:18:17+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-34.txt",
+          "text_chars": 3907,
+          "text_excerpt": "- Published\nIran is ready for any new attacks, Foreign Minister Abbas Araghchi has said, after US media reported that President Donald Trump was considering a fresh round of strikes.\nAccording to the New York Times and Axios, Trump met top advisers on Wednesday to discuss whether to resume major combat operations against Iran, amid frustration over the lack of progress on talks to end the war and escalating Iranian attacks on shipping in and around the Strait of Hormuz.\n\"We have heard that there could be another round of strikes,\" Araghchi told a news conference. \"Our powerful armed forces are locked and loaded to confront any new aggression.\"\nOil prices also jumped more than 6% on the reports.\nGlobal benchmark Brent crude rose to $89.46 a barrel on Thursday morning, while US-traded West Texas Intermediate hit $81.12 a barrel.\nThe price of Brent crude reached as high as about $120 a barrel after the US and Israel launched a joint attack on Iran in February, killing Supreme Leader Ayatollah Ali Khamenei. The ensuing war quickly spread across the Middle East, killing thousands of people, and disrupted oil and gas exports from the Gulf via the Strait of Hormuz.\nThe US and Iran reached a preliminary agreement to end the war and reopen the strait in June, but it collapsed within weeks after Iran resumed its missile and drone attacks on commercial vessels and the US reinstated its naval blockade of Iranian ports.\nTrump has reportedly come close to ordering a resumption of major str",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-ebe0409162de041636dd2f1e4910eb340be4d7a5b922ee4baace4114a82ff6ec"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-35",
+          "rank": 35,
+          "headline": "Cuba: Some flights to Havana resume after US military strikes",
+          "lang": "en",
+          "url": "http://www.africanews.com/2026/12/31/cuba-some-flights-to-havana-resume-after-us-military-strikes/",
+          "outlet": "Africanews",
+          "tier": 3,
+          "published_npt": "2026-12-31T18:05:43+05:45",
+          "latest_update_npt": "2026-12-31T18:05:43+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Africanews",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "A handful of cargo and charter flights arrived on Wednesday, a day after the US Federal Aviation Administration lifted flight restrictions.",
+          "related": [
+            {
+              "title": "Some cargo, charter flights return to Havana after US military strikes",
+              "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQV3RLNGd2cmJVYjVVSTVqemxDWjVNSV94Y1lLY296Q1E0OGxWelZVTFdWN3JFdkwwTkhCb3owOFFVR3Q3UkFFTG9pSU1EZlNNWUdHRHVJbjBYajNfTFJjcnc4RFdHUW02SkdUeUVSRVZPbVhIR1d3VlFHNHBiQlJwVTRYU0pKZHVvUEVCUWU1MmoxcFpKcjdkdHV1T1djNTg5UURMMm5LQURNMzZoVUZ5dTRTaXk0N0ZubnJQVkFNazlKRnAxT3ExeU0xWmlSUmtLZEswTURR?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T05:42:08+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-35.txt",
+          "text_chars": 1983,
+          "text_excerpt": "Flights to Cuba are slowly resuming after United States airstrikes in the capital, Havana, prompted the closure of its airspace on Monday.\nThe US Federal Aviation Administration barred American airlines from the island’s skies, while the European authority advised carriers it regulates to avoid it.\nA handful of cargo and charter flights arrived on Wednesday, a day after the FAA lifted flight restrictions.\nThis included Panamanian carrier, Copa Airlines, which landed at Havana's Jose Marti International Airport.\nPassengers on the flight said they were delighted to be back home.\n\"I have finally arrived, and it feels great. Cuba is a free and sovereign country and should not be subjected to a blockade,” said passenger Fedora Lagos.\n“The United States should end all the unjust treatment it has imposed upon Cuba,\" she added.\n\"I am so glad to be back. I was scheduled to travel today, so my plans weren't affected,” said passenger Martin Gonzalez.\nHe said some people on the same flight had been stranded in Panama for two days.\n“Being able to return now, especially given all the current uncertainty, and reuniting with loved ones again is truly wonderful,\" he said.\nFAA restrictions over the eastern part of the island, which includes a US military base at Guantanamo Bay, remain in place until Friday.\nThe European Union Aviation Safety Agency’s non-binding advisory on entering Cuban airspace remains in place until 4 January.\nCuba's airspace is regularly used by US pilots flying to Caribb",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-7fa999fff732983a81034dff1d860c58bfcc77f6b7232b968a232225036eab54"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-36",
+          "rank": 36,
+          "headline": "Al Jazeera cameraman killed in a drone strike, and other Mideast news",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNT3k3di14TkdvNXlzVF9WSThTMVA4eE81V0lGLVhqNkVLVGRCajFkaEdYRkhJb1QxZ1RJNEFROE5JZExTZ2VWVGFDSVlXbE1nU2tsZEd5VWd3Z05rRzlQZ1RpMGtjWVJEUDh6NnNiLWtQQVdRajlRQi1ucml2TW8wYm1tTDFrc241UmNueEloNjVBVjZHejlvZHlDYnIydzM1T3Zn?oc=5",
+          "outlet": "AP News",
+          "tier": 3,
+          "published_npt": "2026-12-31T18:04:00+05:45",
+          "latest_update_npt": "2026-12-31T18:04:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AP News",
+            "U.S. News & World Report"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Al Jazeera cameraman killed in a drone strike, and other Mideast news AP News",
+          "related": [
+            {
+              "title": "Al Jazeera Cameraman Killed in a Drone Strike, and Other Mideast News",
+              "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOc3NFWXJlY2hVU09VZkZ4RDhpNDlEa2pXMjVUZ3VCcXFmbDBYbmQyQTl3RHFpMURkYTJXbjc1UzlaRENwenVtUjJRZGpuenNWdGgwSmJLVkpQYkFLRDY2MXp3QlVUeVprekJ3UER4bVU0WHBub0dCcGtYV0hITVJxQU9leGh1WEJSM2p2T2lUcWdub3psNlhoQmdNM2s5dEJDcF9paHZZOHFvejNESnY4YTNkZEZBTDViYVNhYk84M2I0WWpYVTZKMmsta0xlUQ?oc=5",
+              "outlet": "U.S. News & World Report",
+              "tier": 3,
+              "published_npt": "2026-12-31T16:23:00+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Al Jazeera cameraman killed in a drone strike, and other Mideast news AP News",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-37",
+          "rank": 37,
+          "headline": "Somalia: Trump Signs Order Banning Money Transfers to Somalia From the U.S.",
+          "lang": "en",
+          "url": "https://allafrica.com/stories/202612310396.html",
+          "outlet": "AllAfrica",
+          "tier": 3,
+          "published_npt": "2026-12-31T17:57:48+05:45",
+          "latest_update_npt": "2026-12-31T17:57:48+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Africanews",
+            "AllAfrica"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "[Shabelle] Washington -- President Donald Trump signed an executive order Wednesday prohibiting money transfers to Somalia from or through the United States, escalating his repeated attacks on Somalis and the African nation.",
+          "related": [
+            {
+              "title": "Trump signs order banning money transfers to Somalia from or through the US",
+              "url": "http://www.africanews.com/2026/12/31/somalia-raises-concern-over-trumps-move-to-ban-us-money-transfers/",
+              "outlet": "Africanews",
+              "tier": 3,
+              "published_npt": "2026-12-31T17:44:09+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-37.txt",
+          "text_chars": 1402,
+          "text_excerpt": "Washington — President Donald Trump signed an executive order Wednesday prohibiting money transfers to Somalia from or through the United States, escalating his repeated attacks on Somalis and the African nation.\nIn a document accompanying the order, the White House said the action was needed \"to protect the United States' national security and foreign policy\" by ensuring that \"money originating from the United States does not enter the hands of al-Shabaab terrorists.\"\n\"This risk has become especially heightened due to previous administrations' admittance of thousands of Somali aliens into the United States, who send large sums back to Somalia through financial networks that are highly exposed to the risk of leakage to terrorists,\" the document said.\nThe transfer ban, which would affect Somalis who send money back to family members in Somalia, does not apply to official business of the U.S. government nor certain humanitarian and commercial activities.\nIn the order, Trump wrote that Somali immigrants in the U.S. have \"used proceeds from welfare fraud schemes to send cash on commercial flights departing from United States airports to Somalia.\"\nTrump previewed the order in a Truth Social post Sunday.\nThe president has repeatedly claimed that the Somali population in the U.S. is involved in widespread fraud, which developed into an anti-fraud campaign led by Vice President JD Vance.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-19b49c97ebadf8f78b79adbc1788cbc5d44511a17a1732a1ac81e12eb85146c3"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-38",
+          "rank": 38,
+          "headline": "The Biggest Challenges Trump Faces in His Third Year",
+          "lang": "en",
+          "url": "https://foreignpolicy.com/2026/12/31/trump-biggest-challenges-2027-ukraine-china-iran-energy-trade-congress/",
+          "outlet": "Foreign Policy",
+          "tier": 2,
+          "published_npt": "2026-12-31T17:45:56+05:45",
+          "latest_update_npt": "2026-12-31T17:45:56+05:45",
+          "velocity_score": 2,
+          "outlet_count": 1,
+          "corroborating_outlets": [
+            "Foreign Policy"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The Democratic Party’s control of Congress means more trouble for Trump.",
+          "related": [],
+          "text_file": "facts/articles/wor-int-38.txt",
+          "text_chars": 13778,
+          "text_excerpt": "U.S. President Donald Trump faces a tough year ahead.\nAbroad, the White House must somehow find a way out of multiple crises, including a stalemate in the Iran war, stalled negotiations with Russia over Ukraine, and continuing competition with China, most prominently over technology.\nU.S. President Donald Trump faces a tough year ahead.\nAbroad, the White House must somehow find a way out of multiple crises, including a stalemate in the Iran war, stalled negotiations with Russia over Ukraine, and continuing competition with China, most prominently over technology.\nAt home, a Democratic Congress means greater scrutiny of the administration, including the possible impeachment of U.S. Defense Secretary Pete Hegseth and investigations into alleged conflicts of interest within the Trump administration. Democrats will also seek to roll back some of Trump’s tariff measures.\nTrump’s pugnacious governing style suggests that he will continue his unyielding approach to most if not all of these issues. But with the cards increasingly against him, it’s unclear how much the administration can hope to gain.\nHere are some of the biggest challenges that he faces heading into the third year of his second term.\nJUMP TO TOPIC\nRussia-Ukraine\nThe Trump administration’s efforts to end Russia’s war on Ukraine appear to be set in a time loop, with little chance of the United States brokering an end to the conflict in the next year.\nTrump’s peace envoys, Jared Kushner and Steve Witkoff, claim that Russ",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-9e5207c1f6b12ccf464676e7c2f215e3202bda6100fc90c5ba951713e8e13914"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-39",
+          "rank": 39,
+          "headline": "Gaza farmers slowly return to damaged fields",
+          "lang": "en",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1169094",
+          "outlet": "UN News",
+          "tier": 2,
+          "published_npt": "2026-12-31T17:45:00+05:45",
+          "latest_update_npt": "2026-12-31T17:45:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 1,
+          "corroborating_outlets": [
+            "UN News"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Farmers in the Gaza Strip are gradually bringing small areas of damaged cropland back to production despite extensive destruction of agricultural infrastructure during the Israel-Hamas war and continued restrictions on access to their land.",
+          "related": [],
+          "text_file": "facts/articles/wor-int-39.txt",
+          "text_chars": 209,
+          "text_excerpt": "A required part of this site couldn’t load. This may be due to a browser\nextension, network issues, or browser settings. Please check your\nconnection, disable any ad blockers, or try using a different browser.",
+          "extraction_via": "trafilatura",
+          "img_ids": [],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-40",
+          "rank": 40,
+          "headline": "General Assembly adopts trimmed $3.39 billion budget for 2027",
+          "lang": "en",
+          "url": "https://news.un.org/feed/view/en/story/2026/12/1169093",
+          "outlet": "UN News",
+          "tier": 2,
+          "published_npt": "2026-12-31T17:45:00+05:45",
+          "latest_update_npt": "2026-12-31T17:45:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 1,
+          "corroborating_outlets": [
+            "UN News"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Amid continued reform efforts and financial constraints, the UN General Assembly adopted late Wednesday night a trimmed $3.39 billion budget for 2027 after its budget committee reached consensus following many late nights and “gruelling negotiations”.",
+          "related": [],
+          "text_file": "facts/articles/wor-int-40.txt",
+          "text_chars": 209,
+          "text_excerpt": "A required part of this site couldn’t load. This may be due to a browser\nextension, network issues, or browser settings. Please check your\nconnection, disable any ad blockers, or try using a different browser.",
+          "extraction_via": "trafilatura",
+          "img_ids": [],
+          "news_value": 3,
+          "doc_ids": []
+        }
+      ],
+      "broll_clips": [
+        {
+          "clip_id": "clip-11edf01c0bcf771f30e14be0f1c23313ecb06de5c3703150cb3310503a31ddc0",
+          "source_url": "https://www.tiktok.com/@bbcnews/video/7725333514308029718",
+          "video_title": "US President Donald Trump has signed legislation to ban Chinese cars ...",
+          "matched_story_id": "wor-int-3",
+          "match": "name_match"
+        },
+        {
+          "clip_id": "clip-e29a9a2ad0b51b751dd1352f51afd0e6a83ce780339cdb134c2f7bff365438f4",
+          "source_url": "https://www.tiktok.com/@apnews/video/7725118518026358030",
+          "video_title": "Alina Fernandez, the daughter of the late Cuban leader Fidel Castro, ...",
+          "matched_story_id": "wor-int-7",
+          "match": "name_match"
+        }
+      ],
+      "social_posts": []
+    }
+  ]
+}
