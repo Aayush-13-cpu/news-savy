@@ -82,7 +82,7 @@ class Generate(unittest.TestCase):
 
 
 class Correct(unittest.TestCase):
-    STORY = {"url": "u", "strap": "Fire in Havana port", "headline": "Fire", "clips": [{"url": "a"}, {"url": "b"}], "photo": {"url": "p"}, "beats": [{"text": "A fire burns in Havana.", "red": ["fire"], "props": [{"on": "burns"}]}]}
+    STORY = {"url": "u", "strap": "Fire in Havana port", "headline": "Fire", "clips": [{"url": "a"}, {"url": "b"}], "photo": {"url": "p"}, "countries": ["CU"], "beats": [{"text": "A fire burns in Havana.", "focus": "Havana", "red": ["fire"], "props": [{"on": "burns"}]}]}
 
     def refused(self, **new):
         old = {"stories": [self.STORY | {"url": str(i)} for i in range(5)]}
@@ -91,8 +91,8 @@ class Correct(unittest.TestCase):
         return generate.refused(old, {"stories": stories}, "The fire in Havana killed 3 people.")
 
     def test_a_correction_may_take_out_and_reword_but_not_invent(self):
-        self.assertEqual(self.refused(clips=[{"url": "b"}], photo=None, strap="Havana port burns", beats=[{"text": "The fire killed 3 in Havana and still burns.", "red": ["fire"], "props": [{"on": "burns"}]}]), [])
-        for wrong in ({"clips": [{"url": "new"}]}, {"photo": {"url": "new"}}, {"headline": "x"}, {"strap": "Fire kills 900 in Havana"}, {"beats": [{"text": "It is over.", "red": ["fire"], "props": []}]}):
+        self.assertEqual(self.refused(clips=[{"url": "b"}], photo=None, strap="Havana port burns", beats=[{"text": "The fire killed 3 in Havana and still burns.", "focus": "Cuba", "red": ["fire"], "props": [{"on": "burns"}]}]), [])
+        for wrong in ({"clips": [{"url": "new"}]}, {"photo": {"url": "new"}}, {"headline": "x"}, {"strap": "Fire kills 900 in Havana"}, {"countries": ["Cuba"]}, {"beats": [self.STORY["beats"][0] | {"focus": "Al Dalea"}]}, {"beats": [{"text": "It is over.", "focus": "Havana", "red": ["fire"], "props": []}]}):
             self.assertTrue(self.refused(**wrong), wrong)
 
     def test_two_rounds_at_most_and_none_after_a_yes(self):

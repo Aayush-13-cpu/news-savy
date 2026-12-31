@@ -289,6 +289,7 @@ This folder has the script of the reel, story.json, and the articles behind it, 
 Correct story.json where the editor is right. The editor can be wrong: check each point against sources.txt, and leave alone what is right.
 - You may rewrite "strap" (the headline on screen, 3 to 6 words) and the "text" of beats, with facts from sources.txt only and about as many words as now. Words of violence such as attack or strike only for real violence.
 - Each word in "red" and in "on" has to stand in the text of its beat, spelled the same way.
+- When the map shows the wrong place, correct "countries" (two-letter codes, the country of the event first) and the "focus" and "place" of its beats. The map knows countries and larger cities; for a small town write the country.
 - Take out clips that show another event, another place or another channel's studio. Set "photo" to null when it is not a picture of this story.
 - Take out a whole story only when it cannot be saved. At least {least} have to stay, in the same order.
 - Change nothing else, and no other file.{faults}"""
@@ -298,6 +299,7 @@ LEAST = 4
 def refused(old: dict, new: dict, source: str) -> list[str]:
     """What a correction of the reel may not do."""
     sys.path.insert(0, str(ROOT / "shorts"))
+    from pipeline.common import countries, locate
     from pipeline.write import invented
     before, out = {s["url"]: s for s in old["stories"]}, []
     if len(new["stories"]) < LEAST:
@@ -309,8 +311,11 @@ def refused(old: dict, new: dict, source: str) -> list[str]:
             continue
         if any(c not in was["clips"] for c in s["clips"]) or s["photo"] not in (None, was["photo"]):
             out.append(f"{s['strap']}: clips and photos can only be taken out.")
-        if any(s[k] != was[k] for k in s if k not in ("strap", "beats", "clips", "photo")) or len(s["beats"]) != len(was["beats"]):
-            out.append(f"{s['strap']}: only strap, the text of the beats, clips and photo may change.")
+        if any(s[k] != was[k] for k in s if k not in ("strap", "beats", "clips", "photo", "countries")) or len(s["beats"]) != len(was["beats"]):
+            out.append(f"{s['strap']}: only strap, countries, the beats, clips and photo may change.")
+        if not s["countries"] or any(c not in countries() for c in s["countries"]):
+            out.append(f"{s['strap']}: countries needs two-letter codes.")
+        out += [f"The map does not know \"{w}\", write its country or a larger city." for b in s["beats"] for w in [b["focus"], *(p["place"] for p in b["props"] if p.get("place"))] if not locate(w)]
         out += [f"{s['strap']}: {fault}" for said in (s["strap"], *(b["text"] for b in s["beats"])) for fault in invented(said, source + json.dumps(was, ensure_ascii=False))]
         out += [f"{s['strap']}: \"{w}\" is not in its beat." for b in s["beats"] for w in [*b["red"], *(p["on"] for p in b["props"])] if w.lower() not in b["text"].lower()]
     return out
