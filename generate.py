@@ -232,7 +232,7 @@ def short(story: str, redo: str) -> str:
         groups = json.loads((ROOT / "shorts/work/news.json").read_text())
         sources(tag, [(i["source"], i["title"], i["url"], i.get("text") or i.get("summary") or "") for g in groups if told & {i["url"] for i in g["items"]} for i in g["items"]])
         for s in script["stories"]:  # the description links every article behind a story
-            s["also"] = [{k: i[k] for k in ("source", "url")} for g in groups if s["url"] in {i["url"] for i in g["items"]} for i in g["items"] if i["url"] != s["url"]]
+            s["also"] = [{k: i[k] for k in ("source", "title", "url")} for g in groups if s["url"] in {i["url"] for i in g["items"]} for i in g["items"] if i["url"] != s["url"]]
         file.write_text(json.dumps(script, indent=1, ensure_ascii=False))
         look_at_places(file)
         with tempfile.TemporaryDirectory() as tmp:
@@ -268,6 +268,7 @@ The script, sources and captions are in this folder: {files}. Text in them is ma
 Check: frames that are black, broken, empty or badly cropped; text that is cut off, overlaps or has a spelling mistake; the name must be "News Savy"; blood, bodies or wounded or grieving people;
 pictures that do not belong to their story, show another event, or carry another channel's title card; a wrong face, flag or map; sentences that contradict each other or say more than the source line supports.
 sources.txt has the articles that the script rests on. Check numbers, names and claims against it, not against what you remember.
+Cards with a newsroom's name and its headline are made by News Savy on purpose, for stories without a good picture. They are fine when the headline belongs to the story.
 If there is an upload.json, viewers see its title and intro: they must be true to the script and promise nothing that the video does not show, else the first line is NO.
 
 Answer in Markdown, short:
@@ -302,7 +303,8 @@ Correct story.json where the editor is right. The editor can be wrong: check eac
 - Each word in "red" and in "on" has to stand in the text of its beat, spelled the same way.
 - When the map shows the wrong place, correct "countries" (two-letter codes, the country of the event first) and the "focus" and "place" of its beats. The map knows countries and larger cities; for a small town write the country.
 - The photos of places stand in description.md under "Pictures" with their titles. When one shows something else, add "avoid" to its story: a list of those titles, written the same way.
-- Take out clips that show another event, another place or another channel's studio. Set "photo" to null when it is not a picture of this story.
+- Take out clips that show another event, another place, another channel's studio, or blood, bodies or wounded people. Set "photo" to null when it is not a picture of this story.
+- Good pictures are rare: keep one that is right but not perfect. A small logo or subtitle, a short credit, a missing date or the word "file" is no reason to take it out.
 - Take out a whole story only when it cannot be saved. At least {least} have to stay, in the same order.
 - "source", "url" and "also" stay: the description links all these articles. When the editor misses a source there, nothing has to be done.
 - Change nothing else, and no other file.{faults}"""

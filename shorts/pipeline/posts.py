@@ -28,7 +28,7 @@ def picture(story: dict, made: dict, dest: Path) -> dict | None:
     cards = [c for b in made["beats"] for c in b["cards"] if c["kind"] == "news"]
     for c in sorted(cards, key=lambda c: not c.get("frames")):
         src = c["src"] + "/still.jpg" if c.get("frames") else c["src"]
-        if (ROOT / src.lstrip("/")).is_file() and "/flags/" not in src:
+        if (ROOT / src.lstrip("/")).is_file() and "/flags/" not in src and "/reports/" not in src:
             return {"src": src, "credit": c["credit"], "by": c["by"], "event": bool(c.get("frames"))}
     return None
 

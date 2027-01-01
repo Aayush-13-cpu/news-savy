@@ -15,7 +15,7 @@ from PIL import Image
 from . import audio
 from .clips import clips
 from .common import CACHE, CHANNEL, FLAG, WORK, countries, fetch, locate, plain
-from .media import chosen, newsroom, photos, wanted
+from .media import chosen, newsroom, photos, reports, wanted
 from .people import portrait
 
 EARTH = "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x10800.jpg"
@@ -147,7 +147,9 @@ def build(script: dict) -> dict:
             pictures = footage + press + chosen([p for p in s["places"] if p["title"] not in s.get("avoid", [])], WORK / "photos", n, most)
         else:  # written without ChatGPT: nobody looked at them
             pictures = footage + photos([q for q in wanted(s) if q not in s.get("avoid", [])], isos, WORK / "photos", n, script["used"], most)
-        credits += [f"{p['title']}: {p['full_credit']} {p['page']}" for p in pictures]
+        if not footage:  # one still for a whole story is dull, and a flag says nothing
+            pictures += reports(s, WORK / "reports", n, max(0, len(s["beats"]) - len(pictures)))
+        credits += [f"{p['title']}: {p['full_credit']} {p['page']}" for p in pictures if "/reports/" not in p["src"]]  # those stand under Sources
         for i, b in enumerate(s["beats"]):
             red = [*b.get("red", []), *(w for iso in isos for w in [countries()[iso]["name"]])]
             beats.append(b | say(b["text"], red))
@@ -156,7 +158,8 @@ def build(script: dict) -> dict:
         if not pictures:  # never a card with only words
             pictures = [{"title": countries()[isos[0]]["name"], "credit": "", "src": f"/work/flags/{isos[0]}.png"}]
         if len(teaser) < 3:
-            teaser.append({k: pictures[0].get(k, 0) for k in ("src", "frames")} | {"first": 0, "name": countries()[isos[0]]["name"], "at": round(INTRO + 0.25 + 0.5 * len(teaser), 2)})
+            first = pictures[0] if "/reports/" not in pictures[0]["src"] else {"src": f"/work/flags/{isos[0]}.png"}  # a small tile, too small to read
+            teaser.append({k: first.get(k, 0) for k in ("src", "frames")} | {"first": 0, "name": countries()[isos[0]]["name"], "at": round(INTRO + 0.25 + 0.5 * len(teaser), 2)})
             sounds.append((teaser[-1]["at"], "pop"))
         played: dict[str, int] = {}
         told = " ".join([s["headline"], *(b["text"] for b in s["beats"]), *(countries()[iso]["name"] for iso in isos)])
@@ -211,7 +214,7 @@ def build(script: dict) -> dict:
             if pic.get("frames"):  # a clip that comes back goes on where it stopped
                 card |= {"frames": pic["frames"], "first": played.get(pic["src"], 0)}
                 played[pic["src"]] = card["first"] + round((stop - card["start"]) * 30)
-            if st := b.get("stat"):
+            if (st := b.get("stat")) and "/reports/" not in pic["src"]:  # it would cover the headline
                 at = max(start + 0.4, when(st.get("on") or f"{st['value']:,}", b["words"], start + 0.4) - 0.15)
                 card["stat"] = {"pre": "", "post": ""} | st | {"at": at, "until": stop}
                 sounds.append((at, "thump"))

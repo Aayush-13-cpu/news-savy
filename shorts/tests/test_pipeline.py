@@ -351,3 +351,12 @@ def test_place_photos_are_used_only_when_somebody_looked(tmp_path, monkeypatch):
         places.main(file)
         got = json.loads(file.read_text())["stories"]
         assert [p["title"] for p in got[0]["places"]] == kept and got[1]["places"] == ["kept"]
+
+
+def test_reports_stand_where_no_picture_is(tmp_path):
+    from PIL import Image
+    story = {"source": "BBC", "headline": "Iran warns it is ready " * 9, "url": "u", "also": [{"source": "CNA", "title": "Iran says so", "url": "v"}, {"source": "Old", "url": "w"}]}
+    cards = media.reports(story, tmp_path, 4, 3)
+    assert [c["page"] for c in cards] == ["u", "v"] and media.reports(story, tmp_path, 4, 0) == []  # without a title there is no card
+    with Image.open(tmp_path / "4_0.jpg") as long:  # the longest headline stays on the card
+        assert long.size == (1296, 724) and min(long.convert("L").crop((40, 690, 1296, 724)).tobytes()) > 200

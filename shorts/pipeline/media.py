@@ -7,9 +7,9 @@ from io import BytesIO
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from .common import CACHE, capital, countries, fetch, http, locate, plain
+from .common import CACHE, CHANNEL, ROOT, capital, countries, fetch, http, locate, plain
 
 # CC BY-SA is left out on purpose: its share-alike rule could reach the whole video.
 OPEN = re.compile(r"^(cc0|pd|public domain|cc[ -]by[ -]\d)", re.I)
@@ -131,6 +131,31 @@ def newsroom(photo: dict | None, title: str, dest: Path) -> list[dict]:
         print(f"press photo failed: {e}")
         return []
     return [{"src": f"/work/photos/{dest.name}", "title": title, "credit": f"PHOTO {photo['source'].upper()}", "full_credit": photo["source"], "page": photo["page"]}]
+
+
+def reports(s: dict, folder: Path, story: int, most: int) -> list[dict]:
+    """The reports behind a story as cards: the newsroom and its own headline. Always true, so they stand where no good picture is."""
+    folder.mkdir(parents=True, exist_ok=True)
+    font = lambda name, size: ImageFont.truetype(str(ROOT / "assets/fonts" / name), size)
+    out = []
+    for a in [a for a in [{"source": s["source"], "title": s["headline"]}, *s.get("also", [])] if a.get("title")][:most]:
+        picture = Image.new("RGB", (1296, 724), "#f4f6fb")
+        d = ImageDraw.Draw(picture)
+        d.rectangle((0, 0, 30, 724), fill=CHANNEL["theme"]["accent"])
+        d.text((96, 70), a["source"].upper(), font=font("Inter-Black.ttf", 58), fill=CHANNEL["theme"]["accent"])
+        for size in (88, 76, 64, 54):  # as large as fits above the number in the corner
+            lines, big = [""], font("Inter-Black.ttf", size)
+            for word in a["title"].split():
+                if d.textlength(f"{lines[-1]} {word}", big) > 1100 and lines[-1]:
+                    lines.append("")
+                lines[-1] = f"{lines[-1]} {word}".strip()
+            if len(lines) * size * 1.2 <= 480:
+                break
+        for i, line in enumerate(lines):
+            d.text((96, 168 + i * size * 1.2), line, font=big, fill=CHANNEL["theme"]["navy"])
+        picture.save(folder / f"{story}_{len(out)}.jpg", quality=95)
+        out.append({"src": f"/work/reports/{story}_{len(out)}.jpg", "title": f"Report by {a['source']}", "credit": "", "full_credit": "headline", "page": a.get("url") or s["url"]})
+    return out
 
 
 def chosen(places: list[dict], folder: Path, story: int, most: int) -> list[dict]:
