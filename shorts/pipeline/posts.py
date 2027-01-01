@@ -13,7 +13,7 @@ import requests
 from .common import CHANNEL, ROOT, WORK, countries
 from .media import open_photo
 
-POSTS = 5
+POSTS, LEAST = 5, 4  # a package needs at least four
 
 
 def picture(story: dict, made: dict, dest: Path) -> dict | None:
@@ -30,6 +30,8 @@ def picture(story: dict, made: dict, dest: Path) -> dict | None:
         src = c["src"] + "/still.jpg" if c.get("frames") else c["src"]
         if (ROOT / src.lstrip("/")).is_file() and "/flags/" not in src and "/reports/" not in src:
             return {"src": src, "credit": c["credit"], "by": c["by"], "event": bool(c.get("frames"))}
+    if card := next((c for c in cards if "/reports/" in c["src"]), None):
+        return {"src": card["src"], "credit": story["source"], "by": "", "event": False, "report": True}
     return None
 
 
@@ -43,7 +45,9 @@ def posts(plan: dict, script: dict) -> list[dict]:
         title = re.sub(r"\s+([:;,.?!])", r"\1", s.get("strap") or s["headline"])
         out.append(found | {"n": n, "title": title, "tags": [countries()[i]["name"] for i in s["countries"][:2]],
                             "caption": "\n\n".join([title, " ".join(b["text"] for b in s["beats"]), f"Source: {s['source']} {s['url']}"])})
-    chosen = sorted(sorted(out, key=lambda p: (not p["event"], p["n"]))[:POSTS], key=lambda p: p["n"])
+    real = sorted((p for p in out if not p.get("report")), key=lambda p: (not p["event"], p["n"]))[:POSTS]
+    cards = [p for p in out if p.get("report")][:max(0, LEAST - len(real))]  # a headline only when there are too few pictures
+    chosen = sorted(real + cards, key=lambda p: p["n"])
     return [p | {"file": f"post-{i}.jpg"} for i, p in enumerate(chosen, 1)]
 
 

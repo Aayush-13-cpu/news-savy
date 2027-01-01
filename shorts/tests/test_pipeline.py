@@ -235,8 +235,11 @@ def test_five_posts_and_pictures_of_the_event_first(tmp_path, monkeypatch):
     def day(kinds):
         story = {"headline": "Russia : a breach", "strap": "", "source": "BBC", "url": "https://bbc.com/x", "countries": ["RU"], "beats": [{"text": "Russia admits it."}]}
         photo = {"p": {"url": "https://good/1.jpg", "source": "BBC", "page": "https://bbc.com/x"}, "gone": {"url": "https://bad", "source": "BBC", "page": ""}}
-        return posts.posts({"stories": [{"beats": [{"cards": [file, clip] if k != "file" else [file]}]} for k in kinds]}, {"stories": [story | {"photo": photo.get(k)} for k in kinds]})
+        cards = {"file": [file], "none": [{"kind": "news", "src": "/work/reports/0_0.jpg", "credit": "", "by": ""}]}
+        return posts.posts({"stories": [{"beats": [{"cards": cards.get(k, [file, clip])}]} for k in kinds]}, {"stories": [story | {"photo": photo.get(k)} for k in kinds]})
     assert [p["n"] for p in day(["file", "p", "clip", "file", "p", "clip", "p"])] == [1, 2, 4, 5, 6]  # five, and no file photos while there are real ones
+    assert [(p["n"], p.get("report")) for p in day(["none", "p", "none", "none", "none"])] == [(0, True), (1, None), (2, True), (3, True)]  # headlines only up to the four that a package needs
+    assert [p["n"] for p in day(["none", "p", "p", "p", "p"])] == [1, 2, 3, 4]
     first, second, third = day(["p", "gone", "file"])
     assert first["src"] == "/work/posts/0.jpg" and second["src"] == "/work/clips/0_0/still.jpg" and third["credit"] == "FILE 2020"  # each falls back to the next best
     assert first["title"] == "Russia: a breach" and first["file"] == "post-1.jpg" and "https://bbc.com/x" in posts.caption(first) and "#NewsSavy" in posts.caption(first)

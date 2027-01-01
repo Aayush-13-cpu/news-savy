@@ -24,7 +24,7 @@ await Promise.all(['700 1em Inter', '1em Headline', '1em Anton'].map((f) => docu
 window.show = async (i) => {
   const p = posts[i], t = $('title');
   $('photo').src = p.src; await $('photo').decode();
-  t.textContent = p.title; $('credit').textContent = `Photo: ${p.credit}`;
+  t.textContent = p.title; $('credit').textContent = `${p.report ? 'Report' : 'Photo'}: ${p.credit}`;
   let size = 104; // the largest size at which the title fits
   do t.style.fontSize = `${size}px`; while ((t.scrollHeight > t.clientHeight || t.scrollWidth > t.clientWidth) && (size -= 2) > 36);
 };

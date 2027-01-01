@@ -385,7 +385,7 @@ async function overlay(t) {
     const enter = 1 - (1 - step(t, c.start, 0.5)) ** 4, age = t - c.start;
     c.e.style.opacity = k; c.e.style.transform = c.kind === 'claims' || c.lead ? `translateY(${(1 - enter) * 60}px)` : '';
     if (c.frames > 1) { const i = c.e.querySelector('img'), src = frame(c, age); if (i.getAttribute('src') !== src) { i.src = src; loading.push(i.decode()); } }
-    else if (c.kind === 'news') c.e.querySelector('img').style.transform = `scale(${1.06 + 0.018 * age}) translate(${(c.pan ?? 1) * (age * 0.35 - 1)}%,0)`;
+    else if (c.kind === 'news' && !c.src.startsWith('/work/reports/')) c.e.querySelector('img').style.transform = `scale(${1.06 + 0.018 * age}) translate(${(c.pan ?? 1) * (age * 0.35 - 1)}%,0)`;
     if (c.kind === 'face') { const up = back(step(t, c.start, 0.5)); [...c.e.children].forEach((x, i) => (x.style.transform = `translateY(${(1 - (i ? inOut(step(t, c.start + 0.2, 0.3)) : up)) * 110}%)`)); }
     if (c.stat) {
       const s = c.stat, digits = { minimumFractionDigits: s.decimals ?? 0, maximumFractionDigits: s.decimals ?? 0 };
