@@ -44,7 +44,7 @@ COVER = """One of these {n} pictures will stand behind the title of today's worl
 {story}
 
 pick: the number of the best picture, or 0 if none will do. A real photograph of this story, strong and clear on a small phone screen: the event itself, or a whole face with open eyes. The lower third gets covered by the title.
-Never one with a caption, a title or a graphic in it, a blurred one, or one that shows blood, a body, or wounded or grieving people. Another channel's small logo only if no clean picture is good.
+Never one with a caption, a title or a graphic in it, a blurred one, or one that shows blood, a body, or wounded or grieving people. Never one with another channel's logo or watermark, also a small one. A file photo of the very place or person is better than that.
 words: the title on the picture, 2 to 5 words that say what happened, true and exact, with the names and words of the story. No question, no exclamation mark, nothing that the story does not say."""
 
 
@@ -76,7 +76,7 @@ def drop_strangers(shots: dict, written: dict, folder: Path) -> None:
 def cover(sid: str, shots: list[dict], images: list[dict], w: dict, dossier: Path) -> None:
     """The picture and the words of the thumbnail: production/cover.jpg and cover.json. Without them package_youtube.py takes the first photo."""
     folder, found = dossier / "production/shots", []
-    for s in [s for s in shots if s["kind"] == "photo" and not s["credit"].startswith("File")]:
+    for s in sorted((s for s in shots if s["kind"] == "photo"), key=lambda s: s["credit"].startswith("File")):
         found.append((Image.open(folder / s["file"]), s["credit"]))
     for r in [r for r in images if r.get("story_id") == sid and (dossier / "images" / r["filename"]).is_file()][:4]:
         found.append((Image.open(dossier / "images" / r["filename"]), r.get("outlet", "")))

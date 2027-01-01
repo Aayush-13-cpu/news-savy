@@ -69,6 +69,13 @@ class Plan(unittest.TestCase):
 
 
 class Guards(unittest.TestCase):
+    def test_every_article_behind_a_story_is_named(self):
+        facts = {"a": {"outlet": "The Japan Times", "corroborating_outlets": ["Reuters"]}, "b": {"outlet": "BBC News World"}, "c": {"outlet": "Africanews"}}
+        says = {"source_ne": "Reuters, The Japan Times, AFP, BBC News Asia"}
+        self.assertEqual(len(d.unnamed("a", says, facts)), 1)                               # the BBC article; AFP is no article of the dossier
+        self.assertEqual(d.unnamed("a", says | {"also": ["b"]}, facts), [])
+        self.assertTrue(d.unnamed("a", says | {"also": ["b", "zz"]}, facts))
+
     def test_numbers_must_come_from_source(self):
         self.assertEqual(d.unsupported_numbers("१२०० अर्ब र ५ जना", RICH), [])
         self.assertEqual(d.unsupported_numbers("मूल्य ४५०० पुग्यो", RICH), ["4500"])

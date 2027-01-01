@@ -509,16 +509,29 @@ def write(dossier, model_path, limit=None):
     return finish(dossier, plan_data, written, gaps)
 
 
+def unnamed(sid, w, facts):
+    """Outlets on screen whose article belongs to another story that `also` does not name: nobody could check their facts."""
+    first = lambda name: name.removeprefix("The ").split()[0].lower()
+    lost = [i for i in w.get("also", []) if i not in facts or i == sid]
+    if lost:
+        return [f"also: {', '.join(lost)} is not another story of the dossier"]
+    own = {first(o) for o in [facts[sid]["outlet"], *facts[sid].get("corroborating_outlets", []), *(facts[i]["outlet"] for i in w.get("also", []))]}
+    others = {first(s["outlet"]) for s in facts.values()} - own
+    return [f"source_ne names {o.strip()}: put the story_id of its article into also, or leave out the outlet and its facts" for o in w["source_ne"].split(",") if o.strip() and first(o.strip()) in others]
+
+
 def build(dossier):
     """production/written.json (an editor's script) -> the same checks and files as write()."""
     plan_data, script = (json.loads((dossier / "production" / name).read_text(encoding="utf-8")) for name in ("plan.json", "written.json"))
     tasks = {t["story_id"]: t for t in plan_data["tasks"]}
     plan_data["tasks"] = [{**tasks[sid], **script.get("tasks", {}).get(sid, {})} for sid in script["order"]]
+    found = dossier / "facts/breaking_24h_segmented.json"
+    facts = {s["story_id"]: s for b in json.loads(found.read_text(encoding="utf-8"))["buckets"] for s in b["stories"]} if found.is_file() else {}
     faults = []
     for t in plan_data["tasks"]:
         w = script["stories"][t["story_id"]]
         t.update(beats=sum(bool(w.get(k, "").strip()) for k in BEATS), words_per_beat=15)
-        faults += [f"{t['story_id']}: {issue}" for issue in problems(w, t)]
+        faults += [f"{t['story_id']}: {issue}" for issue in problems(w, t) + (unnamed(t["story_id"], w, facts) if t["story_id"] in facts else [])]
     if faults:
         raise SystemExit("written.json needs fixing:\n- " + "\n- ".join(faults))
     return finish(dossier, plan_data, script["stories"], [])

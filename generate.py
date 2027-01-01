@@ -121,7 +121,7 @@ This bulletin was already made, and the last editor looked at the finished video
 Correct everything the editor is right about. The editor can be wrong: check each point against the article texts, and leave alone what is right.
 - Words and headlines: production/written.json. Change only what has to change.
 - In this round you may also change production/shots.json, the pictures under each story in playing order: delete the entries that do not belong to their story, or change their order. Add and alter nothing else in it. production/looks/<file>.jpg shows each of them.
-- "words" in production/cover.json is the title on the thumbnail, 2 to 5 words.
+- "words" in production/cover.json is the title on the thumbnail, 2 to 5 words. When its picture is the problem, add "picture": the name of a file in production/shots without another channel's logo that shows the first story.
 """
 
 
@@ -184,7 +184,8 @@ def dossier_of(tag: str):
         gh("release", "upload", tag, f"{tmp}/dossier.tgz", "--clobber")
         facts = {s["story_id"]: s for b in json.loads((dossier / "facts/breaking_24h_segmented.json").read_text())["buckets"] for s in b["stories"]}
         parts = []
-        for sid in json.loads((dossier / "production/written.json").read_text())["order"]:
+        script = json.loads((dossier / "production/written.json").read_text())
+        for sid in dict.fromkeys(i for told in script["order"] for i in (told, *script["stories"][told].get("also", []))):
             file = dossier / (facts[sid].get("text_file") or "-")
             parts.append((facts[sid]["outlet"], facts[sid]["headline"], facts[sid]["url"], file.read_text() if file.is_file() else facts[sid].get("summary", "")))
         sources(tag, parts)
@@ -225,9 +226,14 @@ def short(story: str, redo: str) -> str:
         for step in ("scrape", "write"):
             subprocess.run([PY, "-m", f"pipeline.{step}"], cwd=ROOT / "shorts", env=os.environ | {"WRITER": "codex", "PYTHONUNBUFFERED": "1"}, check=True, timeout=8 * 3600)  # a wait for ChatGPT's usage limit can be in it
         tag = f"news-{now('%Y-%m-%d-%H%M')}"
-        told = {s["url"] for s in json.loads((ROOT / "shorts/stories/today.json").read_text())["stories"]}
+        file = ROOT / "shorts/stories/today.json"
+        script = json.loads(file.read_text())
+        told = {s["url"] for s in script["stories"]}
         groups = json.loads((ROOT / "shorts/work/news.json").read_text())
         sources(tag, [(i["source"], i["title"], i["url"], i.get("text") or i.get("summary") or "") for g in groups if told & {i["url"] for i in g["items"]} for i in g["items"]])
+        for s in script["stories"]:  # the description links every article behind a story
+            s["also"] = [{k: i[k] for k in ("source", "url")} for g in groups if s["url"] in {i["url"] for i in g["items"]} for i in g["items"] if i["url"] != s["url"]]
+        file.write_text(json.dumps(script, indent=1, ensure_ascii=False))
         with tempfile.TemporaryDirectory() as tmp:
             shutil.copy(ROOT / "shorts/stories/today.json", f"{tmp}/story.json")
             gh("release", "create", tag, f"{tmp}/story.json", "--draft", "--title", f"{tag} (being made)", "--notes", "The script. The video follows.")
@@ -290,6 +296,7 @@ Correct story.json where the editor is right. The editor can be wrong: check eac
 - You may rewrite "strap" (the headline on screen, 3 to 6 words) and the "text" of beats, with facts from sources.txt only and about as many words as now. Words of violence such as attack or strike only for real violence.
 - Each word in "red" and in "on" has to stand in the text of its beat, spelled the same way.
 - When the map shows the wrong place, correct "countries" (two-letter codes, the country of the event first) and the "focus" and "place" of its beats. The map knows countries and larger cities; for a small town write the country.
+- The photos of places stand in description.md under "Pictures" with their titles. When one shows something else, add "avoid" to its story: a list of those titles, written the same way.
 - Take out clips that show another event, another place or another channel's studio. Set "photo" to null when it is not a picture of this story.
 - Take out a whole story only when it cannot be saved. At least {least} have to stay, in the same order.
 - Change nothing else, and no other file.{faults}"""
@@ -306,12 +313,12 @@ def refused(old: dict, new: dict, source: str) -> list[str]:
         out.append(f"At least {LEAST} stories have to stay.")
     for s in new["stories"]:
         was = before.get(s["url"])
-        if not was or s.keys() != was.keys():
-            out.append("A story or a field was added or lost.")
+        if not was or s.keys() - {"avoid"} != was.keys() - {"avoid"}:
+            out.append("A story or a field was added or lost. Only \"avoid\" may be added.")
             continue
         if any(c not in was["clips"] for c in s["clips"]) or s["photo"] not in (None, was["photo"]):
             out.append(f"{s['strap']}: clips and photos can only be taken out.")
-        if any(s[k] != was[k] for k in s if k not in ("strap", "beats", "clips", "photo", "countries")) or len(s["beats"]) != len(was["beats"]):
+        if not isinstance(s.get("avoid", []), list) or any(s[k] != was[k] for k in s if k not in ("avoid", "strap", "beats", "clips", "photo", "countries")) or len(s["beats"]) != len(was["beats"]):
             out.append(f"{s['strap']}: only strap, countries, the beats, clips and photo may change.")
         if not s["countries"] or any(c not in countries() for c in s["countries"]):
             out.append(f"{s['strap']}: countries needs two-letter codes.")
@@ -321,12 +328,25 @@ def refused(old: dict, new: dict, source: str) -> list[str]:
     return out
 
 
+def new_cover(dossier: Path) -> None:
+    """The picture that a correction asked for in cover.json."""
+    note = dossier / "production/cover.json"
+    cover = json.loads(note.read_text()) if note.exists() else {}
+    shot = next((s for row in json.loads((dossier / "production/shots.json").read_text()).values() for s in row if s.get("file") == cover.get("picture")), None) if cover.get("picture") else None
+    if not shot:
+        return
+    at = ["-ss", f"{shot['seconds'] / 2:.2f}"] if shot["kind"] == "clip" else []
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *at, "-i", str(dossier / "production/shots" / shot["file"]), "-frames:v", "1", "-q:v", "2", str(note.with_suffix(".jpg"))], check=True, timeout=120)
+    note.write_text(json.dumps({"words": cover.get("words", ""), "credit": shot["credit"]}, ensure_ascii=False))
+
+
 def revise_long(tag: str, verdict: str) -> None:
     with dossier_of(tag) as dossier:
         file = dossier / "production/shots.json"
         old = json.loads(file.read_text()) if file.exists() else {}
         write_long(dossier, FIX_LONG.format(verdict=verdict))
         if old:
+            new_cover(dossier)
             new = json.loads(file.read_text())
             file.write_text(json.dumps({sid: [s for s in new.get(sid, row) if s in row] or row for sid, row in old.items()}, indent=1, ensure_ascii=False))
     build("long", date=tag.removeprefix("bulletin-"))
@@ -337,7 +357,7 @@ def revise_short(tag: str, verdict: str) -> None:
     old, source = json.loads((folder / "story.json").read_text()), (folder / "sources.txt").read_text()
     with tempfile.TemporaryDirectory() as tmp:
         file = Path(tmp) / "story.json"
-        for name in ("story.json", "sources.txt"):
+        for name in ("story.json", "sources.txt", "description.md"):
             shutil.copy(folder / name, tmp)
         for _ in range(3):
             codex.run(FIX_SHORT.format(verdict=verdict, least=LEAST, faults=faults), Path(tmp), write=True, effort="high", minutes=20)

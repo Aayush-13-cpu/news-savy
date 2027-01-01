@@ -20,6 +20,7 @@ Order by impact on the world: how many people a story affects, how serious and l
 ## 2. Facts and balance
 
 - Use only facts in the story's own sources. Never invent numbers, names, quotes, causes or consequences. Drop a story that cannot be written truthfully and log it with `audit_logger.py`.
+- Facts from the article of another story in the dossier are fine when it is the same event: put that story's id into `also`. Those articles are linked in the description and given to the last editor; a fact from an article that is not named there is refused.
 - People watch up to a day later: name the weekday or the date in a story, never today, tonight, tomorrow or yesterday.
 - An analyst's view is said as that analyst's view, with the name. Add no conclusion of your own.
 - Attribute every claim to whoever makes it. Every side gets the same plain verbs (said, denied). No judging words (regime, brutal, heroic, slammed) outside a quotation.
@@ -50,6 +51,6 @@ At least 80% of stories, always the lead, carry a value line (`value_kind`: why,
 
 ## Output
 
-Write `production/written.json`: `{"order": [story_id, ...], "stories": {story_id: {headline_ne, source_ne, beat1, beat2, beat3, hook_ne, tease_ne, recap_ne, value_kind, value_ne, nation, brief, visual_checked?, map?}}, "tasks": {story_id: {optional overrides of plan.json, e.g. merged source, visuals, credits}}}`. Field names keep their old `_ne` suffix; all text is English. `brief` is text too: one or two written sentences for the day's summary. Stories 6 onwards leave `beat2` and `beat3` empty strings.
+Write `production/written.json`: `{"order": [story_id, ...], "stories": {story_id: {headline_ne, source_ne, beat1, beat2, beat3, hook_ne, tease_ne, recap_ne, value_kind, value_ne, nation, brief, also?, visual_checked?, map?}}, "tasks": {story_id: {optional overrides of plan.json, e.g. merged source, visuals, credits}}}`. Field names keep their old `_ne` suffix; all text is English. `brief` is text too: one or two written sentences for the day's summary. Stories 6 onwards leave `beat2` and `beat3` empty strings.
 
 Then run `../.venv/bin/python scripts/desk_open.py build <dossier>`: it checks every number against the sources and writes `production/storyboard.json`, `production/narration_script_ne.txt` and `DAILY_BRIEF_NE.md`. Fix what it reports, then run `python3 ../scripts/verify_dossier.py --mode daily_news <dossier>` until it prints `PASS`.

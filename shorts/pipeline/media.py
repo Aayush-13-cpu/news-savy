@@ -13,7 +13,7 @@ from .common import CACHE, countries, fetch, http, locate, plain
 
 # CC BY-SA is left out on purpose: its share-alike rule could reach the whole video.
 OPEN = re.compile(r"^(cc0|pd|public domain|cc[ -]by[ -]\d)", re.I)
-BAD = re.compile(r"blood|stretcher|ambulance|hospital|morgue|injur|wounded|victim|corpse|logo|icon|map|flag|coat of arms|diagram|chart|locator|seal|stamp|poster|painting|refugee|famil|child|portrait|wedding|funeral|settlement|fish|bird|insect|species|\bsecretary\b|\bminister\b|\bpresident\b|ambassador|\barrives?\b|\bmeets?\b|\(genus|\.svg", re.I)
+BAD = re.compile(r"protest|demonstrat|solidarity|\brally\b|wastewater|sewage|\bWWTP\b|treatment plant|blood|stretcher|ambulance|hospital|morgue|injur|wounded|victim|corpse|logo|icon|map|flag|coat of arms|diagram|chart|locator|seal|stamp|poster|painting|refugee|famil|child|portrait|wedding|funeral|settlement|fish|bird|insect|species|\bsecretary\b|\bminister\b|\bpresident\b|ambassador|\barrives?\b|\bmeets?\b|\(genus|\.svg", re.I)
 
 
 # "Singapore" alone also finds cakes and people: a search for just a place has to show the place.

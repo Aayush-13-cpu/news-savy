@@ -155,10 +155,13 @@ def package(dossier):
     if not exact:
         lines.append("(chapter times estimated: narration audio not found; regenerate after the render)")
     lines += ["", "Sources:"]
+    script = out / "written.json"
+    script = json.loads(script.read_text(encoding="utf-8"))["stories"] if script.is_file() else {}
     for sid in dict.fromkeys(b["story_id"] for b in board if b.get("story_id")):
         if sid in stories:
             s, beat = stories[sid], next(b for b in board if b.get("story_id") == sid)
-            lines.append(f"{beat.get('rank', '•')}. {beat['lower_third_title_ne']} — {', '.join(s.get('corroborating_outlets') or [s['outlet']])}: {s['url']}")
+            lines.append(f"{beat.get('rank', '•')}. {beat['lower_third_title_ne']} — {beat.get('lower_third_source_ne', '').removeprefix('Source:').strip() or s['outlet']}: {s['url']}")
+            lines += [f"   {stories[i]['outlet']}: {stories[i]['url']}" for i in script.get(sid, {}).get("also", []) if i in stories]
     lines += ["", DISCLOSURE, "Stories are based on reports by the outlets listed; photos and videos belong to the sources credited on screen.",
               "Spotted a mistake? Tell us in the comments; corrections are published in the next bulletin."]
     (out / "youtube_description.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

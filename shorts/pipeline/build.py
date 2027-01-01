@@ -141,7 +141,7 @@ def build(script: dict) -> dict:
         if n:
             sounds += [(begin - 0.85, "whoosh"), (begin + 0.2, "thump")]
         footage = clips(s.get("clips", []), WORK / "clips", n)
-        pictures = footage + photos([*s.get("photos", []), *(b["focus"] for b in s["beats"] if not locate(b["focus"], isos)["country"]), capital(isos[0])], isos, WORK / "photos", n, script["used"], 0 if len(footage) > 1 or sum(c["frames"] for c in footage) >= 240 else 1 if footage else 2)
+        pictures = footage + photos([q for q in [*s.get("photos", []), *(b["focus"] for b in s["beats"] if not locate(b["focus"], isos)["country"]), capital(isos[0])] if q not in s.get("avoid", [])], isos, WORK / "photos", n, script["used"], 0 if len(footage) > 1 or sum(c["frames"] for c in footage) >= 240 else 1 if footage else 2)
         credits += [f"{p['title']}: {p['full_credit']} {p['page']}" for p in pictures]
         for i, b in enumerate(s["beats"]):
             red = [*b.get("red", []), *(w for iso in isos for w in [countries()[iso]["name"]])]
@@ -243,7 +243,7 @@ def build(script: dict) -> dict:
     plan = {"fps": 30, "duration": seconds, "theme": CHANNEL["theme"], "intro": INTRO, "date": script["date"], "hook": hook, "teaser": teaser, "outro": outro, "captions": captions, "stories": stories,
             "parts": {c["iso"]: parts(c["iso"]) for x in stories for c in x["countries"]}}
     (WORK / "plan.json").write_text(json.dumps(plan))
-    sources = [f"- {s['headline']} ({s['source']}) {s['url']}" for s in script["stories"]]
+    sources = [f"- {s['headline']} ({s['source']}) {s['url']}" + "".join(f"\n  also {a['source']}: {a['url']}" for a in s.get("also", [])) for s in script["stories"]]
     title = ""
     for s in script["stories"]:  # as many headlines as fit in the 100 characters YouTube allows
         more = ", ".join(filter(None, [title, s.get("strap") or s["headline"]]))

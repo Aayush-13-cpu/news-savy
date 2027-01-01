@@ -95,6 +95,20 @@ class Correct(unittest.TestCase):
         self.assertEqual(self.refused(clips=[{"url": "b"}], photo=None, strap="Havana port burns", beats=[{"text": "The fire killed 3 in Havana and still burns.", "focus": "Cuba", "red": ["fire"], "props": [{"on": "burns"}]}]), [])
         for wrong in ({"clips": [{"url": "new"}]}, {"photo": {"url": "new"}}, {"headline": "x"}, {"strap": "Fire kills 900 in Havana"}, {"countries": ["Cuba"]}, {"beats": [self.STORY["beats"][0] | {"focus": "Al Dalea"}]}, {"beats": [{"text": "It is over.", "focus": "Havana", "red": ["fire"], "props": []}]}):
             self.assertTrue(self.refused(**wrong), wrong)
+        self.assertEqual(self.refused(avoid=["Havana harbor"]), [])  # a photo of the wrong place
+        for wrong in ({"avoid": "Havana"}, {"note": "x"}):
+            self.assertTrue(self.refused(**wrong), wrong)
+
+    def test_a_cover_with_a_logo_is_replaced(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            made = Path(tmp) / "production"
+            (made / "shots").mkdir(parents=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=blue:s=640x360", "-frames:v", "1", str(made / "shots/a.jpg")], check=True)
+            (made / "shots.json").write_text(json.dumps({"s1": [{"kind": "map"}, {"kind": "photo", "file": "a.jpg", "credit": "AFP"}]}))
+            for picture, credit in (("../secret.jpg", "BBC"), ("a.jpg", "AFP")):  # only a picture of this video
+                (made / "cover.json").write_text(json.dumps({"words": "Iran Responds", "credit": "BBC", "picture": picture}))
+                generate.new_cover(Path(tmp))
+                self.assertEqual((json.loads((made / "cover.json").read_text())["credit"], (made / "cover.jpg").exists()), (credit, credit == "AFP"))
 
     def test_two_rounds_at_most_and_none_after_a_yes(self):
         for verdicts, rounds in ((["UPLOAD: YES"], 0), (["UPLOAD: NO", "**UPLOAD: YES**"], 1), (["UPLOAD: NO"] * 4, 2)):
