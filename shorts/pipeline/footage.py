@@ -39,6 +39,7 @@ FITS = """These {n} pictures are file photos for a news bulletin, in this order.
 {stories}
 
 For each picture: fits is true only if a viewer sees at once what it has to do with its story: the place of the event, the building of the institution, the thing or the people the story is about.
+False for a photo of another event: older damage for today's attack, a festival or a protest at the building. False for another city than the one of the event, and for another building than the one named.
 False for a general view that could stand for anything, for another matter in the same city, such as buses for a theft or a harbour for banks, and for a satellite picture in which the subject cannot be seen."""
 COVER = """One of these {n} pictures will stand behind the title of today's world news bulletin on YouTube and open the video. The top story:
 {story}

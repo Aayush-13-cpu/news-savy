@@ -331,3 +331,23 @@ def test_a_word_that_is_wrong_tomorrow_is_sent_back():
     late = copy.deepcopy(STORY)
     late["beats"][1]["text"] = "The army says it will send more ships tomorrow."
     assert any("tomorrow" in p for p in problems(late, SOURCE))
+
+
+def test_place_photos_are_used_only_when_somebody_looked(tmp_path, monkeypatch):
+    from PIL import Image
+    from pipeline import places
+    def found(queries, isos, folder, n, used, most):
+        for i in range(2):
+            Image.new("RGB", (64, 36)).save(folder / f"{n}_{i}.jpg")
+        return [{"src": f"/work/photos/{n}_{i}.jpg", "title": t, "credit": "c", "full_credit": "f", "page": "x/File:Y.jpg", "image": t} for i, t in enumerate(("Right", "Wrong"))]
+    monkeypatch.setattr(places, "photos", found)
+    monkeypatch.setattr(places, "wanted", lambda s: ["Right", "Wrong"])
+    story = {"strap": "s", "countries": ["CU"], "beats": [{"text": "t"}]}
+    def busy(*a, **k): raise RuntimeError("busy")
+    for answer, kept in ((lambda *a, **k: {"pictures": [{"seen": "", "fits": True}, {"seen": "", "fits": False}]}, ["Right"]), (busy, [])):
+        monkeypatch.setattr(places, "ask", answer)
+        file = tmp_path / "story.json"
+        file.write_text(json.dumps({"stories": [story, story | {"places": ["kept"]}]}))
+        places.main(file)
+        got = json.loads(file.read_text())["stories"]
+        assert [p["title"] for p in got[0]["places"]] == kept and got[1]["places"] == ["kept"]

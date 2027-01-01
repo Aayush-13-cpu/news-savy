@@ -9,7 +9,7 @@ from pathlib import Path
 import requests
 from PIL import Image, ImageOps
 
-from .common import CACHE, countries, fetch, http, locate, plain
+from .common import CACHE, capital, countries, fetch, http, locate, plain
 
 # CC BY-SA is left out on purpose: its share-alike rule could reach the whole video.
 OPEN = re.compile(r"^(cc0|pd|public domain|cc[ -]by[ -]\d)", re.I)
@@ -110,6 +110,42 @@ def search(query: str, isos: tuple[str, ...]) -> list[dict]:
     return sorted(out, key=lambda p: -(p["year"] // 6))
 
 
+def save(image: str, dest: Path, size: tuple[int, int] = (1296, 724)) -> None:
+    ImageOps.fit(Image.open(fetch(image, CACHE / "photos" / (hashlib.sha256(image.encode()).hexdigest()[:20] + ".jpg"))).convert("RGB"), size, centering=(0.5, 0.4)).save(dest, quality=92)
+
+
+def wanted(s: dict) -> list[str]:
+    """What to look for in the photo archive for a story of the reel."""
+    isos = s["countries"][:3]
+    return [*s.get("photos", []), *(b["focus"] for b in s["beats"] if not locate(b["focus"], isos)["country"]), capital(isos[0])]
+
+
+def newsroom(photo: dict | None, title: str, dest: Path) -> list[dict]:
+    """The press photo that ChatGPT picked for the post, for a story without any clip."""
+    if not photo:
+        return []
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        ImageOps.fit(open_photo(photo["url"]), (1296, 724), centering=(0.5, 0.4)).save(dest, quality=92)
+    except (requests.RequestException, OSError, ValueError) as e:
+        print(f"press photo failed: {e}")
+        return []
+    return [{"src": f"/work/photos/{dest.name}", "title": title, "credit": f"PHOTO {photo['source'].upper()}", "full_credit": photo["source"], "page": photo["page"]}]
+
+
+def chosen(places: list[dict], folder: Path, story: int, most: int) -> list[dict]:
+    """The photos that places.py looked at and kept."""
+    folder.mkdir(parents=True, exist_ok=True)
+    out = []
+    for p in places[:most]:
+        try:
+            save(p["image"], folder / f"{story}_{len(out)}.jpg")
+            out.append(p | {"src": f"/work/photos/{story}_{len(out)}.jpg"})
+        except (requests.RequestException, OSError) as e:
+            print(f"photo {p['title']!r} failed: {e}")
+    return out
+
+
 def photos(queries: list[str], isos: list[str], folder: Path, story: int, used: set[str], most: int = 3, size: tuple[int, int] = (1296, 724)) -> list[dict]:
     """One picture for each query that has a good match, up to `most`."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -122,10 +158,10 @@ def photos(queries: list[str], isos: list[str], folder: Path, story: int, used: 
         try:
             for p in [p for p in search(q, where) if p["image"] not in used][:3]:
                 dest = folder / f"{story}_{len(out)}.jpg"
-                ImageOps.fit(Image.open(fetch(p["image"], CACHE / "photos" / (hashlib.sha256(p["image"].encode()).hexdigest()[:20] + ".jpg"))).convert("RGB"), size, centering=(0.5, 0.4)).save(dest, quality=92)
+                save(p["image"], dest, size)
                 used.add(p["image"])
                 out.append({"src": f"/work/photos/{dest.name}", "title": q, "credit": f"FILE {p['year']} · {p['artist'][:16].upper()}",
-                            "full_credit": f"{p['artist']}, {p['license']}, {p['year']}", "page": p["page"]})
+                            "full_credit": f"{p['artist']}, {p['license']}, {p['year']}", "page": p["page"], "image": p["image"]})
                 break
             else:
                 print(f"no free photo for {q!r}")

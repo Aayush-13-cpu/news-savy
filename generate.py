@@ -234,6 +234,7 @@ def short(story: str, redo: str) -> str:
         for s in script["stories"]:  # the description links every article behind a story
             s["also"] = [{k: i[k] for k in ("source", "url")} for g in groups if s["url"] in {i["url"] for i in g["items"]} for i in g["items"] if i["url"] != s["url"]]
         file.write_text(json.dumps(script, indent=1, ensure_ascii=False))
+        look_at_places(file)
         with tempfile.TemporaryDirectory() as tmp:
             shutil.copy(ROOT / "shorts/stories/today.json", f"{tmp}/story.json")
             gh("release", "create", tag, f"{tmp}/story.json", "--draft", "--title", f"{tag} (being made)", "--notes", "The script. The video follows.")
@@ -242,6 +243,10 @@ def short(story: str, redo: str) -> str:
         return made("news-", build("short"))
     build_reel(tag)
     return tag
+
+
+def look_at_places(file: Path) -> None:
+    subprocess.run([PY, "-m", "pipeline.places", str(file.resolve())], cwd=ROOT / "shorts", env=os.environ | {"WRITER": "codex", "PYTHONUNBUFFERED": "1"}, check=True, timeout=8 * 3600)
 
 
 def build_reel(tag: str) -> None:
@@ -371,6 +376,7 @@ def revise_short(tag: str, verdict: str) -> None:
             print(f"short: corrections asked: {' '.join(wrong)[:300]}", flush=True)
         else:
             raise RuntimeError("the correction did not get through the checks")
+        look_at_places(file)
         gh("release", "upload", tag, str(file), "--clobber")
     build_reel(tag)
 

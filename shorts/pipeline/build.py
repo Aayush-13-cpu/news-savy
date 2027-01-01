@@ -14,8 +14,8 @@ from PIL import Image
 
 from . import audio
 from .clips import clips
-from .common import CACHE, CHANNEL, FLAG, WORK, capital, countries, fetch, locate, plain
-from .media import photos
+from .common import CACHE, CHANNEL, FLAG, WORK, countries, fetch, locate, plain
+from .media import chosen, newsroom, photos, wanted
 from .people import portrait
 
 EARTH = "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x10800.jpg"
@@ -141,7 +141,12 @@ def build(script: dict) -> dict:
         if n:
             sounds += [(begin - 0.85, "whoosh"), (begin + 0.2, "thump")]
         footage = clips(s.get("clips", []), WORK / "clips", n)
-        pictures = footage + photos([q for q in [*s.get("photos", []), *(b["focus"] for b in s["beats"] if not locate(b["focus"], isos)["country"]), capital(isos[0])] if q not in s.get("avoid", [])], isos, WORK / "photos", n, script["used"], 0 if len(footage) > 1 or sum(c["frames"] for c in footage) >= 240 else 1 if footage else 2)
+        most = 0 if len(footage) > 1 or sum(c["frames"] for c in footage) >= 240 else 1 if footage else 2
+        if "places" in s:
+            press = [] if footage else newsroom(s.get("photo"), countries()[isos[0]]["name"], WORK / "photos" / f"{n}_press.jpg")
+            pictures = footage + press + chosen([p for p in s["places"] if p["title"] not in s.get("avoid", [])], WORK / "photos", n, most)
+        else:  # written without ChatGPT: nobody looked at them
+            pictures = footage + photos([q for q in wanted(s) if q not in s.get("avoid", [])], isos, WORK / "photos", n, script["used"], most)
         credits += [f"{p['title']}: {p['full_credit']} {p['page']}" for p in pictures]
         for i, b in enumerate(s["beats"]):
             red = [*b.get("red", []), *(w for iso in isos for w in [countries()[iso]["name"]])]
