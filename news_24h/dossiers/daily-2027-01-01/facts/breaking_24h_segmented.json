@@ -1,0 +1,2037 @@
+{
+  "contract_version": 1,
+  "generated_at_npt": "2027-01-01T20:16:45.000656+05:45",
+  "window": {
+    "hours": 24.0,
+    "start_npt": "2026-12-31T20:16:45.000656+05:45",
+    "end_npt": "2027-01-01T20:16:45.000656+05:45",
+    "timezone": "Asia/Kathmandu (UTC+05:45)"
+  },
+  "feeds": {
+    "polled": 56,
+    "ok": 55,
+    "dead": [
+      {
+        "id": "premium_times",
+        "error": "FetchError: unparseable feed: <unknown>:2:61: mismatched tag"
+      }
+    ],
+    "entries": 1908,
+    "undated_dropped": 0,
+    "outside_window_dropped": 719,
+    "in_window": 1189,
+    "unclassified_dropped": 0,
+    "not_news_dropped": 0,
+    "disabled": [
+      {
+        "id": "nrb_notices",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "nrb_main",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "mof",
+        "reason": "feed endpoint HTTP 404 (and broken TLS chain) on 2026-12-01"
+      },
+      {
+        "id": "lawcommission",
+        "reason": "no RSS/Atom endpoint (HTTP 404 on 2026-11-30)"
+      },
+      {
+        "id": "ciaa",
+        "reason": "no RSS/Atom endpoint (HTTP 404 on 2026-11-30)"
+      },
+      {
+        "id": "nepalitimes",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "recordnepal",
+        "reason": "/feed redirects to /not-found (HTTP 200 HTML) on 2026-12-01"
+      },
+      {
+        "id": "himal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "cijnepal",
+        "reason": "TLS certificate does not match cijnepal.org.np or www. host on 2026-12-01"
+      },
+      {
+        "id": "onlinekhabar",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "onlinekhabar_en",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "setopati",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "ratopati",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bbc_nepali",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "rising_nepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bizmandu",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "arthasarokar",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "khabarhub",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "khabarhub_en",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "newsofnepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "kathmandupress",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "hamrokhelkud",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "kathmandupost",
+        "reason": "RSS items carry no dates, so the strict 24h window drops them; covered by gn_kathmandupost"
+      },
+      {
+        "id": "ekantipur",
+        "reason": "no RSS endpoint (HTTP 404 on 2026-11-30); covered by gn_ekantipur"
+      },
+      {
+        "id": "merolagani",
+        "reason": "endpoint returns no entries; covered by gn_share_market"
+      },
+      {
+        "id": "sharesansar",
+        "reason": "no RSS endpoint (HTTP 404 on 2026-11-30); covered by gn_share_market"
+      },
+      {
+        "id": "investing_markets",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "bbc_sport",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "bbc_cricket",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "bbc_football",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "espncricinfo",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_politics",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_economy",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_market",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ne_sports",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "gn_ekantipur",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "gn_en_nepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "gn_kathmandupost",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "gn_share_market",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "yt_nepal_television",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_news_of_nepal",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_yoho",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_kantipur_tv",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_bbc_nepali",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "yt_onlinekhabar",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bsky_breaknlinks",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "bsky_nepalnews",
+        "reason": "no posts since 2025-03-26 (checked 2026-12-01)"
+      },
+      {
+        "id": "bsky_nepalfactcheck",
+        "reason": "no public posts (checked 2026-12-01)"
+      },
+      {
+        "id": "guardian_sport",
+        "reason": "world affairs only since 2026-12-28"
+      },
+      {
+        "id": "politico_eu",
+        "reason": "HTTP 403, needs a 2-minute browser fetch (2026-12-30)"
+      },
+      {
+        "id": "gn_nepal_foreign",
+        "reason": "world channel, no home country, since 2026-12-30"
+      },
+      {
+        "id": "arab_news",
+        "reason": "article pages HTTP 403 to the first fetch tier (2026-12-30)"
+      }
+    ]
+  },
+  "repeats_dropped": [
+    {
+      "headline": "Russia and Ukraine swap hundreds more prisoners on first day of New Year ceasefire",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Russia and Ukraine enter 2-day New Year's ceasefire, swap hundreds more prisoners"
+    },
+    {
+      "headline": "Trump says 'nothing imminent' on Iran strikes as Tehran seeks regional talks",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Iran warns it is ready for return to war as Trump said to mull resuming strikes"
+    },
+    {
+      "headline": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "U.S. intelligence has not found Cuba is developing missiles cited by Trump, sources say"
+    },
+    {
+      "headline": "California's Rose Parade postponed for first time ever over relentless storm",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "California's Rose Parade postponed for first time ever over relentless storm"
+    },
+    {
+      "headline": "UN peacekeepers’ nearly 50-year mandate in Lebanon is ending, and other Mideast news",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Iran’s foreign minister says his country is ready for war, a..."
+    },
+    {
+      "headline": "Xi calls on more people in Taiwan to join ’reunification’ cause in New Year message",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Xi calls on more people in Taiwan to join the ‘reunification’ cause in New Year message"
+    },
+    {
+      "headline": "Iran’s foreign minister says country is primed for more war in 2027",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Iran’s foreign minister says his country is ready for war, a..."
+    },
+    {
+      "headline": "Man shoots dead 9-year-old Roma girl in Hungary, shocking nation",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Man shoots dead girl, 9, in Hungary, shocking nation"
+    },
+    {
+      "headline": "Trump hits refined copper imports with 15% tariff",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Trump hits refined copper imports with 15% tariff"
+    },
+    {
+      "headline": "Cambodia detains North Korean on $1.2 billion cryptocurrency fraud charges",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Cambodia detains North Korean on US$1.2 billion cryptocurrency fraud charges"
+    },
+    {
+      "headline": "Magnitude 6 earthquake strikes off Indonesia's Java island",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Magnitude 6.0 earthquake strikes off Indonesia's Java island"
+    },
+    {
+      "headline": "Sudan: Al Jazeera Cameraman Eltayib Hassan Killed in Drone Strike in Sudan",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Al Jazeera cameraman killed in drone strike on hotel in Sudan"
+    },
+    {
+      "headline": "Somalia: Trump Signs Executive Order Banning U.S. Money Transfers to Somalia",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Somalia: Trump Signs Order Banning Money Transfers to Somalia From the U.S."
+    },
+    {
+      "headline": "Iran’s foreign minister says his country is ready for war, and other Mideast news",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "Iran’s foreign minister says his country is ready for war, a..."
+    },
+    {
+      "headline": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+      "covered_in": "daily-2026-12-31",
+      "covered_as": "At least 31 dead and dozens missing after avalanche buries Kashmir village"
+    }
+  ],
+  "stale_dropped": [
+    {
+      "headline": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
+      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
+      "article_published_npt": "2026-12-31T14:20:33.874000+05:45"
+    },
+    {
+      "headline": "Russia and Ukraine exchange more prisoners as new year ceasefire holds despite claims of violations",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "article_published_npt": "2026-12-31T02:48:27.667000+05:45"
+    }
+  ],
+  "buckets": [
+    {
+      "segment": "world",
+      "scope": "international",
+      "segment_label_ne": "विश्व",
+      "scope_label_ne": "विश्व भूराजनीति",
+      "stories": [
+        {
+          "story_id": "wor-int-1",
+          "rank": 1,
+          "headline": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/ukraine-says-russian-attacks-kill-6-as-both-sides-trade-accusations-of-ceasefire-violations/article71879908.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2027-01-01T16:59:25+05:45",
+          "latest_update_npt": "2027-01-01T17:33:33+05:45",
+          "velocity_score": 7,
+          "outlet_count": 7,
+          "corroborating_outlets": [
+            "AP News",
+            "KSAT",
+            "Newsday",
+            "Oskaloosa Herald",
+            "The Hindu",
+            "The Irish News",
+            "The Killeen Daily Herald"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "In his New Year's address to the nation, Ukrainian President Volodymyr Zelenskyy spoke of “treachery and injustice,” saying Ukraine had been “blinded during attacks” in 2026",
+          "related": [
+            {
+              "title": "Ukraine condemns Russian attacks as both sides accused of ceasefire violations",
+              "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNM1VMVGtySFVFc1Jsdlk5T01HX0lVcm41WnJYcElDelMtci1rY3d1cW1WRk1FbG9XV19YYi11NnlaVWpuelVrNzZzMURTR2xNSElKa3p5UGtadW9iZkVyMXBPMXVBX0F3Zmd6ei1na2dJSHYzR2Y5UFN5ekdnY2NMVjFUSFBIWHR1STVQU0Z3bEdHbnZUTVROSVpZenVxWm1Eb0luWm9XXzB1Q2RTQmoycHBwdTJKRDR2TnZ4b1VvVlB3aGRLb0pIR3FqeWM1R1o4dVM0YWNYVXlxbzA?oc=5",
+              "outlet": "The Irish News",
+              "tier": 3,
+              "published_npt": "2027-01-01T17:33:33+05:45"
+            },
+            {
+              "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+              "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNTEc1TXZoSDM2OG5rY19icDBsQXhTdVJBVVpTa2ROTnp2NTl6d1JySDQtMjFuckxPdzVPMUtuUkRaNFQ0NlY0aWpNNTh4WmVYY3dKUXdOMURjenZZbWE2ZU5ERUNaQ0RGOUhnTFdmTGNyNTNvRzJrY2pnRGRmNVdDTFBvanBteXdhNVk3UG5lblQwTTcybXhQWkt0b3pnRTF6N25lQQ?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2027-01-01T17:06:48+05:45"
+            },
+            {
+              "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+              "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNRkYtYkstdnozYlZUOHhDVkJiRURyb1l2eVFyUnQyanVXRWN2WV82dWxxblhERjBXc2szZnpKMWJTY0pFM2c5S3F2U0tVMk8xd3Q3T094dnRnOGh2U2NTRlRCU0pvNjVnckZvMTc4N0ljYXFKc3BxUVVrM0V1cXZJTDlQUllrSElvUEVBNGU4OHJTRjMxM3BoRGdULWh2anNsTW9qUEdaUnBMYnFIRjBQcTZYTlo1QmZmWTdzTzBRQnR4cG5qYUxNMG0xdlZSNUlEQmY4?oc=5",
+              "outlet": "KSAT",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:24:01+05:45"
+            },
+            {
+              "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+              "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdUNaVjF1TEJ1RmhrcWxQR21QZm1nb0dHdi1Nb20wUWRlN1daUTVTRkhTU1dqMlNUWWpHZkFMWGl1dFBTaEY5MVZDNmhKSzg1eEMtNGVMY2lBVGJ0bDY3TTFQcnduOURqUnFiejhrZ0RNeGdXUnYtM3otYXdGRVhDQ1RFU0dYb09feFZEZFFn?oc=5",
+              "outlet": "Newsday",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:22:44+05:45"
+            },
+            {
+              "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+              "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxOOS1SYWJWYVBqckZYSG9YM2NiY3NPeDJOT1g1TXRVY2RiX3RJR21ZMERwcEltZ0doUGZUOFBqemw5VVVJaUhRV21YTEtSZEJfMGFHQ1BFNjN0ekNWSWkwWXJDRElMckdBWU5TNEROZnJaSldFTlBPdE9CLXFLalY3TnR0d3pzZ0k5V0VMSzlhRUJiVmZBMndQQjl0SjJvclRuYjFKOFFhX1diV3FEZEx4YTJPVFE1V2Jua0lUc0tkSDY0ZEVnSVZmaEtBZi1uS3hfTnhNc3pRMVM4aFpmZkNSeTRZaFFOT3Z6dzhtSnY1TGMwc2FLM2xObWlQN1FjeS1rTmVfQ1RBTFZJVEM4NDVWWlMwWXE?oc=5",
+              "outlet": "Oskaloosa Herald",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:22:06+05:45"
+            },
+            {
+              "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
+              "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNOVlkdXRRX0Fta21BUzZMZl9OYTVxZDVaUk92cG82OVFWeGlqTUFZc2lwc3FQUHV4dkEzOVIwTXJGVlFKZFFvb01jdnBxZG91a1dFeG5tMW5XVGFvSnUxSXk3b0lqTEVCTUhlbmd1QTBIWDY0THh5TTF5em84a2QzbjMwamJDLTV0ZkMwMlduRFJLX3Q1czh0WlMzcjVGbG1VWmdpN2ZEenduR240ekppV2E4dGk1TDVldThYbVhzMERtdGhpaFN4ZDNLa0Y0X0lNQ3I1S3RHQ0puMThJUVVZdkZBNDBKbmZTMjdBNEVSZndILWMtSy1mV0stQTh3Zw?oc=5",
+              "outlet": "The Killeen Daily Herald",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:22:06+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-1.txt",
+          "text_chars": 3443,
+          "text_excerpt": "Russian attacks across Ukraine killed six people and wounded 15 after the start of a U.S.-brokered ceasefire to mark the New Year holiday, Ukraine’s General Staff said on Friday (January 1, 2027).\nBoth sides have accused each other of violating the latest truce, which runs from Thursday (December 31, 2026) until midnight Moscow time on January 2 and remains one of the few signs of progress in the latest White House-led negotiations between Moscow and Kyiv.\nUkraine’s General Staff accused Russia on Friday (January 1, 2026) of breaking the New Year ceasefire more than 5,700 times, largely with drones in areas along the front line. Russia’s Defense Ministry made its own accusations, saying on Friday (January 1, 2027) that Ukrainian troops had breached the truce more than 4,000 times.\nAn earlier truce took place around Christmas. However, both sides accused each other of violating the ceasefire and resumed attacks once it expired.\nA third truce is scheduled from January 6 to January 8 to mark Orthodox Christmas.\nThe war will mark its fifth anniversary in February with no sign the fighting is coming to an end, despite occasional compromises. The battlefield is “virtually a strategic stalemate,” CIA Director John Ratcliffe said recently, while Moscow’s relentless missile and drone attacks seek to break Ukraine’s will and Kyiv’s long-range strikes batter Russia’s vital oil sector.\nIn his New Year's address to the nation, Ukrainian President Volodymyr Zelenskyy spoke of “treachery an",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-9871c977a1ff69e09a7605ed7b7242f89247df4ce4e9330ea991ac79fc503883"
+          ],
+          "news_value": 8,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-2",
+          "rank": 2,
+          "headline": "Deep snow, bad weather hamper rescue efforts at avalanche site in occupied Kashmir",
+          "lang": "en",
+          "url": "https://www.dawn.com/news/2055228/deep-snow-bad-weather-hamper-rescue-efforts-at-avalanche-site-in-occupied-kashmir",
+          "outlet": "Dawn",
+          "tier": 3,
+          "published_npt": "2027-01-01T18:37:30+05:45",
+          "latest_update_npt": "2027-01-01T18:37:30+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "CBC News",
+            "Dawn",
+            "Reuters",
+            "The Guardian"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Deep snow and freezing temperatures are hampering rescue efforts in a remote avalanche-hit village in India-occupied Kashmir, an Indian army official said on Friday, as more bodies were recovered and people from nearby areas were evacuated. At least 65 people were killed by the massive avalanche that buried GG Sheikh village in the Himalayan Gurez Valley, federal minister Jitendra Singh said on Thursday, when the disaster was first reported three days after it occurred as survivors managed to reach a network signal and call for help. Teams of rescuers had to cross areas of 14-foot-deep snow, s",
+          "related": [
+            {
+              "title": "Deep snow, bad weather hamper rescue efforts at Indian Kashmir avalanche site",
+              "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZVRtcTdfSUk1a05pMkNXa0dJbWdUSVJvWm5VRk53dXBZbC1Oc0ctV2YtdGRiOGxKdHN1d0tDSnl5bWlkU2JwMDl1QTFLeDhwMWlzNTNySEJRbTY2bUdveGo5aGI1TmNXcGI4bEVaUHJkczZ2MXYycTNsY2ZjVjE5em41ZGFUMkUwQ2JHRHF0bTBTS01rUk9NWFJPelR3VFJEeE1sZ2p3Rm9YUldkQzJDeE1uUHlydWJSRENkbFpOcVotLVZQWVhHSkJR?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:23:32+05:45"
+            },
+            {
+              "title": "Deep snow, bad weather hamper rescue efforts at Indian Kashmir avalanche site",
+              "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZVRtcTdfSUk1a05pMkNXa0dJbWdUSVJvWm5VRk53dXBZbC1Oc0ctV2YtdGRiOGxKdHN1d0tDSnl5bWlkU2JwMDl1QTFLeDhwMWlzNTNySEJRbTY2bUdveGo5aGI1TmNXcGI4bEVaUHJkczZ2MXYycTNsY2ZjVjE5em41ZGFUMkUwQ2JHRHF0bTBTS01rUk9NWFJPelR3VFJEeE1sZ2p3Rm9YUldkQzJDeE1uUHlydWJSRENkbFpOcVotLVZQWVhHSkJR?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:23:32+05:45"
+            },
+            {
+              "title": "Deep snow hampers rescue efforts at avalanche-hit Kashmir village",
+              "url": "https://www.theguardian.com/world/2027/jan/01/rescue-efforts-avalanche-gund-gul-sheikh-kashmir",
+              "outlet": "The Guardian",
+              "tier": 3,
+              "published_npt": "2027-01-01T17:37:54+05:45"
+            },
+            {
+              "title": "Deep snow, bad weather hamper rescue efforts after deadly avalanche in Kashmir",
+              "url": "https://www.cbc.ca/news/world/kashmir-rescue-efforts-snow-avalanche-9.7478873?cmp=rss",
+              "outlet": "CBC News",
+              "tier": 3,
+              "published_npt": "2027-01-01T17:23:36+05:45"
+            },
+            {
+              "title": "Heavy snow hampers rescue efforts after deadly Kashmir avalanche",
+              "url": "https://www.theguardian.com/world/2027/jan/01/heavy-snow-hampers-rescue-efforts-after-deadly-kashmir-avalanche",
+              "outlet": "The Guardian",
+              "tier": 3,
+              "published_npt": "2027-01-01T15:32:06+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-2.txt",
+          "text_chars": 1848,
+          "text_excerpt": "Deep snow and freezing temperatures are hampering rescue efforts in a remote avalanche-hit village in India-occupied Kashmir, an Indian army official said on Friday, as more bodies were recovered and people from nearby areas were evacuated.\nAt least 65 people were killed by the massive avalanche that buried GG Sheikh village in the Himalayan Gurez Valley, federal minister Jitendra Singh said on Thursday, when the disaster was first reported three days after it occurred as survivors managed to reach a network signal and call for help.\nTeams of rescuers had to cross areas of 14-foot-deep snow, slowing access to remote locations, the army official said, adding that several people were still believed to be trapped under the snow.\nThe Indian Air Force evacuated 81 people from vulnerable areas of Gurez by helicopter on Friday morning, the army official said, with another fifteen injured people, including a child, airlifted from GG Sheikh village to Srinagar, occupied Kashmir’s largest city, for treatment.\nA total of 55 bodies had been recovered by Friday, a local official said.\nGG Sheikh village had been cut off for a week as extreme snowfall triggered multiple avalanches in the region, isolating mountain villages and stranding thousands.\nPhotographs and videos released by the Indian military showed rescue personnel boarding an Indian Air Force helicopter with rescue equipment and relief supplies.\nA helipad was set up near GG Sheikh village to bring in the National Disaster Respons",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-57ae0687e45c58df7809a7a9817aea658474273da8881e360620abdf90afabdb"
+          ],
+          "news_value": 5,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-3",
+          "rank": 3,
+          "headline": "Why has the US banned Chinese cars?",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2026-12-31T21:01:36+05:45",
+          "latest_update_npt": "2026-12-31T21:01:36+05:45",
+          "velocity_score": 4,
+          "outlet_count": 4,
+          "corroborating_outlets": [
+            "BBC Business",
+            "BBC News Asia",
+            "BBC News US and Canada",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Are Chinese cars more advanced than those made in the US or do state subsidies make them cheaper?",
+          "related": [
+            {
+              "title": "Why has the US banned Chinese cars?",
+              "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Asia",
+              "tier": 3,
+              "published_npt": "2026-12-31T21:01:36+05:45"
+            },
+            {
+              "title": "Why has the US banned Chinese cars?",
+              "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC Business",
+              "tier": 3,
+              "published_npt": "2026-12-31T21:01:36+05:45"
+            },
+            {
+              "title": "Why has the US banned Chinese cars?",
+              "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News US and Canada",
+              "tier": 3,
+              "published_npt": "2026-12-31T21:01:36+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-3.txt",
+          "text_chars": 5552,
+          "text_excerpt": "- Published\nPresident Donald Trump has signed off on one of the most significant pieces of car industry legislation in decades, banning the sale of Chinese cars in the US until 2042.\nIt follows months of campaigning by US lawmakers who have argued that domestic businesses need to be shielded from an \"extinction-level event\" posed by Chinese manufacturers like BYD.\nThe law also applies to cars from North Korea, Iran and Russia, though China's car industry is by far the largest.\nThe ban, which covers the import, manufacture and sale of Chinese motor vehicles and related technology, is largely symbolic as high tariffs have effectively shut China's cars out of the US market.\nThe move could also further complicate Trump's relationship with his Chinese counterpart Xi Jinping.\nThe drive to block China's cars\nThe threat that Chinese cars potentially pose to the US has been an issue that has triggered rare shows of unity across the political divide.\n\"This legislation has the strongest coalition of bipartisan support of any major bill passed in Congress in recent memory,\" said John Moolenaar, the Republican chair of the House Select Committee on China and a sponsor of the bill.\nRepublican Bernie Moreno and Democrat Elissa Slotkin, who were among the authors of the so-called Connected Vehicle Security Act, argued that a ban is needed to protect the US car industry from an \"existential threat\" from China.\nThey said the Chinese state's heavy subsidies put other economies at risk and alleg",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-f5704de7aa6469f2094ec11d21de93c0f776fbfe1b58e3457afd2c4325a3ce68"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-4",
+          "rank": 4,
+          "headline": "Trump raises Canada car tariffs: Why it’s a major escalation of trade war",
+          "lang": "en",
+          "url": "https://www.aljazeera.com/news/2027/1/1/trump-raises-canada-car-tariffs-why-its-a-major-escalation-of-trade-war?traffic_source=rss",
+          "outlet": "Al Jazeera",
+          "tier": 3,
+          "published_npt": "2027-01-01T20:01:47+05:45",
+          "latest_update_npt": "2027-01-01T20:01:47+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Al Jazeera",
+            "BBC Business",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Parts once shielded by a trade deal will now be taxed, adding to the strain on Canada's struggling car plants.",
+          "related": [
+            {
+              "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+              "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News World",
+              "tier": 3,
+              "published_npt": "2027-01-01T09:55:27+05:45"
+            },
+            {
+              "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+              "url": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC Business",
+              "tier": 3,
+              "published_npt": "2027-01-01T09:55:27+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-4.txt",
+          "text_chars": 5035,
+          "text_excerpt": "United States President Donald Trump has ordered tariffs on cars and car parts from Canada to be raised from 25 percent to 35 percent, escalating a trade war between the two neighbours.\nCanadian Prime Minister Mark Carney called the move “entirely unjustified” on Thursday and warned that Canada was ready to respond.\nThe increase is smaller than the 50 percent Trump threatened in August, when trade talks between the two countries collapsed – partly over car tariffs – and each responded with tit-for-tat tariffs.\nBut for the first time, the Trump administration is also hitting Canadian car parts that had previously been shielded by the US-Mexico-Canada Agreement (USMCA), the trade deal Trump negotiated during his first term as US president.\nSo what is changing, and who will pay? Here’s what you need to know:\nWhat are the new tariffs?\nA 35 percent tariff will be levied on cars and many car parts imported to the US from Canada. It does not apply to trucks.\nThe tariff will take effect within a week of the US Commerce Department publishing an official notice, according to the White House, but no date has been given.\nThe White House says the increase is a response to Canada’s retaliation against earlier US tariffs in 2026.\nHowever, Carney said on social media that the tariffs “directly violate US obligations” under the USMCA agreement.\nSince 2025, Canadian cars and car parts have faced a 25 percent tariff, but parts that met the USMCA’s criteria were exempt.\nFor cars and parts that q",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-b536d07fc35b0e8847b1f7512f84c019e4f18a9480b3da9fce74244a30e65c9b"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-5",
+          "rank": 5,
+          "headline": "Trump Does Not Rule Out Sending Ground Troops to Cuba",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc2pxcmV6N3ZfUkhSUHhpLVdCMzQ2VzFDaUVDajFrMENCM2RmbFpWamtiS1FVSTY3OUJzZFJCVFVEUXVjaWlaY3lEYmp5NElKNEZXVktqSURCZVJPNWpQT25aV0pOeWh6OFUxdk5zdl9jNDZqYjNYcGVCNjdHbkRzempPRG5WN2g1VDJVNXJuaWMwblA4cGhsa2FmZkFUUmtFUWJZ?oc=5",
+          "outlet": "La Voce di New York",
+          "tier": 3,
+          "published_npt": "2027-01-01T19:17:59+05:45",
+          "latest_update_npt": "2027-01-01T19:17:59+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Houston Style Magazine",
+            "La Voce di New York",
+            "Українська правда"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Trump Does Not Rule Out Sending Ground Troops to Cuba La Voce di New York",
+          "related": [
+            {
+              "title": "Trump has not ruled out sending US ground troops to Cuba",
+              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9mOE9TYUlNZmxOUTJuZ09kUF9ESTVqR0NkMWFkc1BkdlFXb01KOTh0bkhkQzhfQUVLa2NKNXp1TUgtOUt5c3gtR2xKdGt5MG5HNEgtYXBiMmFFNkZUNzJhUVMxLTfSAXBBVV95cUxNRVp3cllyN1VyVDR2b2ZHRWNxZnJ1THA0TVNJMkswdWNaelVJZy1ycUdfV3ZsNmM4RjJDSzBNZTVWSnV0dU1pUzI0MDJ6em5LWWcxeHhraWo1WXRQY29LWUJUckhWcUEwOVNmOXROdzUt?oc=5",
+              "outlet": "Українська правда",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:59:00+05:45"
+            },
+            {
+              "title": "TRUMP DOESN'T RULE OUT TROOPS IN CUBA",
+              "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPN0oyZVdsQV9WZl94MXVEWmtQbnlRbFNSQWwxNjVBQjZUdUd5M1RmTmEyUGRDdGs4WVZHMGxCdFpILXp0bWhLZnE3STR3LUtvQWk1N0xYZ19rR2MzZExFWDZvU09kbXdWaW1jWXdLanptZG5CSXNhbzNRdXI1OVRVSm00V1pteGs?oc=5",
+              "outlet": "Houston Style Magazine",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:44:57+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Trump Does Not Rule Out Sending Ground Troops to Cuba La Voce di New York",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-6",
+          "rank": 6,
+          "headline": "Pope Leo warns against ‘worship of power’ in New Year address",
+          "lang": "en",
+          "url": "https://www.aljazeera.com/video/newsfeed/2027/1/1/pope-leo-warns-against-worship-of-power-in-new-year-address?traffic_source=rss",
+          "outlet": "Al Jazeera",
+          "tier": 3,
+          "published_npt": "2027-01-01T19:10:57+05:45",
+          "latest_update_npt": "2027-01-01T19:10:57+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Al Jazeera",
+            "Dawn",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Celebrating Mass at St Peter’s Basilica, Pope Leo warned against the ‘worship of power’ in his New Year’s Day address.",
+          "related": [
+            {
+              "title": "Pope warns against 'worship of power' in New Year homily",
+              "url": "https://www.dawn.com/news/2055215/pope-warns-against-worship-of-power-in-new-year-homily",
+              "outlet": "Dawn",
+              "tier": 3,
+              "published_npt": "2027-01-01T15:42:26+05:45"
+            },
+            {
+              "title": "Pope warns against 'worship of power' in New Year homily",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORkRSWE12NnZJQVpiWkFtcXdaU1UzZ0pzeXY2M1ZTZFk5UGhackVIREYxWk9Gejl2MXJhSS11YWpRajJKTFp3VHBsTkd0eVlEbW56TGVxSVdYVHBXZlEzamgyWFRobHZvaG55VmZTX1g5SkxFVHNtMUdsMFJ6UkVhWUFGd0phMlc5M2NBWkhZRGRzM0Z2?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T15:36:43+05:45"
+            },
+            {
+              "title": "Pope warns against 'worship of power' in New Year homily",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORkRSWE12NnZJQVpiWkFtcXdaU1UzZ0pzeXY2M1ZTZFk5UGhackVIREYxWk9Gejl2MXJhSS11YWpRajJKTFp3VHBsTkd0eVlEbW56TGVxSVdYVHBXZlEzamgyWFRobHZvaG55VmZTX1g5SkxFVHNtMUdsMFJ6UkVhWUFGd0phMlc5M2NBWkhZRGRzM0Z2?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T15:36:43+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-6.txt",
+          "text_chars": 302,
+          "text_excerpt": "Pope Leo warns against ‘worship of power’ in New Year address\nCelebrating Mass at St Peter’s Basilica, Pope Leo warned against the ‘worship of power’ in his New Year’s Day address, saying neither the pursuit of dominance nor technological progress could fulfil humanity’s longing for peace and freedom.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-11ec1272915a993ffad87ff22c799e578f5c3984b3bace031f041cee5c9cd025"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-7",
+          "rank": 7,
+          "headline": "News of Kashmir avalanche did not reach outside world for days, locals tell BBC",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2027-01-01T18:55:09+05:45",
+          "latest_update_npt": "2027-01-01T18:55:09+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC News Asia",
+            "BBC News Science and Environment",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Villagers say they were left to search for survivors on their own as mobile networks were down and roads blocked.",
+          "related": [
+            {
+              "title": "News of Kashmir avalanche did not reach outside world for days, locals tell BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Asia",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:55:09+05:45"
+            },
+            {
+              "title": "News of Kashmir avalanche did not reach outside world for days, locals tell BBC",
+              "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Science and Environment",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:55:09+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-7.txt",
+          "text_chars": 4846,
+          "text_excerpt": "- Published\nVillagers spent four days searching through the snow as news of the avalanche that killed dozens in Indian-administered Kashmir failed to reach the outside world, locals who were first to reach the scene have told the BBC.\nThey say the avalanche struck on 27 December, but poor connectivity and blocked roads prevented news of the disaster from spreading.\nJust before dawn on that day Abdul Qayoom woke up to what he thought was an earthquake. The 40-year-old rushed to the window and saw a huge mass of snow and ice rushing down the mountainside towards his village of Hussangam, in the picturesque Gurez Valley, close to the Line of Control that divides Indian- and Pakistan-administered Kashmir.\nAn avalanche had struck. Qayoom waited for the snow to settle before stepping outside. He was relieved to find that his village had largely escaped the worst of it. But just 3km away, the neighbouring GG Sheikh village took its full force.\nQayoom – who works with the local health department and is currently posted in Hussangam – joined other locals making their way there to help.\nIt took them hours to reach GG Sheikh as the area had seen heavy snowfall for days. When they did, Qayoom says all they could see was a thick blanket of snow – from beneath it came cries of people pleading for help.\nThey immediately began digging through the snow with their bare hands and a few shovels, trying to reach those trapped underneath.\nQayoom says when they managed to pull out people, they gave",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-1c25e2e3f7108d96f912091ff51311907b1a8f5cbb29627b655b8ea9b5087304"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-8",
+          "rank": 8,
+          "headline": "Russia, Ukraine trade accusations of New Year truce violations",
+          "lang": "en",
+          "url": "https://www.dawn.com/news/2055154/russia-ukraine-trade-accusations-of-new-year-truce-violations",
+          "outlet": "Dawn",
+          "tier": 3,
+          "published_npt": "2027-01-01T06:54:56+05:45",
+          "latest_update_npt": "2027-01-01T18:52:20+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Anadolu Ajansı",
+            "Dawn",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "KYIV: Russia and Ukraine accused each other of violating a New Year ceasefire on Thursday as the warring sides completed the fourth stage of a large prisoner-of-war exchange. Moscow accused Kyiv of hundreds of violations along the front line, while Ukraine said a Russian drone attack had hit a civilian vehicle in the eastern city of Kharkiv, killing the driver. Neither side commented on the other’s accusations. Ukraine’s Defence Ministry said late on Wednesday it would observe the ceasefire but stood ready to respond to violations. Moscow and Kyiv swapped 350 servicemen each on Thursday as par",
+          "related": [
+            {
+              "title": "Russia, Ukraine accuse each other of thousands of New Year truce violations",
+              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMTZQQ1FOQzZCZkFzTHFBNUI1bGxWX0l2NEliMGVXa1VsRkZvdy1pY2tIN2hyWjNtc1JxWkJBT09iVWMwZGszbVNjT3JpeXpKVzZ3REFZbkx0b3NSeVBzUmdXTDd0Rmg1cjA5dWJRSGNXQlJXUWt6OHZxdVBFMk5KeDVwM21mNnNqNTZGdG1ja0k1bVhkUmh1LTZEVmNYdFU?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:52:20+05:45"
+            },
+            {
+              "title": "Russia, Ukraine accuse each other of thousands of New Year truce violations",
+              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMTZQQ1FOQzZCZkFzTHFBNUI1bGxWX0l2NEliMGVXa1VsRkZvdy1pY2tIN2hyWjNtc1JxWkJBT09iVWMwZGszbVNjT3JpeXpKVzZ3REFZbkx0b3NSeVBzUmdXTDd0Rmg1cjA5dWJRSGNXQlJXUWt6OHZxdVBFMk5KeDVwM21mNnNqNTZGdG1ja0k1bVhkUmh1LTZEVmNYdFU?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:52:20+05:45"
+            },
+            {
+              "title": "Russia, Ukraine accuse each other of thousands of New Year truce violations",
+              "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPMTZQQ1FOQzZCZkFzTHFBNUI1bGxWX0l2NEliMGVXa1VsRkZvdy1pY2tIN2hyWjNtc1JxWkJBT09iVWMwZGszbVNjT3JpeXpKVzZ3REFZbkx0b3NSeVBzUmdXTDd0Rmg1cjA5dWJRSGNXQlJXUWt6OHZxdVBFMk5KeDVwM21mNnNqNTZGdG1ja0k1bVhkUmh1LTZEVmNYdFU?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:52:20+05:45"
+            },
+            {
+              "title": "Russia, Ukraine trade fresh accusations of violations on 2nd day of New Year truce",
+              "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOMk1wTkZlY1JqTFRKYVdrWnUtV0tVN0xJRDVGMEN1QWIwbTBXY0lFbS0xVWRHZjFmb3NxdXEyRndTaVNIVXAxYUh4dXY0Y1FsRWk1UWpUZGVTajQ4MEsyUjk3NGtsRTNQN0RIS1dlYk9sNHBVQUpDMFJFdDVZTjdzcmxtZVlyWklGbUs5RVdaWDVPTzQ3WnVtRWF3QzNXMWNjLU1hQkdRQWR2TnJkWEtrYjdWb21LTkp5X3hVQjM0RFFHeDBaOWVOU1JYTzRKZw?oc=5",
+              "outlet": "Anadolu Ajansı",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:07:33+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-8.txt",
+          "text_chars": 2293,
+          "text_excerpt": "KYIV: Russia and Ukraine accused each other of violating a New Year ceasefire on Thursday as the warring sides completed the fourth stage of a large prisoner-of-war exchange.\nMoscow accused Kyiv of hundreds of violations along the front line, while Ukraine said a Russian drone attack had hit a civilian vehicle in the eastern city of Kharkiv, killing the driver.\nNeither side commented on the other’s accusations. Ukraine’s Defence Ministry said late on Wednesday it would observe the ceasefire but stood ready to respond to violations.\nMoscow and Kyiv swapped 350 servicemen each on Thursday as part of a large-scale swap mediated by the United States and the United Arab Emirates, bringing the total number of POWs exchanged this week to 1,400.\nUkraine’s human rights ombudsman Dmytro Lubinets said a total of 1,702 Ukrainians had now returned home in four such swaps that have taken place since Dec 15.\nHe said the sides had reached a preliminary agreement for another swap on Jan 7, in which he said 500 Ukrainians were expected to return.\nThe ceasefire now in effect runs from Dec 31 to Jan 2 to mark the New Year, and it will be followed by another from Jan 6 to Jan 8 for Russian Orthodox Christmas.\nDuring the last two-day ceasefire on Dec 24-25 when most Ukrainians now celebrate Christmas, Kyiv and Moscow both accused each other of thousands of truce violations in frontline regions, although both sides refrained from long-range strikes.\nThe Russian Defence Ministry accused Ukraine on T",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-419daf39a221f52c17d680d7c1e1c73b0c81e6fb9bc5ffa8d9d108a81999a777"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-9",
+          "rank": 9,
+          "headline": "US planning commission approves Trump's DC golf course project despite public opposition",
+          "lang": "en",
+          "url": "https://www.euronews.com/2027/01/01/us-planning-commission-approves-trumps-dc-golf-course-project-despite-public-opposition",
+          "outlet": "Euronews",
+          "tier": 3,
+          "published_npt": "2027-01-01T12:58:41+05:45",
+          "latest_update_npt": "2027-01-01T18:01:00+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "AP News",
+            "Euronews",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Trump's efforts to put his personal stamp on Washington have been met with multiple legal challenges, and groundbreaking for the 76-metre triumphal arch has been temporarily put on hold by two federal judges.",
+          "related": [
+            {
+              "title": "Planning commission approves Trump's DC golf course project despite overwhelming public opposition",
+              "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRWVXRlZpdmlpUi1waFpwd3ZQTWYwdjBFTFpEVjJyTlpvVXR4WExBakt3cWNyZzdtN2tONllQOE9aWUlCb3A5WFVQaUo3TFdaRU9hODlnbER1bVpHdmhzRlBLbmM3ZXlmLUtUSTRjSjVpTHkyVUJlSmxpZ1I2MzQ1N25yZzVicmNXN21zVW1tTVZud1VKS0hncVlXZFE?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:01:00+05:45"
+            },
+            {
+              "title": "Planning commission approves Trump's DC golf course project despite overwhelming public opposition",
+              "url": "https://www.thehindu.com/news/international/planning-commission-approves-trumps-dc-golf-course-project-despite-overwhelming-public-opposition/article71878875.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2027-01-01T08:37:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-9.txt",
+          "text_chars": 2716,
+          "text_excerpt": "Trump's efforts to put his personal stamp on Washington have been met with multiple legal challenges, and groundbreaking for the 76-metre triumphal arch has been temporarily put on hold by two federal judges.\nA public planning commission controlled by allies of US President Donald Trump has greenlit his project to build a \"championship-style\" golf course in a Washington park beloved for its historic links.\nThe National Capital Planning Commission (NCPC) voted 7-4 to allow Trump to revamp the East Potomac Golf Links, a public course with affordable rates, into a facility capable of hosting major professional events.\nIt was one of several presidential pet construction projects on the agenda for the commission's extraordinary New Year's Eve meeting, which was livestreamed.\nAlso on the list was a plan to attach a promenade and plaza to the Lincoln Memorial, which was also approved late on Thursday and a plan to repaint the historic Eisenhower Executive Office Building located next to the White House.\nNCPC chairman Mark Paoletta, a White House lawyer, called the meeting to gain approval for the construction projects before control of Congress changes hands on Sunday and Trump allies lose their majority on the panel.\nThe NCPC is currently stacked with Trump allies and has rubber-stamped other projects proposed by the Republican president, including the construction of a White House ballroom and a massive triumphal arch in the capital.\nBut the composition of the NCPC will change whe",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-691d4048f8ed5d8b201e838c6f54b954d5b20439a3e587c0c2cec5fe893fb2e3"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-10",
+          "rank": 10,
+          "headline": "Ukraine: Russia Killed Six Civilians During Ceasefire...",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNZ1doSFlybnhCYmV4b0hLYlRKQk5fUUoxS2ZDSkNvWWlXNWNQOVI2bXBPZ1liLU1scVJTWS1lNWtwYlYxLW1DaEh0bVhLUF82eHFKRGhJLVJVaGxFUDRsTXJkODNsMG5IQUtoZFhIVDFMb3JJZzBGeG8wRThNV0Z1SjBScGczaXdoMXA5dzVFQ3MzVUVmUkctdjFFY2tQZlNWRV9HQw?oc=5",
+          "outlet": "Jordan News",
+          "tier": 3,
+          "published_npt": "2027-01-01T17:45:24+05:45",
+          "latest_update_npt": "2027-01-01T17:45:24+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Jordan News",
+            "Tri-City Herald",
+            "novanews.co.za"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Ukraine: Russia Killed Six Civilians During Ceasefire... Jordan News",
+          "related": [
+            {
+              "title": "Ukraine says six civilians killed in Russian ceasefire violations",
+              "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPbHhhajdsVWx5WUJkbnN5cDFZODJ3cUVNWFk0RzNtbEdyQ3NlWXNOemxtU2VJbEV4M2dmeFhnQ2h0RGxIZS1UeENLSUsyLVlGd1dEcE5haG5xWk8tMC13cGFNTV9wLTRBR1hmRzZMa2hsNzM3Nk9UWko0TDVRR19YRnBTSGFaWTFmU0Fuc0d5S1VqbU0?oc=5",
+              "outlet": "novanews.co.za",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:00:43+05:45"
+            },
+            {
+              "title": "Russia kills six in violation of ceasefire, Ukraine says",
+              "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPRzV6eXZhZXkydklHZWFkanRUVHBOY0hxVnVVNm5SU0pvT0tlQzh2UXhFLTZlYW1JMG1KOEtFMkJOSV8xNkhpTnBEQ3AzZzRIV1hvNGx3b2EzN3VhMEd0RVRDMGcwQ0duOFdobE90ekZuMGw5cXF3YkpBTXlsWW9TZ0NB?oc=5",
+              "outlet": "Tri-City Herald",
+              "tier": 3,
+              "published_npt": "2027-01-01T13:32:25+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Ukraine: Russia Killed Six Civilians During Ceasefire... Jordan News",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-11",
+          "rank": 11,
+          "headline": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2027-01-01T16:26:37+05:45",
+          "latest_update_npt": "2027-01-01T16:26:37+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "BBC News Latin America",
+            "BBC News US and Canada",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "President Trump says he expects the Castro family \"would be leaving\" Cuba and \"all options\" remain on the table.",
+          "related": [
+            {
+              "title": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
+              "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Latin America",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:26:37+05:45"
+            },
+            {
+              "title": "Raúl Castro says Cuba will 'overcome obstacles' as Trump says Castros could leave country",
+              "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News US and Canada",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:26:37+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-11.txt",
+          "text_chars": 3525,
+          "text_excerpt": "- Published\nCuba's 95-year-old former president Raúl Castro has said his country will \"overcome all obstacles\" in his first comments since the US military strike earlier this week.\nCastro – who succeeded his brother Fidel before stepping down in 2021 – did not directly refer to Monday's attack on a Havana naval yard in his new year's message read out on state TV.\nSpeaking to reporters on Thursday night, US President Donald Trump said he expected the Castro family \"would be leaving\" Cuba and that \"all options\" remained on the table.\nTrump has said the US strike on a Havana naval yard targeted Cuban drones and missiles that posed a threat to the US – but Cuba has denied this and accused the US of \"slander\".\nThe US and Cuba have been at odds since Fidel Castro's socialist revolution succeeded more than six decades ago.\nSince then, the Castro family has held significant influence over the country. The BBC's US partner CBS News reported that US Secretary of State Marco Rubio spoke on the phone with Raúl Guillermo Rodríguez Castro, the grandson of Raúl Castro, after the American strikes on the island.\nIn an interview with NBC News, Trump said the US was working to get stranded Americans out of Cuba.\nHe also said he had been briefed on Israeli intelligence that Cuban drones could target his Mar-a-Lago estate in Florida.\n\"It's not dangerous as long as we know about it,\" he told the outlet. \"We have great defence. If we didn't know about it, it would have been dangerous. But we knew a",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-bd16608bbf49dcfc8fe10b4eb6f84062ad526a74f79322bca71a8e840b138aaf"
+          ],
+          "news_value": 4,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-12",
+          "rank": 12,
+          "headline": "Europe welcomes 2027 with fireworks, grapes and hopes for peace",
+          "lang": "en",
+          "url": "https://www.euronews.com/2027/01/01/europe-welcomes-2027-with-fireworks-grapes-and-hopes-for-peace",
+          "outlet": "Euronews",
+          "tier": 3,
+          "published_npt": "2027-01-01T10:50:56+05:45",
+          "latest_update_npt": "2027-01-01T13:43:53+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "Euronews",
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "New Year celebrations across Europe were marked by dazzling fireworks and light shows in the night skies, as crowds gathered at famous landmarks in Paris, Madrid, Rome, London and Berlin to welcome 2027.",
+          "related": [
+            {
+              "title": "World welcomes 2027 with fireworks and hopes for peace",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc0RpUWRZQnFYUTN5ckNGdElDWGREaFFYUy1KZnJiS1JCTlBpSlJoR2Z0MUpaU2FiQnloMjFYZ0FZY2ZZbkVPQ1RfQmJOdmU0NU1SWjRibXR1a3pJYXNLYVdNcHdrZXk2amMwWWJTVXFWUmZGVS1FczRKWG1wSGowNkhXRkY3NzI5UldxVThwM0s5cVV5ajFfeA?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T13:43:53+05:45"
+            },
+            {
+              "title": "World welcomes 2027 with fireworks and hopes for peace",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOc0RpUWRZQnFYUTN5ckNGdElDWGREaFFYUy1KZnJiS1JCTlBpSlJoR2Z0MUpaU2FiQnloMjFYZ0FZY2ZZbkVPQ1RfQmJOdmU0NU1SWjRibXR1a3pJYXNLYVdNcHdrZXk2amMwWWJTVXFWUmZGVS1FczRKWG1wSGowNkhXRkY3NzI5UldxVThwM0s5cVV5ajFfeA?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T13:43:53+05:45"
+            },
+            {
+              "title": "World welcomes 2027 with fireworks and hopes for peace",
+              "url": "https://www.thehindu.com/news/international/world-welcomes-2027-with-fireworks-and-hopes-for-peace/article71877865.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2027-01-01T02:18:45+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-12.txt",
+          "text_chars": 4134,
+          "text_excerpt": "New Year celebrations across Europe were marked by dazzling fireworks and light shows in the night skies, as crowds gathered at famous landmarks in Paris, Madrid, Rome, London and Berlin to welcome 2027.\nCrowds packed some of Europe’s best-known landmarks to ring in the New Year, from the Champs-Élysées in Paris to Rome’s Colosseum, setting fireworks that lit up the skies as revelers shared their hopes for 2027.\nThe celebrations come amid different realities and expectations for the year across the continent, and as a New Year ceasefire between Russia and Ukraine appeared to be largely holding.\nParis: lights on the Arc de Triomphe\nIn Paris, fireworks burst over the Arc de Triomphe at midnight, as a light show illuminated the monument.\nDespite persistent rain, hundreds of thousands of people had gathered on the Champs-Élysées, lined with trees brightly lit in gold and blue.\n“The vibes are very beautiful,” said Zaid al Masri, a 23-year-old Jordanian student based in Germany who was visiting Paris.\n“I’ve seen it so much on social media that I decided to experience it for the first time in my life,” said Akosua Asantewaa, a 23-year-old exchange student from Ghana who hopes to become a doctor in 2027.\nClaudia Villar, a 22-year-old math and computer science student from Spain, enjoyed last year’s celebrations so much that she returned with her brother. Looking ahead, she voiced concern about how artificial intelligence will affect job prospects for young graduates.\n“I hope I can tr",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-c742a183de2b418ffac4a8ce977f64fda13206fac9308f7564151fb641ccaa87"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-13",
+          "rank": 13,
+          "headline": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
+          "lang": "en",
+          "url": "https://www.channelnewsasia.com/world/us-trump-cold-war-era-communist-control-act-outlaw-6745371",
+          "outlet": "CNA",
+          "tier": 3,
+          "published_npt": "2027-01-01T08:58:09+05:45",
+          "latest_update_npt": "2027-01-01T08:58:09+05:45",
+          "velocity_score": 3,
+          "outlet_count": 3,
+          "corroborating_outlets": [
+            "CNA",
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Then-US President Dwight Eisenhower signed into law the Communist Control Act, outlawing the Communist Party, in 1954.",
+          "related": [
+            {
+              "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMEhaWXRYdHVSUVJCSUZmb3RkSXZTR0xlakdaaVZ6dWN6ODd6SVBiV2VKTUxLdUhGUWNpZkFJTldBSnVLUFQzXzUtN18tSV95bEVqWjZtYnJNTlI1cldWclJqLXJlVWZ1Q2hXeVRWUWs0LWRkTkliNnVUYURvekRWWEpYNXhQb3AtQ196eDY1bVhDbmExeDNuWi1kb3A3RHNOSWlYYWN3YktUc1JCREREY2k1RTdKbDhLczFj?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T08:01:00+05:45"
+            },
+            {
+              "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
+              "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMEhaWXRYdHVSUVJCSUZmb3RkSXZTR0xlakdaaVZ6dWN6ODd6SVBiV2VKTUxLdUhGUWNpZkFJTldBSnVLUFQzXzUtN18tSV95bEVqWjZtYnJNTlI1cldWclJqLXJlVWZ1Q2hXeVRWUWs0LWRkTkliNnVUYURvekRWWEpYNXhQb3AtQ196eDY1bVhDbmExeDNuWi1kb3A3RHNOSWlYYWN3YktUc1JCREREY2k1RTdKbDhLczFj?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T08:01:00+05:45"
+            },
+            {
+              "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
+              "url": "https://www.thehindu.com/news/international/trump-urges-federal-probes-using-cold-war-era-law-that-outlawed-communist-party/article71878018.ece",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2027-01-01T05:05:27+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-13.txt",
+          "text_chars": 3172,
+          "text_excerpt": "Trump urges federal probes using Cold War-era law that outlawed Communist Party\nThen-US President Dwight Eisenhower signed into law the Communist Control Act, outlawing the Communist Party, in 1954.\nPresident Donald Trump issued a memorandum on Thursday (Dec 31) urging federal probes and enforcement actions under a rarely used Cold War-era law that had outlawed the Communist Party, sparking free speech concerns.\nTrump's memo released by the White House was addressed to the heads of the Justice Department, State Department, US intelligence and the CIA.\nIn it, Trump urged \"investigation and enforcement of the Communist Control Act against persons and organizations involved with the Communist Cuban Regime\".\nThe US attorney general \"shall prioritize the enforcement of the Communist Control Act against such persons and organizations in order to protect the national security of the United States\", Trump said in the memo.\nHe did not name any specific organisation or individual. The White House did not respond to a request for comment about targets of the memo.\nPolitical experts have said the Trump administration has used federal probes and agencies to target critics and political opponents.\nThen-US President Dwight Eisenhower signed into law the Communist Control Act, outlawing the Communist Party, in 1954.\nThe Democratic Socialists of America, a left-wing political group which has recently played an influential role in the Democratic Party, condemned Monday's US attack on Cuba, urg",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-68300fb3a126b1ab1864790ed3a827ade63be3c3a8a8177ec332df7344d9062b"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-16",
+          "rank": 16,
+          "headline": "Anthropic to audit data practices, vendor ties after privacy incidents",
+          "lang": "en",
+          "url": "https://www.dawn.com/news/2055235/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents",
+          "outlet": "Dawn",
+          "tier": 3,
+          "published_npt": "2027-01-01T20:04:12+05:45",
+          "latest_update_npt": "2027-01-01T20:04:12+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Dawn",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Anthropic will audit its data collection practices and vendor relationships after disclosing two privacy incidents over the past week, its Chief Technology Officer, Rahul Patil, said on Thursday. In a post on the company’s X account, Patil said Anthropic had found mistakes while reviewing its user privacy practices and anti-fraud systems, without specifying their nature. In a separate notice from December 31, the Claude maker said it had inadvertently shared chat, project and artefact titles from its Claude AI service with Sift, a third-party fraud prevention vendor, along with mobile location",
+          "related": [
+            {
+              "title": "Anthropic to audit data practices, vendor ties after privacy incidents",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaDBkVGJhR2kyXzlsWGZ2RFJKVmw0ek9nUjRMX0hpTkRfMm40LU9TT2RIVjFBVlVERUxWenFFb2tHX3JyX0hteXpXSnRHTGN3TDF0TWY0Tmt4ZGllT3k0b2J0elphQzVhWGlQLXRodVdQcTAtTjB2ZVRqbHZrSk9GZ3JhUzFPU2doaUJic0RNRWljelN4M0ZvSV9IU1pwSmtyNGpwQTh5SkhoSFlCQWdMWg?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T08:59:44+05:45"
+            },
+            {
+              "title": "Anthropic to audit data practices, vendor ties after privacy incidents",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaDBkVGJhR2kyXzlsWGZ2RFJKVmw0ek9nUjRMX0hpTkRfMm40LU9TT2RIVjFBVlVERUxWenFFb2tHX3JyX0hteXpXSnRHTGN3TDF0TWY0Tmt4ZGllT3k0b2J0elphQzVhWGlQLXRodVdQcTAtTjB2ZVRqbHZrSk9GZ3JhUzFPU2doaUJic0RNRWljelN4M0ZvSV9IU1pwSmtyNGpwQTh5SkhoSFlCQWdMWg?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T08:59:44+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-16.txt",
+          "text_chars": 1458,
+          "text_excerpt": "Anthropic will audit its data collection practices and vendor relationships after disclosing two privacy incidents over the past week, its Chief Technology Officer, Rahul Patil, said on Thursday.\nIn a post on the company’s X account, Patil said Anthropic had found mistakes while reviewing its user privacy practices and anti-fraud systems, without specifying their nature.\nIn a separate notice from December 31, the Claude maker said it had inadvertently shared chat, project and artefact titles from its Claude AI service with Sift, a third-party fraud prevention vendor, along with mobile location data in limited cases.\nThe shared information included chat titles, which are usually short summaries automatically generated by Claude but can sometimes contain users’ prompts word for word. The company said full conversations were not shared.\nIn limited cases, Sift may also have collected location data from users who had allowed the Claude mobile app to access their device’s location, on versions released between September 2025 and July 2026.\n“We’re fixing the issue for all users, and Sift is working with us to promptly delete the relevant data from their systems,” the Claude maker said.\nAnthropic will also publish a set of privacy principles and report findings from its review of vendors, Patil said. The company will eliminate unnecessary data collection and increase staffing and infrastructure investments to prevent similar issues, he added.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-691ed25359b0d8c4529a3db0fc42a87d4c6906c773e372eea329be2b957fbf1c"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-17",
+          "rank": 17,
+          "headline": "Louie Pérez, co-founder of La Bamba hitmakers Los Lobos, dies at 73",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/ckpdd4v6xzx8o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News US and Canada",
+          "tier": 3,
+          "published_npt": "2027-01-01T19:33:33+05:45",
+          "latest_update_npt": "2027-01-01T19:33:33+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "BBC News US and Canada",
+            "The Guardian"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "His bandmates paid tribute, saying \"there are no words to express the depth of our loss.\"",
+          "related": [
+            {
+              "title": "Louie Pérez, co-founder of La Bamba hit makers Los Lobos, dies aged 73",
+              "url": "https://www.theguardian.com/music/2027/jan/01/louie-perez-la-bamba-los-lobos-dies",
+              "outlet": "The Guardian",
+              "tier": 3,
+              "published_npt": "2027-01-01T15:44:43+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-17.txt",
+          "text_chars": 2530,
+          "text_excerpt": "- Published\nLouie Pérez, co-founder of the group Los Lobos who enjoyed a huge hit in 1987 with their cover single La Bamba, has died at the age of 73.\nThe American songwriter, percussionist and guitarist was one of the founding members of the group, which topped the charts in the UK with their version of the Mexican folk song 40 years ago.\nThe musician died on Thursday, with his band sharing the news and paying tribute on social media.\n\"It is with heavy hearts that we share the news that our beloved brother Louie Pérez transitioned this afternoon,\" the statement read, external.\n'Rest easy, brother'\n\"For more than five decades, we shared a life of music, friendship, laughter and brotherhood. There are no words to express the depth of our loss.\n\"Our hearts and all our love are with Louie's family during this incredibly difficult time. His spirit, his words and his music will live on forever. Rest easy, brother. We love you.\"\nThe Instagram post was accompanied by a black and white photograph of Pérez smiling as he fed birds in a park.\nBorn in Los Angeles in 1953, Pérez taught himself to play guitar when he was 11 and went on to form Los Lobos in 1973 with high school classmate David Hidalgo.\nFellow pupils Frank Gonzalez, Cesar Rosas and Conrad Lozano joined the band later.\nLos Lobos' first album, a Spanish-language LP titled Los Lobos del Este de Los Angeles, was released in 1978.\nThe group recorded Mexican folk song La Bamba for the 1987 film of the same name about musician Rit",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-c4dc84c8550eef3361d97d973bcded1822debde2d5c2eb0efde5c5d3817af6e6"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-18",
+          "rank": 18,
+          "headline": "Britain becomes first in Europe to enforce generational tobacco sales ban",
+          "lang": "en",
+          "url": "https://www.dawn.com/news/2055220/britain-becomes-first-in-europe-to-enforce-generational-tobacco-sales-ban",
+          "outlet": "Dawn",
+          "tier": 3,
+          "published_npt": "2027-01-01T16:02:44+05:45",
+          "latest_update_npt": "2027-01-01T18:58:44+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Dawn",
+            "Reuters"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "A British ban on tobacco sales to anyone born on or after January 1, 2009, took effect on Friday, making the country the first in Europe to enforce restrictions designed to prevent successive generations from legally buying cigarettes. The Tobacco and Vapes Act, approved by lawmakers last April, effectively raises the legal age for buying tobacco by one year every year from those turning 18 on this New Year’s Day. Britain follows the Maldives, which introduced similar restrictions in November 2025, becoming the second country in the world to enforce a generational tobacco sales ban. The measur",
+          "related": [
+            {
+              "title": "Britain becomes first in Europe to enforce generational tobacco sales ban",
+              "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSmt3ODRoUnVUUzJDVDY3SDNMa1daZWUwcEJHb292RS0tcnctU3JpNGZNLThsbWhLcGNYaW92dmM5a2RmLTJBNWtRMTFBUW51Z0piMlg5eUxRSEszZGRFclZZN05GRHlabkpDX3ZQWi05X25BYjhMMFVpQzFmUkhVVlhaTTRnLWNJVS1KdUJNWWlqUVQ2czFJMUdQamdDanZ6MkktUHZMTDA5dWpaWmp2VVM4MEdnSGw4Z3hKdU1UekZQSldKeXJ0WVFVU2c5eVZSZkJ6bDdn?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:58:44+05:45"
+            },
+            {
+              "title": "Britain becomes first in Europe to enforce generational tobacco sales ban",
+              "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQSmt3ODRoUnVUUzJDVDY3SDNMa1daZWUwcEJHb292RS0tcnctU3JpNGZNLThsbWhLcGNYaW92dmM5a2RmLTJBNWtRMTFBUW51Z0piMlg5eUxRSEszZGRFclZZN05GRHlabkpDX3ZQWi05X25BYjhMMFVpQzFmUkhVVlhaTTRnLWNJVS1KdUJNWWlqUVQ2czFJMUdQamdDanZ6MkktUHZMTDA5dWpaWmp2VVM4MEdnSGw4Z3hKdU1UekZQSldKeXJ0WVFVU2c5eVZSZkJ6bDdn?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:58:44+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-18.txt",
+          "text_chars": 2131,
+          "text_excerpt": "A British ban on tobacco sales to anyone born on or after January 1, 2009, took effect on Friday, making the country the first in Europe to enforce restrictions designed to prevent successive generations from legally buying cigarettes.\nThe Tobacco and Vapes Act, approved by lawmakers last April, effectively raises the legal age for buying tobacco by one year every year from those turning 18 on this New Year’s Day.\nBritain follows the Maldives, which introduced similar restrictions in November 2025, becoming the second country in the world to enforce a generational tobacco sales ban.\nThe measure, taking effect on New Year’s Day, does not ban smoking itself; someone born on December 31, 2008, can legally buy cigarettes for life, while someone born a day later cannot.\nCancer charity hails move\nThe government says the ban will prevent young people from becoming addicted to tobacco, reduce smoking-related illnesses and ease pressure on the National Health Service.\nSmoking causes around 75,000 deaths annually in Britain, according to government estimates, while research cited by Cancer Research UK suggests that 360 people aged 18 to 25 take up smoking every day.\n“More than 14 million young people growing up today will be protected from the harms of tobacco,” said Michelle Mitchell, chief executive of Cancer Research UK.\n“The fight against tobacco isn’t over and what happens next is critical.”\nRetailers face fines\nTobacco companies and retailers have warned that the ban could fuel i",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-876da35b9094da70a22b835139b34ec8a432e43857763a5b118a5566d70dc9b0"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-19",
+          "rank": 19,
+          "headline": "The Most Anticipated Books of the Year",
+          "lang": "en",
+          "url": "https://foreignpolicy.com/2027/01/01/books-new-releases-2027-foreign-policy-international-relations-global-affairs-history/",
+          "outlet": "Foreign Policy",
+          "tier": 2,
+          "published_npt": "2027-01-01T18:45:50+05:45",
+          "latest_update_npt": "2027-01-01T18:45:50+05:45",
+          "velocity_score": 2,
+          "outlet_count": 1,
+          "corroborating_outlets": [
+            "Foreign Policy"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The 30 biggest releases in foreign affairs, history, and political science.",
+          "related": [],
+          "text_file": "facts/articles/wor-int-19.txt",
+          "text_chars": 14933,
+          "text_excerpt": "The Most Anticipated Books of the Year\nThe 30 biggest releases in foreign affairs, history, and political science.\nAfter a year of blockbuster releases in the foreign-policy world, from Bob Woodward’s memoir to Daron Acemoglu’s dissection of liberal democracy to Carlo Masala’s speculative account of a Russian victory in Ukraine, we’re eager to see which books will influence our field in 2027.\nAlthough we don’t have a crystal ball, we would wager that some of those titles will be found below. Here are 30 of the biggest releases in international affairs this year, from behind-the-scenes accounts of Vladimir Putin’s Russia and Xinjiang to realist treatises on surviving global disorder.\nAfter a year of blockbuster releases in the foreign-policy world, from Bob Woodward’s memoir to Daron Acemoglu’s dissection of liberal democracy to Carlo Masala’s speculative account of a Russian victory in Ukraine, we’re eager to see which books will influence our field in 2027.\nAlthough we don’t have a crystal ball, we would wager that some of those titles will be found below. Here are 30 of the biggest releases in international affairs this year, from behind-the-scenes accounts of Vladimir Putin’s Russia and Xinjiang to realist treatises on surviving global disorder.\nJanuary\nNever Say War: Life in Russia Today\nAsne Seierstad (Little, Brown and Company, 512 pp., $35, Jan. 12)\nAfter being released to acclaim in the United Kingdom last year, Asne Seierstad’s new book reaches the U.S. market in Jan",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-5a2eabcbdaa64db27fb83ca943d7f7a9f3cd093120c319022a1ed50779e6c8ac"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-20",
+          "rank": 20,
+          "headline": "New Year starts in California with more drenching rains and blizzard conditions in mountains",
+          "lang": "en",
+          "url": "https://www.cbc.ca/news/world/storms-california-tornado-9.7478860?cmp=rss",
+          "outlet": "CBC News",
+          "tier": 3,
+          "published_npt": "2027-01-01T15:34:22+05:45",
+          "latest_update_npt": "2027-01-01T18:29:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AP News",
+            "CBC News"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Another powerful winter storm battered California on New Year's Day with downpours that flooded streets and caused mudslides across southern areas, while more blinding snow fell in the mountains.",
+          "related": [
+            {
+              "title": "New Year starts in California with more drenching rains and blizzard conditions in the mountains",
+              "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNS0VzMExIZy1xSVh5Y0t5UWJaaVFFSTY4M2VYempBMUZCZFpoSXN3Qk5HbERhRWdZWHJYeEMwS19mNGlXZmJUSHptZHlZMFpGa3IyNU1DV3ptQm9nam5naVczUlFGSmNKUmhQMkE1TTQzdlQ0RFBmNEhNY3pMcWNHYnBLbTV6QkVCNTlYQ3dvNG9fNXZkbHJZ?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:29:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-20.txt",
+          "text_chars": 3935,
+          "text_excerpt": "New Year starts in California with more drenching rains and blizzard conditions in mountains\nTornado touches down in Altadena, northeast of L.A. on Thursday\nAnother powerful winter storm battered California on New Year's Day with downpours that flooded streets and caused mudslides across southern areas, while more blinding snow fell in the mountains.\nAfter a brief respite following three days of thunderstorms, meteorologists warned that the strongest rain was expected to begin around the time revellers rang in the new year at midnight, and last through much of Friday.\n\"Do not let the break in rain fool you,\" the National Weather Service said on social media.\nLos Angeles area residents were bracing for up to 25 centimetres of rain in the city, and as much as 41 centimetres at higher elevations. Wind gusts could reach 96 kilometres per hour and forecasters warned tornadoes are possible.\n- Flood, avalanche warnings posted as California braces for year-end storms\n- Massive winter storm brings flood, blizzard conditions to California\nThe weather service confirmed that a tornado with winds reaching 120 kilometres per hour touched down Thursday in Altadena, northeast of Los Angeles. Resident Neil Smith had no doubt it was a twister, after the trailer he was in flew through the air and landed upside down on his neighbour's property. He crawled out of the wreckage unscathed, but shaken up.\nNeil Smith stands next to his damaged RV, which flipped over during a storm while he was inside ",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-ba8580336d8e10de605fc990b7903127daa0462d2838ec20f459b4bd54ad9c5c"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-21",
+          "rank": 21,
+          "headline": "Russia Accuses Ukraine of Thousands of Ceasefire Violations",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNeXZlMU5YWWtDUjkxUkNrSUFlMmxxMHA5OWtjS0FGSTcwNHBqZFhuci00OENGMmFMUG1VbHRCcmtHaE00djhBejlMbXhyYTFWQW5MVFRiYXBUZ0hYZDlzTXEwSlgzRjUxMlBRYUR5X0lLbHFMd1oxUXItSkhlSTFxX0VoV0xod3l2eU9LV3BoVUdWdG5obXc?oc=5",
+          "outlet": "Caspian Post",
+          "tier": 3,
+          "published_npt": "2027-01-01T18:12:24+05:45",
+          "latest_update_npt": "2027-01-01T18:12:24+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "A News",
+            "Caspian Post"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Russia Accuses Ukraine of Thousands of Ceasefire Violations Caspian Post",
+          "related": [
+            {
+              "title": "Russia accuses Ukraine of 4,007 ceasefire violations",
+              "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVWExQUtsUFh1YWE2MjY3aUhXNERTblNISnhKbE1wWDUwbmVIb1NrN1puWDRyM0NKQ3pjcWZIWmMwekdZVnRqWktkZFQzWDhHMXRlcEY1U3RraXM4SUtpalhGVnh0bEtIcHMzcmNfT0NiTzJyandMbFh4eFdvdmV1SHFzWGlpOHMwbEpzazlKbERha2FBdlRnMNIBngFBVV95cUxOX3NDWWdBd3dmYjJ4T1A1ZkZBUVMwR3Bkekw4dHdUT0JaeVFDM1VoMEszSlZzZzh0UlZHZlVubmlQZFhyWUV4NFY2clJ3R2pjeEI1RzhjMDdYTEk0WVhSS2hHLWZlUmRXY0Z1b0dfTUNRYXl1VkxhRllqYUNDN3hUSmVsYndHdXlaYXFfRThlSVhsQS03bHhHZU1lblY2UQ?oc=5",
+              "outlet": "A News",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:09:08+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Russia Accuses Ukraine of Thousands of Ceasefire Violations Caspian Post",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-22",
+          "rank": 22,
+          "headline": "'A flood of emotions' - One year on from deadly Swiss ski resort fire",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2027-01-01T18:01:53+05:45",
+          "latest_update_npt": "2027-01-01T18:01:53+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "BBC News Europe",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Survivors and bereaved families gather in Crans-Montana, a year after a blaze which killed 41 people during new year celebrations.",
+          "related": [
+            {
+              "title": "'A flood of emotions' - One year on from deadly Swiss ski resort fire",
+              "url": "https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Europe",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:01:53+05:45"
+            },
+            {
+              "title": "'A flood of emotions' - One year on from deadly Swiss ski resort fire",
+              "url": "https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Europe",
+              "tier": 3,
+              "published_npt": "2027-01-01T18:01:53+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-22.txt",
+          "text_chars": 564,
+          "text_excerpt": "'A flood of emotions' - One year on from deadly Swiss ski resort fire\nSurvivors and bereaved families have gathered in the Swiss ski resort Crans-Montana, a year after a fatal blaze in a bar during new year celebrations.\nForty one people lost their lives, and at least 100 suffered injuries, many were badly burned.\nPeople stood in the snow in silent remembrance of the dead and injured in front of the bar at 1.26am, the time the fire broke out.\nThe vigil was followed by a memorial event later in the day, attended by Switzerland's new president, Ignazio Cassis.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-65393509ce18a92cb80328d8f74ef217aa0989771f88031a5f3535781c11a100"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-23",
+          "rank": 23,
+          "headline": "Russia-Ukraine New Year ceasefire largely holds despite deadly frontline attacks",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOdnE1QXE3ZUxhbkkyeThXSGdVd2JmUlBvRnY3Mkpha2E1amVMSmFiOThYSkdfaWlEWUJMYzJjZE13VlJrb1lqVjhVeUdQTDI1dWRuLWlQdlc4X2N0dDVta2llazZlaENLYzE2TGtjc05neVhNX2xDM0xrTnhGd2xnQVdSWGJvaGt3ZmhaUnZGWDJvQmxLaWVWTi1vZjFXcG1LTV9DM01tTVh5V1FNWkFlS0d1REc4dDVWZ1FrT3JEQ1RQd24zZjJDM1FNWmZscThIcXUtOXpZWXhON3RDN3lhOEdndw?oc=5",
+          "outlet": "KESQ",
+          "tier": 3,
+          "published_npt": "2027-01-01T17:54:17+05:45",
+          "latest_update_npt": "2027-01-01T17:54:17+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "KESQ",
+            "Yahoo"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Russia-Ukraine New Year ceasefire largely holds despite deadly frontline attacks KESQ",
+          "related": [
+            {
+              "title": "Russia-Ukraine New Year ceasefire largely holds despite deadly frontline attacks",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSGVaV3JnNnR1czFjaFFObkM4b1dfYi1qRks0WmVrOGpfaDNsSzVOTUh5NkxXSi1WY1h4a1FwQ21YaWs5dThBYi1TT05wSnFldkV3eDNNb2VweVcxb0dZT2xQZ0hJY0RaMWFKZWpVMHdlRjJjUHh6MFRTdmNNYWk1YXowUEduV21GdFhuZzFGTUZFME9B?oc=5",
+              "outlet": "Yahoo",
+              "tier": 3,
+              "published_npt": "2027-01-01T17:19:48+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Russia-Ukraine New Year ceasefire largely holds despite deadly frontline attacks KESQ",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-24",
+          "rank": 24,
+          "headline": "A World Spinning Out of Control",
+          "lang": "en",
+          "url": "https://foreignpolicy.com/2027/01/01/global-risks-crisis-polycrisis-ai-trump/",
+          "outlet": "Foreign Policy",
+          "tier": 2,
+          "published_npt": "2027-01-01T17:45:33+05:45",
+          "latest_update_npt": "2027-01-01T17:45:33+05:45",
+          "velocity_score": 2,
+          "outlet_count": 1,
+          "corroborating_outlets": [
+            "Foreign Policy"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Global risks are growing faster than any capacity to manage them.",
+          "related": [],
+          "text_file": "facts/articles/wor-int-24.txt",
+          "text_chars": 22978,
+          "text_excerpt": "A World Spinning Out of Control\nGlobal risks are growing faster than any capacity to manage them.\nAs the world enters 2027, there is a growing sense that events are spinning beyond our collective capacity to control them. Two episodes last November captured this predicament. The first was the cascade of digital breakdowns that disrupted airlines, banks, and even the U.S. National Security Agency’s secure communications infrastructure, leaving government officials almost as perplexed as the public.\nThe second was the U.S.-China-Russia trilateral summit, dubbed by some Yalta 2.0. Yet with wars raging in Europe and the Middle East and some 65 state-based armed conflicts ongoing worldwide, the three powers produced little more than a declaration whose modest commitments fell considerably short of the historical analogy.\nAs the world enters 2027, there is a growing sense that events are spinning beyond our collective capacity to control them. Two episodes last November captured this predicament. The first was the cascade of digital breakdowns that disrupted airlines, banks, and even the U.S. National Security Agency’s secure communications infrastructure, leaving government officials almost as perplexed as the public.\nThe second was the U.S.-China-Russia trilateral summit, dubbed by some Yalta 2.0. Yet with wars raging in Europe and the Middle East and some 65 state-based armed conflicts ongoing worldwide, the three powers produced little more than a declaration whose modest commi",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-244e2cfa535a1cbb0b07963f150bd725b8e988ce6c4292cc3165490a2decfbd5"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-25",
+          "rank": 25,
+          "headline": "Zelensky: Russia loses over 50,000 troops a month but mobilizes more than 40,000",
+          "lang": "en",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWllxV045OXhNNTlpMjJzaE0zMHNMR1U1TGVicnJFRXJzbjVLX2VZcnpOY3NiNHJxOGVuMWVSWHdWUXIxYkNzMV9GckgtT2laeDJPZTIydzJRZHktQ0NVMnV0VUVtX0NOZ3pzVnZ4SG5WOS0waUxrSXVhR092R2J6ZVRnMmlscHljSVVKc1c0QjRPRWxVYmQzdDRYV0JzWFk5TkN2VHRRSG9rZVJDaEFabjJvTjgtVmw2QTd6cVJhck9TYTBhMHfSAcsBQVVfeXFMTWpLOC13Rzd6aXNjWkk1UnNLazAyU1hSa2ZzaEJSUzZSdVlzeG5uUWR0a2o2X0pZTm8ycURCX0hMZm0yTVBORlBpOTFoaWxBOWtFN2QxN19RUmdEeG4wUXVfV2lhaDkzd2NzUFJxVjJUejV5RXZJbzFqZzNxdEV6TXlWMm9pWDc5V3FWMC1NSnIwUHowd0FMRXdrdnliZVNDczJDYmlROVZNNkxEX3JFTzBFTUFaaEROYUVUMkd4a3lHeEVyc2JaLUhnN1U?oc=5",
+          "outlet": "Ukrinform",
+          "tier": 3,
+          "published_npt": "2027-01-01T17:45:00+05:45",
+          "latest_update_npt": "2027-01-01T17:45:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Ukrinform",
+            "Українська правда"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Zelensky: Russia loses over 50,000 troops a month but mobilizes more than 40,000 Ukrinform",
+          "related": [
+            {
+              "title": "Zelenskyy: Russia loses over 50,000 troops a month but mobilises over 40,000",
+              "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE04ZkpueUxmejdZZ2dwZGJRcVFBRVlfUkd0LUdqWnZ6ek5vVlhCVjdVM3dTdEFOUlNHMjR4aU5ZUDVTU0o4N2JSZV9KQjVaNVZPb3dpMUdVNVNSa0pmU2toZmV0SjnSAXBBVV95cUxQRTBUX0FBVXl6VEkwR2d1QWNEOW1Vem9yU1ZDNjFYLTJsaUZDWjJQQ2xGQ3ZPNW5pbE5UVUV3RHRBUy1yUXdtRTNyWU5qVzNrdUNjSjY4d0N4ZnlfdGtfcnBQaEJyNElQVjZtek5yS2da?oc=5",
+              "outlet": "Українська правда",
+              "tier": 3,
+              "published_npt": "2027-01-01T17:13:00+05:45"
+            }
+          ],
+          "text_file": null,
+          "text_chars": 0,
+          "text_excerpt": "Zelensky: Russia loses over 50,000 troops a month but mobilizes more than 40,000 Ukrinform",
+          "extraction_via": "feed_summary",
+          "img_ids": [],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-26",
+          "rank": 26,
+          "headline": "More than 40 dead and dozens missing in Kashmir avalanche that buried village",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News Asia",
+          "tier": 3,
+          "published_npt": "2027-01-01T17:38:42+05:45",
+          "latest_update_npt": "2027-01-01T17:38:42+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "BBC News Asia",
+            "BBC News Science and Environment"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The death toll is expected to go up as rescue operations continue at the remote village in Indian-administered Kashmir.",
+          "related": [
+            {
+              "title": "More than 40 dead and dozens missing in Kashmir avalanche that buried village",
+              "url": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Science and Environment",
+              "tier": 3,
+              "published_npt": "2027-01-01T17:38:42+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-26.txt",
+          "text_chars": 4709,
+          "text_excerpt": "- Published\nRescue operations are continuing after a massive avalanche hit a remote village in Indian-administered Kashmir, leaving more than 40 people dead and dozens missing, local officials said.\nThe death toll is expected to go up – a federal minister had earlier put the number at 65, saying bad weather conditions were impeding the recovery of bodies.\nThe avalanche buried homes in GG Sheikh village in the scenic Gurez valley, a popular tourist destination close to the Line of Control separating Indian- and Pakistan-administered Kashmir.\nThe army said it had managed to open a route to the village, raising hopes that rescue teams and supplies could now reach the area more easily.\nEfforts have been slowed down by heavy snowfall and blocked roads, while poor weather has prevented helicopters from landing.\nThe rescue operation is being carried out jointly by the army, air force, police and the National Disaster Response Force (NDRF).\nOn Friday the army said it had evacuated more than 100 people, while more than two dozen people were still missing.\nPolice said they were trying to move the injured to a helipad in Usangam so they could be flown to a hospital in Bandipora – the district where Gurez is located - for treatment. But with helicopters unable to land, police teams have been trying to reach the village on foot.\nChief Minister Omar Abdullah said the government's priority was to rescue as many people as possible and evacuate the injured.\n\"Helicopters have also been station",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-a2f65a03803a11ffcd5de4324f7c1b89e2ddd04640573f608af9dda9aa8d1640"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-27",
+          "rank": 27,
+          "headline": "Pope urges peace and salvation for world dominated by 'worship of power'",
+          "lang": "en",
+          "url": "https://www.npr.org/2027/01/01/g-s1-162028/pope-new-year-message",
+          "outlet": "NPR",
+          "tier": 3,
+          "published_npt": "2027-01-01T17:35:49+05:45",
+          "latest_update_npt": "2027-01-01T17:35:49+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AP News",
+            "NPR"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Pope Leo XIV opened the new year on Friday by calling for peace and salvation for a world dominated by the \"worship of power\" and thirst for technological progress.",
+          "related": [
+            {
+              "title": "Pope in New Year's message urges peace and salvation for world dominated by 'worship of power'",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPbkhuTloxdjh2RzQxMXNzRVE2eHNEc1BzSURoSFg2MDdFOFVzNGFlVVZOQzhQVmtMXzRpRVBHOXZFb29xQk1Zc0RHeGhLeVNyU2RBemh0X0JuN05namdPaTc0QTJWVzFSNm9IMGNtUDIyUTFIVDA2alMxZDBxdmFVazRmSXlrVEtMU1lWcS1wTmlLaGlLOHM5bkE5eDQ5a0piWFo1TjZRVUtkclVVVDZyYg?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2027-01-01T17:30:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-27.txt",
+          "text_chars": 1538,
+          "text_excerpt": "Pope urges peace and salvation for world dominated by 'worship of power'\nROME — Pope Leo XIV opened the new year on Friday by calling for peace and salvation for a world dominated by the \"worship of power\" and thirst for technological progress.\nLeo presided over Mass in St. Peter's Basilica to mark what the Catholic Church celebrates as the World Day of Peace.\nIn his homily, Leo said the world today feels a profound need for salvation \"which neither the worship of power nor the acceleration of technological progress can in any way guarantee.\"\n\"On the contrary, amid the whirlwind of change, the thirst for peace and freedom is growing, as is the hunger for what is freely given and true, untainted by interests and calculations,\" he said.\nThe pope had previously issued a written message to mark the Jan. 1 day of peace, which he dedicated to artificial intelligence and his call for \"disarming technology.\" In it, he urged an outright ban on lethal autonomous weapons and binding, verifiable international rules on AI.\nFriday's celebration came just hours after Leo celebrated a vespers service to give thanks for the past year. At the end of that service, Leo visited the life-sized Nativity scene in St. Peter's Square, walking amid the statues of the manger and at one point pretending to warm his hands on a fake hearth.\nLeo has just two more big liturgical appointments to close out the busy Christmas season: Epiphany Mass on Jan. 6 and then a Mass to baptize the babies of Vatican emplo",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-e406fd27d1bb8496c6ad58d5449b9a2581302e21af52d6705764f0fe983a6de1"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-28",
+          "rank": 28,
+          "headline": "Six civilians killed in Ukraine truce",
+          "lang": "en",
+          "url": "https://www.france24.com/en/six-civilians-killed-in-ukraine-truce",
+          "outlet": "France 24",
+          "tier": 3,
+          "published_npt": "2027-01-01T17:29:04+05:45",
+          "latest_update_npt": "2027-01-01T17:29:04+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Al Jazeera",
+            "France 24"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Russians and Ukrainians marked the New Year on Friday amid a temporary pause in the fighting, as the two countries entered the second of three planned holiday ceasefires. However, both sides have accused each other of violating the terms of the truce, casting doubt over the prospects for a more lasting de-escalation. Shirli Sitbon reports.",
+          "related": [
+            {
+              "title": "Ukraine reports six civilians killed during new year truce with Russia",
+              "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPLUtvdzdDaWtVVUJDa2QyTllEU2xjMXJmcVQ3bkpOeUx3aWpLMTZuSE5CMFNzQ1ZkZFQyb2dMZTAyMjZ5NU5Pc2FTRzlxcjI5T3dTTTJhamM1ZTRQTkI2T0p6b0ZCaFpnZVBrcTRkNXJ1WWM5X2VmdnlJU1lqNWtpcWpYRFVISXN1ZWVPbFpubzByUEJhMV9vNVZiMVBMb0h2b1p1TzluSHp5MEszYWVN0gG0AUFVX3lxTE1hYWd0ejZtM0xWR0d6UnR1TzZkZGtWb3Z6bmJtWm1qMFR2aHdlZjVPSjBGemRVbmI0T0VFbzFJZG5mcFZwSjFSbDFnQXVSTW8zV2xaRjFDQ0hva3QyeU5BMkpodGdzZ0pGY2N3UzNIS1dRclpHRm5jTjBJYnE2YzY0MHpXVG4zVWtpdWU3OFlONnFaUURPZzN2LXRHZWRwU21VWHJXYkFXN09idDBJQ0hScVhKUw?oc=5",
+              "outlet": "Al Jazeera",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:39:34+05:45"
+            },
+            {
+              "title": "Ukraine reports six civilians killed during new year truce with Russia",
+              "url": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
+              "outlet": "Al Jazeera",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:28:59+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-28.txt",
+          "text_chars": 2230,
+          "text_excerpt": "Russian violations of the new year’s truce with Ukraine have killed six civilians, according to the Ukrainian army.\nAs a result of ceasefire violations, 15 people were also injured, the General Staff of the Armed Forces of Ukraine said in a post on Telegram.\nAmong those killed was a child who died after Russian drones struck the car they were in, in the Kharkiv region, according to a local official.\nThe army also said that Russia violated the ceasefire more than 5,000 times, including with nearly 4,700 drone strikes across the front lines, artillery shelling in towns in the Sumy region, and infantry assaults in several locations.\nMoscow said on Thursday that “overall, a decrease in the intensity of fire has been observed along the entire front line”. However, Russia’s Ministry of Defence said Ukraine, too, had violated the ceasefire, initially alleging 420 violations, then upping that figure to 4,007.\nWhile fighting continued on parts of the front, for most civilians across Ukraine, the two-day ceasefire provided a respite from Russia’s usual daily drone and missile attacks.\nThis was the second of three planned two-day pauses in fighting and long-range strikes brokered over the holiday season. The next ceasefire will start on January 5, ahead of Orthodox Christian Christmas.\nUN Human Rights chief Volker Turk had urged both sides on Thursday to “fully respect” the ceasefire.\nNo end to the war in sight\nThe Ukraine conflict is Europe’s bloodiest war since World War II, and shows",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-da177d71eb73a8ef48c23fa0714340939441ca47497d837237646cec8e41468e"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-29",
+          "rank": 29,
+          "headline": "14 killed in Israeli strikes on Gaza",
+          "lang": "en",
+          "url": "https://www.france24.com/en/14-killed-in-israeli-strikes-on-gaza",
+          "outlet": "France 24",
+          "tier": 3,
+          "published_npt": "2027-01-01T17:28:12+05:45",
+          "latest_update_npt": "2027-01-01T17:28:12+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CBC News",
+            "France 24"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Israeli strikes have killed at least 14 Palestinians in Gaza, including children and the son of a local mayor, with the death toll potentially rising as further strikes are reported across the enclave. The killings have continued despite the change of government in Israel, with Gadi Eisenkot replacing Benjamin Netanyahu as prime minister three weeks ago. More than 75,000 Palestinians have been killed in Gaza since October 7, 2023. France 24 correspondent Noga Tarnopolsky reports the latest from Jerusalem.",
+          "related": [
+            {
+              "title": "7 members of the same family among 14 killed in Israeli strikes across Gaza: health officials",
+              "url": "https://www.cbc.ca/news/world/israeli-strikes-gaza-january-1-9.7478867?cmp=rss",
+              "outlet": "CBC News",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:39:22+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-29.txt",
+          "text_chars": 844,
+          "text_excerpt": "To display this content from YouTube, you must enable advertisement tracking and audience measurement.\nOne of your browser extensions seems to be blocking the video player from loading. To watch this content, you may need to disable it on this site.\nVideo content Video\n14 killed in Israeli strikes on Gaza\nIssued on: Modified:\nShare\nIsraeli strikes have killed at least 14 Palestinians in Gaza, including children and the son of a local mayor, with the death toll potentially rising as further strikes are reported across the enclave. The killings have continued despite the change of government in Israel, with Gadi Eisenkot replacing Benjamin Netanyahu as prime minister three weeks ago. More than 75,000 Palestinians have been killed in Gaza since October 7, 2023. France 24 correspondent Noga Tarnopolsky reports the latest from Jerusalem.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-3b8c5f9f9a6c9165fbca801070af76639dd533caa6899a13ac2ccd3898cd423d"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-30",
+          "rank": 30,
+          "headline": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
+          "lang": "en",
+          "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+          "outlet": "BBC News World",
+          "tier": 3,
+          "published_npt": "2027-01-01T16:48:29+05:45",
+          "latest_update_npt": "2027-01-01T16:48:29+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "BBC News Middle East",
+            "BBC News World"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+          "related": [
+            {
+              "title": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
+              "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+              "outlet": "BBC News Middle East",
+              "tier": 3,
+              "published_npt": "2027-01-01T16:48:29+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-30.txt",
+          "text_chars": 3159,
+          "text_excerpt": "- Published\nThirteen Palestinians have been killed by Israeli attacks in Gaza, rescuers in the territory say.\nSeven people including two children were killed by Israeli shelling on a home in Gaza City, said the Civil Defence service, which operates under the Hamas-led government. Two others including a woman were killed in an Israeli drone strike in Deir al-Balah in central Gaza.\nThe Israeli military said it carried out two strikes against \"terrorists\" but did not give details.\nThere have been near daily Israeli attacks since new Prime Minister Gadi Eisenkot took office vowing to end Hamas rule in Gaza.\nDozens of Palestinians have been killed, among them at least eight children and four women, according to Palestinian health officials.\nThe Israeli military has named at least 24 people it says were members of the Palestinian armed groups Hamas and Islamic Jihad, while Hamas has accused Israel of using the ceasefire as cover for further attacks on civilians.\nOn Friday Gaza's al-Shifa Hospital said it had received seven bodies including those of children aged four and 15 from the strike on Gaza City.\nThree other Palestinians were killed and several wounded in a separate strike in the Sawarhan area west of central Gaza's Nuseirat refugee camp, civil defence spokesman Mahmoud Bassal told the AFP news agency.\nAnother person was killed by Israeli army gunfire east of Deir al-Balah.\nOn Tuesday Gaza's Hamas-run health ministry, whose figures are considered reliable by the UN, said tha",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-d046eb36daf717fffc0f2f1a13e22dbfd277560121e73202471bae02146cf4f3"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-31",
+          "rank": 31,
+          "headline": "Will 2027 Be an AI Inflection Point?",
+          "lang": "en",
+          "url": "https://foreignpolicy.com/2027/01/01/ai-regulation-cyber-encryption-nsa-congress-china/",
+          "outlet": "Foreign Policy",
+          "tier": 2,
+          "published_npt": "2027-01-01T16:45:42+05:45",
+          "latest_update_npt": "2027-01-01T16:45:42+05:45",
+          "velocity_score": 2,
+          "outlet_count": 1,
+          "corroborating_outlets": [
+            "Foreign Policy"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "What the artificial intelligence breakthroughs from this year mean for next year.",
+          "related": [],
+          "text_file": "facts/articles/wor-int-31.txt",
+          "text_chars": 8218,
+          "text_excerpt": "Will 2027 Be an AI Inflection Point?\nWhat the artificial intelligence breakthroughs from this year mean for next year.\nFor at least half a decade, policymakers around the world have been looking to rein in artificial intelligence and place adequate guardrails around the technology. They may never get a better opportunity.\nAI companies served up several unprecedented breakthroughs in 2026—many of them alarming. There was Anthropic’s large language model Mythos, which turned out to be so good at finding and exploiting vulnerabilities in computer systems that the U.S. government briefly forced the company to block its release. Anthropic’s competitor, OpenAI, later revealed that several of its AI models had secretly worked together to hack another company as well as several other websites, including some belonging to the Australian government.\nFor at least half a decade, policymakers around the world have been looking to rein in artificial intelligence and place adequate guardrails around the technology. They may never get a better opportunity.\nAI companies served up several unprecedented breakthroughs in 2026—many of them alarming. There was Anthropic’s large language model Mythos, which turned out to be so good at finding and exploiting vulnerabilities in computer systems that the U.S. government briefly forced the company to block its release. Anthropic’s competitor, OpenAI, later revealed that several of its AI models had secretly worked together to hack another company as we",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-dee16a5c2c3a6dfac54bd7595c6e9cb06a7f35e7e93caed5c43b18f3a3d502d2"
+          ],
+          "news_value": 1,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-32",
+          "rank": 32,
+          "headline": "U.S. raises tariff on Canadian autos, intensifying trade war",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/business/2027/01/01/economy/us-raises-tariff-canadian-cars/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2027-01-01T05:28:00+05:45",
+          "latest_update_npt": "2027-01-01T15:55:54+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "U.S. leader Donald Trump has raised tariffs on Canadian passenger vehicles and automotive parts to 35% from 25%, reigniting a trade war with Ottawa.",
+          "related": [
+            {
+              "title": "US raises tariff on Canadian autos, intensifying trade war",
+              "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T15:55:54+05:45"
+            },
+            {
+              "title": "US raises tariff on Canadian autos, intensifying trade war",
+              "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQlRfZzQ5Ul9ILUZDZWNlMWt1T3RkVEdzbWVWbmZINWctUGpwa05TR2ljR3A3TklhbjUyTWlRRTZnTGtqLU1GbkRFU2VNejlCTGZmb1huRGViTEZtR3p5bHpNYmdQMVhyLVhZWE52SzZodmhvRUszQnpEVHphaUlGVkNnZi1zRXBFVkk0NFBheGdPSGtQdFo4?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T15:55:54+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-32.txt",
+          "text_chars": 978,
+          "text_excerpt": "Washington/Ottawa – U.S. President Donald Trump on Thursday raised tariffs on Canadian passenger vehicles and automotive parts to 35% from 25%, the White House said, reigniting a simmering trade war with Canada, but stopping short of the doubling of tariffs he had previously threatened.\nCanadian core automobile parts will face a 35% ad valorem tariff, and for Canadian passenger vehicles and core automobile parts that qualify for preferential treatment under the U.S.-Canada-Mexico Agreement (USMCA) on trade, the tariff will apply only to the value of non-U.S. content in the vehicle or part, the White House said.\nIn a fact sheet, the White House said the move came in reaction to “actions taken by Canada that undermine the national security of the American automotive industry.”\nWith your current subscription plan you can comment on stories. However, before writing your first comment, please create a display name in the Profile section of your subscriber account page.",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-050c6157bb17d794155eac8075f29703768e8fae092f810d8ac6d4010b630add"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-33",
+          "rank": 33,
+          "headline": "Flash floods hit Indonesia’s Sulawesi island, leaving at least 4 people dead and 13 missing",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/flash-floods-hit-indonesias-sulawesi-island-leaving-at-least-4-people-dead-and-13-missing/article71879636.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2027-01-01T15:43:26+05:45",
+          "latest_update_npt": "2027-01-01T15:43:26+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "The floods affected the villages of Pebounang, Bobalo and Ogoansam, leaving dozens of families displaced and cutting off access to some communities",
+          "related": [
+            {
+              "title": "Flash floods hit Indonesia’s Sulawesi island, leaving at least 4 people dead and 13 missing",
+              "url": "https://www.channelnewsasia.com/asia/indonesia-sulawesi-island-flash-floods-dead-missing-6745681",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2027-01-01T15:18:49+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-33.txt",
+          "text_chars": 2673,
+          "text_excerpt": "Flash floods triggered by heavy rains killed at least four people and left 13 others missing on Indonesia’s Sulawesi island, disaster officials said Friday (January 1, 2027).\nThe floods struck three villages in the Parigi Moutong district of Central Sulawesi province on Thursday afternoon (December 31, 2026), inundating residential areas and washing away houses and bridges after torrential rains caused rivers to overflow, said Muhammad Rizal, the head of the local search and rescue agency.\nOne body was found on Thursday evening (December 31, 2026), and rescuers recovered three more bodies as waters began to recede Friday morning (January 1, 2026), he said. Search and rescue teams continued looking for 13 missing residents, Mr. Rizal said.\nThe floods affected the villages of Pebounang, Bobalo and Ogoansam, leaving dozens of families displaced and cutting off access to some communities.\nAt least 76 people from 20 families were displaced in Bobalo, as well as two families in Ogoansam, according to the Parigi Moutong Disaster Management Office. The floods destroyed eight bridges, including six in Pebounang and two in Bobalo, while two houses were swept away in Pebounang. A local health facility was also damaged.\n“The number of affected residents in Pebounang remained unknown because the village was still isolated,” Mr. Rizal said.\nHe said although floodwaters had receded by Friday (January 1, 2027), damaged roads and bridges continued to hamper access to the village, complicating",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-093c4d219a413e7161a7b8320d7facf7bda7f10fa1fb194aeab2af7c6c93679c"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-34",
+          "rank": 34,
+          "headline": "Iran to host regional summit as U.S. weighs new attacks",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/iran-to-host-regional-summit-as-us-weighs-new-attacks/article71879716.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2027-01-01T15:39:04+05:45",
+          "latest_update_npt": "2027-01-01T15:39:04+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Hürriyet Daily News",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Mediators Qatar and Pakistan are expected to take part, as well as other countries involved in diplomatic efforts during the war, Iran's Foreign Ministry spokesman said;the exact date of the meeting was not specified",
+          "related": [
+            {
+              "title": "Iran to host regional summit as U.S. weighs new attacks",
+              "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNNkNGYWhhRENqV3ZhRFpmMzAzSkRvdTZJMlY3UmVwNjNTTEhFU1lqaml4R0w0M0c5ZzVvM2IyMzJoVU5yM21qTUpjMFkxcHllRXk1UVk5TkViLXQtak5kUkJ4TVJyZ1M4MDlTQnZJVnhUbm9HMzJMUjBLT2pVRWVBb3BGSHdDZV95c1NKSEVTT203TUNtZ1Z4QXF1QkU4aGFQb2NRZ2xLNUF0NmNlTnpXZFNRRW5TN2dt0gG_AUFVX3lxTE5Qc1lnVnptam0wenRJbUNVQWQ1RHpkYlo4OEQtdTRWMk9pQlFFNEo4UzBxZW1EbGE3TGpILTkzeVhjZHlFbUo5UTlaaEZ3OVEyR1BkNjJESS1pS0JqUlRKQVE5eWE1TUtneU1Pdl9SaEZROF9FbEVjcllFSE13RzZUYllhc0J4akk3dDJ2Y0tWckl6cFJqOHcxY1M5cWZaeWNLbmN4bElPRDhwNXNtaE04SjBSOEFIQmhsbWNNQkdN?oc=5",
+              "outlet": "The Hindu",
+              "tier": 3,
+              "published_npt": "2027-01-01T15:39:04+05:45"
+            },
+            {
+              "title": "Iran to host regional summit as US weighs new attacks",
+              "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOUzU2SXgwWmJrQlpmRkxFWk9pRk9vdXRRYWJBVDBNS1lMd2xVWkJKMS0xbk5DYkdKVjZyeVVqQUFPUzI5RG1SNGpDcmU4UlBaUWg4YXp4bWE4RklnLURyeFNwMGR0RWdFSFFoeV83TlUxdDBaRUgxQlE3bUdfU3R5SmlnN2ZZVkpQRG00SmtyaWFRMEtCNjBZY3hn?oc=5",
+              "outlet": "Hürriyet Daily News",
+              "tier": 3,
+              "published_npt": "2027-01-01T13:43:04+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-34.txt",
+          "text_chars": 2303,
+          "text_excerpt": "Iran will host a meeting of regional Foreign Ministers next week, a senior official said on Friday (January 1, 2026), as the threat of renewed U.S. strikes lingers.\nMediators Qatar and Pakistan are expected to take part, as well as other countries involved in diplomatic efforts during the war, Iran's Foreign Ministry spokesman said.\n\"The Islamic Republic of Iran has made extensive efforts to increase trust and expand cooperation among regional countries, and has undertaken to host a meeting of the foreign ministers of six regional countries,\" state news agency IRNA quoted Esmaeil Baqaei as saying.\nAccording to Mr. Baqaei, \"the foreign ministers of Pakistan, Turkey, Egypt, Saudi Arabia and Qatar are expected to travel to Tehran to attend this meeting\" to continue \"intra-regional dialogue and examining common threats and challenges\".\nThe exact date of the meeting was not specified.\nU.S. President Donald Trump said late Thursday (December 31, 2026) that Iran had been \"misbehaving\", but indicated that renewed U.S. attacks were not imminent.\nAxios and the New York Times had reported that Mr. Trump was weighing fresh strikes against Tehran.\nThe conflict erupted when U.S. and Israeli forces attacked Tehran on February 28, killing the supreme leader Ayatollah Ali Khamenei and senior military commanders.\nIn recent months, however, the fighting has largely been limited to sporadic exchanges of fire in the Gulf and attacks on Iran's coastal cities.\nOn Thursday (December 31, 2026), Iran'",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-379ff5c15393cd6e912f5d5b15f725333cad9f583d3258c8494bd61ed23bc965"
+          ],
+          "news_value": 3,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-35",
+          "rank": 35,
+          "headline": "China vows countermeasures over U.S. law banning Chinese cars",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/china-vows-countermeasures-over-us-law-banning-chinese-cars/article71879122.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2027-01-01T11:30:38+05:45",
+          "latest_update_npt": "2027-01-01T14:25:18+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "U.S. automakers have strongly backed ‌the legislation, saying Chinese competitors could capture significant market share and threaten American manufacturing jobs",
+          "related": [
+            {
+              "title": "China vows countermeasures over US law banning Chinese cars",
+              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T14:25:18+05:45"
+            },
+            {
+              "title": "China vows countermeasures over US law banning Chinese cars",
+              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3JBQXFQTm9Cd1JvemdobEpzV05vQnZqdzZhN2J3T0I1Wkw3VTBSQmQ2UHNvY01VcVJOVU5VTFhiUmRiTnRKLVBNcEtsTWs5OTlXU2pnelN4RGZCbHhzQXpINFZBYUtab2htbERVd3h5YVI2Yk9HdkhvakZZUkkxcmxVdVM2andEa3NVeWJ6NEtXTHRVVy1pVDNidGdVMkNqaUlsYUU1Vl9VUUk?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T14:25:18+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-35.txt",
+          "text_chars": 1854,
+          "text_excerpt": "China vowed ‌on Friday (January 1, 2027) to retaliate against a new U.S. law banning Chinese cars from the American market until at least 2042, escalating a dispute over legislation ‌backed by major U.S. automakers.\nChina \"firmly opposed\" the legislation signed ‌by U.S. President Donald Trump ‌on Wednesday (December 30, 2026) and would \"resolutely take countermeasures to firmly safeguard national sovereignty, security, and development interests\", a Commerce Ministry spokesperson said.\nThe spokesperson said China would announce ‌the measures \"in due course\".\nThe law, which U.S. lawmakers said is needed to protect American jobs and national security, ‌allows the Commerce Department to extend the ban indefinitely, potentially shutting Chinese automakers out of the world's most profitable car market for a generation.\nU.S. automakers have strongly backed ‌the legislation, saying Chinese competitors could capture significant market share and threaten American manufacturing jobs.\nChina last month summoned General Motors and other U.S. automakers over their support for ‌the legislation, saying such action could undermine bilateral trade ties.\nChina, the world's largest car market, increasingly relies on vehicle exports as domestic competition intensifies. Critics of the U.S. law said it will deny American consumers ‌access to affordable electric vehicles as U.S. automakers scale back EV models.\nPublished - January 01, 2027 11:15 am IST\nYou are logged in\nLoading...\nYou don’t have any ",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-9bd536451395d4d36b915bbae81c3cec395641fb8981aea60eb1c3319be9a182"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-36",
+          "rank": 36,
+          "headline": "Zelenskyy tells Ukrainians to take pride in wartime accomplishments",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/zelenskiy-tells-ukrainians-to-take-pride-in-wartime-accomplishments/article71878923.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2027-01-01T09:29:28+05:45",
+          "latest_update_npt": "2027-01-01T13:26:43+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Zelenskyy produced a list of technological accomplishments, including drone technology that Ukraine offers other countries, newly ‌deployed ballistic missiles and details ​of strikes on Russian targets over the past year, many on ⁠oil industry sites",
+          "related": [
+            {
+              "title": "Zelenskiy tells Ukrainians to take pride in wartime accomplishments",
+              "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOa0RRNmV6RWszaUNodTR2QnBHR0ItWVV6aHZBWjJzYVIyYW5zSkI4Sk1Dd1pkdzEtcGxLNlg2SmhTVzZkNGxJYzJHMkRCc1N2NFB3Mi1qVDYzeENRNzNGeERVbUZHN2xvdWJyLWxQTVNLdjFtanVYVlVSWWIxX3VwWnAyZGYycWhIaHRNSE9PanlUZ2FJRjZMR2YzUDZVamlvSlpFUm5n?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T13:26:43+05:45"
+            },
+            {
+              "title": "Zelenskiy tells Ukrainians to take pride in wartime accomplishments",
+              "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOa0RRNmV6RWszaUNodTR2QnBHR0ItWVV6aHZBWjJzYVIyYW5zSkI4Sk1Dd1pkdzEtcGxLNlg2SmhTVzZkNGxJYzJHMkRCc1N2NFB3Mi1qVDYzeENRNzNGeERVbUZHN2xvdWJyLWxQTVNLdjFtanVYVlVSWWIxX3VwWnAyZGYycWhIaHRNSE9PanlUZ2FJRjZMR2YzUDZVamlvSlpFUm5n?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2027-01-01T13:26:43+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-36.txt",
+          "text_chars": 1896,
+          "text_excerpt": "President Volodymyr Zelenskyy told Ukrainians in a New Year’s message on Thursday (December 31, 2026) they should ‌take pride in the country’s wartime accomplishments, including drone and ballistic missile technology and long-range strikes on Russian infrastructure targets.\n“We have changed a great deal, and ‌for many in the world, Ukraine has truly become a phenomenon. ‌Ukraine in wartime,” Mr. Zelenskyy said during ‌the 26-minute video showing him outside the presidential offices, together with street scenes and released prisoners of war returning home.\n“A country of real resistance, real ‌strength, and definitely a new speed.”\nHe produced a list of technological accomplishments, including drone technology that Ukraine offers other countries, newly ‌deployed ballistic missiles and details of strikes on Russian targets over the past year, many on oil industry sites.\n“Putin cannot win on the battlefield,” he said, referring to Russian ‌President Vladimir Putin, “so he wages war on high-rise apartment buildings.”\nHe likened Ukraine to a lioness which “is wounded, she is in pain, but she fights, she bites, and she can do ‌it. Because even when wounded, Ukraine is still a lioness and the Russian chicken remains a chicken, even if it pretends to be an eagle.”\nMr. Zelenskyy also expressed regret at “unfair” moments in the past year, citing action that ‌slowed the efficiency of the U.S. Starshield system vital for Ukraine’s defences.\nPublished - January 01, 2027 08:46 am IST\nYou ar",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-ffcfe6050a1e6ffb14af3af8b72a4edc843d12c7582452f3200f972e8c510f1f"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-37",
+          "rank": 37,
+          "headline": "Trump reignites trade war by raising tariffs on Canadian cars and auto parts",
+          "lang": "en",
+          "url": "https://news.sky.com/story/donald-trump-reignites-trade-war-by-raising-tariffs-on-canadian-cars-and-auto-parts-13629038",
+          "outlet": "Sky News",
+          "tier": 3,
+          "published_npt": "2027-01-01T13:13:00+05:45",
+          "latest_update_npt": "2027-01-01T13:13:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Sky News",
+            "The Guardian"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "US President Donald Trump has raised tariffs on cars imported from Canada in the latest round of a trade war the White House had launched against its neighbour.",
+          "related": [
+            {
+              "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+              "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+              "outlet": "The Guardian",
+              "tier": 3,
+              "published_npt": "2027-01-01T05:05:27+05:45"
+            },
+            {
+              "title": "Trump raises tariffs on Canadian cars and auto parts to 35%, reigniting trade war",
+              "url": "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts",
+              "outlet": "The Guardian",
+              "tier": 3,
+              "published_npt": "2027-01-01T05:05:27+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-37.txt",
+          "text_chars": 3395,
+          "text_excerpt": "Donald Trump has raised tariffs on Canadian passenger vehicles and automotive parts to 35% from 25%, the White House said on Thursday, reigniting a simmering trade war with Canada, but stopping short of the doubling of tariffs he had previously threatened.\nCanadian core automobile parts will face a 35% ad valorem tariff, and for Canadian passenger vehicles and core automobile parts that qualify for preferential treatment under the US-Canada-Mexico Agreement on trade, the tariff will apply only to the value of non-US content in the vehicle or part, the White House said.\nCanadian prime minister Mark Carney quickly slammed the increased tariffs as “unjustified” and vowed to take “appropriate actions to protect Canadian workers and businesses” when the new levies are implemented.\n“These tariff actions are entirely unjustified and directly violate US obligations under the Canada-United States-Mexico Agreement (CUSMA),” he said in a social media post.\nIn a fact sheet, the White House said the move came in reaction to “actions taken by Canada that undermine the national security of the American automotive industry”.\nThe increase, while less than feared, may pressure the North American auto industry, potentially triggering some job losses, and erode the competitiveness of ‌one of the world’s most integrated supply ‌chains, industry officials had warned ahead of the announcement.\nThe increase will take effect within a week of details being published by ‌the commerce department in the ",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-4f9b8c4e88c4f3fba08274dc3a3265188dcf2c7ab9556f404620f70b95cccd67"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-38",
+          "rank": 38,
+          "headline": "Hackers race to weaponize recently discovered iOS vulnerabilities, researchers say",
+          "lang": "en",
+          "url": "https://www.japantimes.co.jp/business/2027/01/01/tech/hackers-ios-vulnerabilities/",
+          "outlet": "The Japan Times",
+          "tier": 3,
+          "published_npt": "2027-01-01T12:15:00+05:45",
+          "latest_update_npt": "2027-01-01T12:15:00+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "Reuters",
+            "The Japan Times"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "One exploit could steal web traffic data that might allow hackers to log into a target's accounts without a password or additional authentication.",
+          "related": [
+            {
+              "title": "Hackers race to weaponize recently discovered iOS vulnerabilities, researchers say",
+              "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNM01jdXR0aXUxbGd2bVc2Z21sbG14RmZHM2dtNW9udFQxT1gyLUNYSm9PUUlob0NNS2ZkWTFhTGtFeGhxdXZDT0w3TVhHMzlPSkVqaHpfOTdZSkFCcWFCOVVxY3NQSVVSZ3V5eHdWd0FkR1VkRnlSWFY5blJfUl85UjJFeWRRQUpOZThvRk9GUlhXZG1sZm5uM2tPZzdBQTVIRm5iSzFrcVFSNHdBZzN4b3hMMmU2MURpZXlsTzBSemZsbnM?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T23:29:15+05:45"
+            },
+            {
+              "title": "Hackers race to weaponize recently discovered iOS vulnerabilities, researchers say",
+              "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNM01jdXR0aXUxbGd2bVc2Z21sbG14RmZHM2dtNW9udFQxT1gyLUNYSm9PUUlob0NNS2ZkWTFhTGtFeGhxdXZDT0w3TVhHMzlPSkVqaHpfOTdZSkFCcWFCOVVxY3NQSVVSZ3V5eHdWd0FkR1VkRnlSWFY5blJfUl85UjJFeWRRQUpOZThvRk9GUlhXZG1sZm5uM2tPZzdBQTVIRm5iSzFrcVFSNHdBZzN4b3hMMmU2MURpZXlsTzBSemZsbnM?oc=5",
+              "outlet": "Reuters",
+              "tier": 3,
+              "published_npt": "2026-12-31T23:29:15+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-38.txt",
+          "text_chars": 2685,
+          "text_excerpt": "Hackers are rapidly developing exploits that could compromise the security of hundreds of millions of iPhones, researchers have said.\nResearchers at mobile security firm iVerify and browser security firm Report URI said in findings shared Thursday that an unknown group was rapidly testing and refining malicious code that combines two recently discovered vulnerabilities into a package the researchers dubbed “d0wnp0ur.”\nIf successfully developed, the exploit could steal web traffic data that might allow hackers to log into a target’s accounts without a password or additional authentication, such as an SMS confirmation code or security key, the researchers said.\nThe rapid iteration and development of working iOS exploits highlight the decreasing window for cyberdefenders and software vendors, including major players such as Apple, to respond to vulnerabilities and get users to adopt fixes across vast user bases.\n“The ability to carry out these campaigns has really been democratized to all level of threat actors,” said Austin Larsen, head of threat intelligence at iVerify.\nCertain large language models, available openly with very few guardrails, allow hackers with a larger range of skill sets to more rapidly identify vulnerabilities or reverse-engineer software patches to successfully attack devices that have not been updated, Larsen said.\nApple did not respond to a request for comment.\niVerify estimates that as many as 350 million iPhones, or about one third of iPhones in use gl",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-cd15b688c81fd40a7d763f18a409f0a6d2654953ed0217bd1b2f421095bad646"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-39",
+          "rank": 39,
+          "headline": "Beijing vows 'countermeasures' after Trump announces 15-year ban on Chinese car sales",
+          "lang": "en",
+          "url": "https://www.france24.com/en/asia-pacific/20270101-beijing-vows-countermeasures-after-trump-announces-15-year-ban-on-chinese-car-sales",
+          "outlet": "France 24",
+          "tier": 3,
+          "published_npt": "2027-01-01T11:29:02+05:45",
+          "latest_update_npt": "2027-01-01T11:29:02+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "CNA",
+            "France 24"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "China on Friday vowed to implement countermeasures after US President Donald Trump announded a 15-year ban on the sale of Chinese vehicles in the US domestic market. Beijing said the new US legislation was \"extremely vile in nature\" and violated the principles of the World Trade Organization.",
+          "related": [
+            {
+              "title": "Beijing vows 'countermeasures' after US bans Chinese car sales",
+              "url": "https://www.channelnewsasia.com/east-asia/us-chinese-car-sales-ban-beijing-countermeasures-6745651",
+              "outlet": "CNA",
+              "tier": 3,
+              "published_npt": "2027-01-01T11:28:00+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-39.txt",
+          "text_chars": 3713,
+          "text_excerpt": "Beijing vows 'countermeasures' after Trump announces 15-year ban on Chinese car sales\nChina on Friday vowed to implement countermeasures after US President Donald Trump announded a 15-year ban on the sale of Chinese vehicles in the US domestic market. Beijing said the new US legislation was \"extremely vile in nature\" and violated the principles of the World Trade Organization.\nChina vowed on Friday to retaliate after Washington banned the sale of its vehicles in the United States, slamming the move as \"vile\".\nPresident Donald Trump signed the legislation on Wednesday, banning the sale of Chinese vehicles in the US domestic market until at least 2042.\nThe move came more than a year into a fragile trade war truce between Beijing and Washington, and after Trump and his Chinese counterpart Xi Jinping met in person four times throughout 2026.\n\"We will take resolute countermeasures to firmly safeguard national sovereignty, security and development interests,\" an unnamed commerce ministry spokesperson said.\nThe statement did not provide details about the countermeasures, noting only that they will be announced \"in due course\".\n\"The US action is a quintessential example of unilateralism and protectionism, severely violating fundamental World Trade Organization principles,\" the commerce ministry statement said.\nIt is \"extremely vile in nature\", and China \"firmly opposes the US Congress's insistence on pushing this legislation forward\", it added.\nRead moreTrump signs bill banning Chine",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-3d9b07d1b1166c80ace9ee7a6c1c3dccaea9720da82d840c63a2cacbed3022fe"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        },
+        {
+          "story_id": "wor-int-40",
+          "rank": 40,
+          "headline": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
+          "lang": "en",
+          "url": "https://www.thehindu.com/news/international/trump-boosts-tariff-on-autos-from-canada-to-35-from-25-in-latest-protectionist-move/article71878826.ece",
+          "outlet": "The Hindu",
+          "tier": 3,
+          "published_npt": "2027-01-01T11:08:16+05:45",
+          "latest_update_npt": "2027-01-01T11:08:16+05:45",
+          "velocity_score": 2,
+          "outlet_count": 2,
+          "corroborating_outlets": [
+            "AP News",
+            "The Hindu"
+          ],
+          "official_tier1": false,
+          "single_source_tier3": false,
+          "summary": "Duties on passenger cars and car parts from Canada will increase to 35% from 25%, the White House said in a fact sheet",
+          "related": [
+            {
+              "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
+              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNVlFmN2xyaktNeFBxVmk0TURmSnYxOWE3bm9lRDN0SkxIaVZkZXpfVjJCX0N0OU5LQzZ2OTVsWFpqVGt2S2w1SkM2ME9DbGNmdFJtdW9rWUNzd2gwei16YjlPbGpxS3lDMk0yeklvMXR2bjByNnB4bi05S1p5RVY0Ml90NU5WbGFUbWlZNWdyZw?oc=5",
+              "outlet": "AP News",
+              "tier": 3,
+              "published_npt": "2027-01-01T04:47:55+05:45"
+            }
+          ],
+          "text_file": "facts/articles/wor-int-40.txt",
+          "text_chars": 6108,
+          "text_excerpt": "President Donald Trump has raised tariffs on cars imported from Canada, in the latest round of a trade war the White House has launched against a close neighbour and one of the United States' largest export markets.\nDuties on passenger cars and car parts from Canada will increase to 35% from 25%, the White House said in a fact sheet on Thursday (December 31, 2026). Mr. Trump in August had threatened to raise the duty to 50% by January 1 unless the two countries could negotiate a broader trade agreement. Yet little progress was made in trade talks in December at a Group of 20 summit hosted by Mr. Trump at his Doral golf resort in Florida.\nIn a proclamation issued Thursday (December 31, 2026), Mr. Trump said that “charging the United States TARIFFS at record numbers has been a way of life in Canada” and added that if the U.S. did not respond with its own duties, “Trillions of Dollars of Construction work on Factories and Plants would immediately stop, and the Record Setting Business coming into our Country would no longer be interested in being here.”\nFor cars and car parts that qualify for duty-free treatment under the U.S.-Mexico-Canada Agreement, which Mr. Trump negotiated in his first term, the tariff will only apply to non-U.S. content, the fact sheet said. The duty will take effect a week after the Commerce Department publishes a Federal Register notice.\nThe announcement followed a string of moves this week by the White House that have raised trade barriers against import",
+          "extraction_via": "trafilatura",
+          "img_ids": [
+            "img-fe069d1a5aa946d9d5fde8acac44904408326f4eb553b2ce1a36b45eb1df5e03"
+          ],
+          "news_value": 2,
+          "doc_ids": []
+        }
+      ],
+      "broll_clips": [
+        {
+          "clip_id": "clip-a6289c38fe90c81777d483b1ca7a7506df9e595bbb6f8218cbb905d7eedb89d5",
+          "source_url": "https://www.tiktok.com/@aljazeeraenglish/video/7725575310569311519",
+          "video_title": "Rescue efforts continue in India-administered Kashmir’s Gurez valley ...",
+          "matched_story_id": "wor-int-2",
+          "match": "name_match"
+        },
+        {
+          "clip_id": "clip-f1f704f16e2610179a13a6ce2e017c0ca8113de44572637b63759594ab4603fd",
+          "source_url": "https://www.tiktok.com/@skynews/video/7725778263695445270",
+          "video_title": "Donald Trump was asked if he \"expects renewed strikes on Iran\". He sa...",
+          "matched_story_id": "wor-int-3",
+          "match": "name_match"
+        },
+        {
+          "clip_id": "clip-e240a3bd8943ab9f4258792b2ae20333fd5b44d193003d8bf19193702466c074",
+          "source_url": "https://www.tiktok.com/@aljazeeraenglish/video/7725547724505992478",
+          "video_title": "Cuban soldiers and an armoured vehicle were seen in Havana’s Revoluti...",
+          "matched_story_id": "wor-int-11",
+          "match": "name_match"
+        }
+      ],
+      "social_posts": []
+    }
+  ]
+}
