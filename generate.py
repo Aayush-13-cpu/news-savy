@@ -299,6 +299,7 @@ Correct story.json where the editor is right. The editor can be wrong: check eac
 - The photos of places stand in description.md under "Pictures" with their titles. When one shows something else, add "avoid" to its story: a list of those titles, written the same way.
 - Take out clips that show another event, another place or another channel's studio. Set "photo" to null when it is not a picture of this story.
 - Take out a whole story only when it cannot be saved. At least {least} have to stay, in the same order.
+- "source", "url" and "also" stay: the description links all these articles. When the editor misses a source there, nothing has to be done.
 - Change nothing else, and no other file.{faults}"""
 LEAST = 4
 
@@ -313,8 +314,11 @@ def refused(old: dict, new: dict, source: str) -> list[str]:
         out.append(f"At least {LEAST} stories have to stay.")
     for s in new["stories"]:
         was = before.get(s["url"])
-        if not was or s.keys() - {"avoid"} != was.keys() - {"avoid"}:
-            out.append("A story or a field was added or lost. Only \"avoid\" may be added.")
+        if not was:
+            out.append(f"{s['strap']}: no story had the url {s['url']}. \"url\" and \"source\" stay as they were.")
+            continue
+        if changed := (s.keys() ^ was.keys()) - {"avoid"}:
+            out.append(f"{s['strap']}: the fields {', '.join(sorted(changed))} were added or lost. Only \"avoid\" may be added.")
             continue
         if any(c not in was["clips"] for c in s["clips"]) or s["photo"] not in (None, was["photo"]):
             out.append(f"{s['strap']}: clips and photos can only be taken out.")

@@ -93,7 +93,7 @@ class Correct(unittest.TestCase):
 
     def test_a_correction_may_take_out_and_reword_but_not_invent(self):
         self.assertEqual(self.refused(clips=[{"url": "b"}], photo=None, strap="Havana port burns", beats=[{"text": "The fire killed 3 in Havana and still burns.", "focus": "Cuba", "red": ["fire"], "props": [{"on": "burns"}]}]), [])
-        for wrong in ({"clips": [{"url": "new"}]}, {"photo": {"url": "new"}}, {"headline": "x"}, {"strap": "Fire kills 900 in Havana"}, {"countries": ["Cuba"]}, {"beats": [self.STORY["beats"][0] | {"focus": "Al Dalea"}]}, {"beats": [{"text": "It is over.", "focus": "Havana", "red": ["fire"], "props": []}]}):
+        for wrong in ({"clips": [{"url": "new"}]}, {"photo": {"url": "new"}}, {"headline": "x"}, {"url": "another article"}, {"strap": "Fire kills 900 in Havana"}, {"countries": ["Cuba"]}, {"beats": [self.STORY["beats"][0] | {"focus": "Al Dalea"}]}, {"beats": [{"text": "It is over.", "focus": "Havana", "red": ["fire"], "props": []}]}):
             self.assertTrue(self.refused(**wrong), wrong)
         self.assertEqual(self.refused(avoid=["Havana harbor"]), [])  # a photo of the wrong place
         for wrong in ({"avoid": "Havana"}, {"note": "x"}):
