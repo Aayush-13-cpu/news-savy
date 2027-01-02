@@ -74,18 +74,16 @@ class Verdicts(Base):
             (self.tmp / f"news-1/post-{i}.jpg").touch()
         (self.tmp / "news-1/CODEX_REVIEW.md").write_text(text)
 
-    def test_only_what_the_last_look_allows(self):
+    def test_posts_that_the_last_look_refuses_stay_here(self):
         self.review("**UPLOAD: YES** fine\n- post-1.jpg: POST, good\n- `post-2.jpg` — DO NOT POST, wrong flag\n")
-        self.assertTrue(watchdog.approved("short", "news-1"))
-        self.assertEqual([p.name for p in watchdog.good_posts("news-1")], ["post-1.jpg"])  # 3 was not named
-        self.review("UPLOAD: NO, black frames. Then UPLOAD: YES")
-        with self.assertRaises(RuntimeError):
-            watchdog.approved("short", "news-1")
+        self.assertEqual([p.name for p in watchdog.good_posts("news-1")], ["post-1.jpg", "post-3.jpg"])
+        (self.tmp / "news-1/CODEX_REVIEW.md").unlink()  # nobody could look
+        self.assertEqual(len(watchdog.good_posts("news-1")), 3)
 
 
 class Round(Base):
     def test_a_whole_round(self):
-        for tag, files in {"bulletin-1": {"v.mp4": "", "youtube_title.txt": "T", "youtube_description.md": "D", "thumbnail.png": "", "CODEX_REVIEW.md": "UPLOAD: YES"},
+        for tag, files in {"bulletin-1": {"v.mp4": "", "youtube_title.txt": "T", "youtube_description.md": "D", "thumbnail.png": "", "CODEX_REVIEW.md": "UPLOAD: NO"},  # corrected twice and still no: it goes out
                            "news-1": {"r.mp4": "", "description.md": "**Title:** R #shorts\n\ntext", "CODEX_REVIEW.md": "UPLOAD: YES\npost-1.jpg: POST\npost-2.jpg: POST",
                                       "post-1.jpg": "", "post-2.jpg": "", "post-captions.txt": "===== post-1.jpg =====\n\none\n\n\n===== post-2.jpg =====\n\ntwo\n"}}.items():
             (self.tmp / tag).mkdir()
@@ -130,7 +128,7 @@ class Times(Base):
         (self.tmp / "r/post-captions.txt").write_text("".join(f"===== post-{i}.jpg =====\n\n{i}\n" for i in (1, 2, 3)))
         (self.tmp / "r/CODEX_REVIEW.md").write_text("UPLOAD: NO\npost-1.jpg: POST\npost-2.jpg: POST\npost-3.jpg: POST")
         ed, out = watchdog.Edition("2026-01-05"), []
-        for name, value in (("long", "l"), ("reel", "r"), ("package", "p"), ("approved-long", None)):
+        for name, value in (("long", "l"), ("reel", "r"), ("package", "p"), ("facebook-reel", "x")):
             ed.set(name, done=value, tries=3)
         with mock.patch.object(watchdog, "datetime", Clock), mock.patch.object(upload, "ready", lambda p: p == "facebook"), mock.patch.object(upload, "facebook_photo", lambda p, text: out.append(text) or "id"):
             for _ in range(4):

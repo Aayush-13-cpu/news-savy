@@ -96,7 +96,7 @@ Every day has the same times, also the weekend, so an edition begins exactly 24 
 
 `pack.py` lets ChatGPT look at similar channels with vidIQ and write `upload.json`: title, first lines, tags, and the videos it learned from. Numbers and names that are not in the script are sent back. Chapters, sources and credits stay as they are. Set up once: `codex mcp add vidiq --url https://mcp.vidiq.com/mcp && codex mcp login vidiq`. It is asked for at most 6 calls for each video, about 60 credits a day. When vidIQ does not answer, the plain title is used and the log says so. ChatGPT gets only vidIQ's research tools, none that publish or change anything.
 
-When the last look says no, ChatGPT corrects what it found, the video is rendered and looked at again, twice at most (`python3 generate.py correct TAG` does it by hand). Nothing is uploaded unless `CODEX_REVIEW.md` says `UPLOAD: YES`, and a post only with `POST`. To overrule it, change that line in `output/<release>/CODEX_REVIEW.md`, then `python watchdog.py retry approved-long` (or `approved-reel`).
+When the last look says no, ChatGPT corrects what it found, the video is rendered and looked at again, twice at most (`python3 generate.py correct TAG` does it by hand). After that it is uploaded at its time, also when `CODEX_REVIEW.md` still says `UPLOAD: NO` (the owner's decision, 2 January 2027); the log says so. Only a post with `DO NOT POST` stays here.
 
 Logins, once, on a computer with a browser. Write what `upload.py` asks for into `secrets.json`, then `python upload.py login youtube` (`facebook`, `tiktok`), and move the file to the server. Use it in one place only: TikTok changes its key at every use. The Google app must be *In production*, because a login of an app in *Testing* ends after 7 days.
 

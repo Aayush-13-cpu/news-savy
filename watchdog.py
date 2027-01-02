@@ -127,27 +127,16 @@ def reel(ed: Edition) -> str:
     return tag
 
 
-def verdict(kind: str, tag: str) -> str:
+def verdict(tag: str) -> str:
+    """Empty when nobody could look at it: the limits of ChatGPT and Claude do not stop the day's uploads."""
     file = OUTPUT / tag / "CODEX_REVIEW.md"
-    if not file.exists():
-        generate.deliver(kind, tag)
-    if not file.exists():
-        raise RuntimeError("codex did not review it")
-    return file.read_text()
-
-
-def approved(kind: str, tag: str) -> bool:
-    text = verdict(kind, tag).strip()
-    if not generate.YES.match(text):
-        raise RuntimeError(f"the last look says no. To upload it all the same, change the first line of output/{tag}/CODEX_REVIEW.md to UPLOAD: YES. {text[:200]}")
-    return True
+    return file.read_text().strip() if file.exists() else ""
 
 
 def good_posts(tag: str) -> list[Path]:
-    """Only the posts that the last look names with POST."""
-    lines = verdict("short", tag).splitlines()
-    return [p for p in sorted((OUTPUT / tag).glob("post-*.jpg"))
-            if (said := [x for x in lines if p.name in x]) and re.search(r"\bPOST\b", said[0]) and not any("DO NOT POST" in x for x in said)]
+    """All posts but those that the last look names with DO NOT POST."""
+    lines = verdict(tag).splitlines()
+    return [p for p in sorted((OUTPUT / tag).glob("post-*.jpg")) if not any(p.name in x and "DO NOT POST" in x for x in lines)]
 
 
 def tick(ed: Edition) -> None:
@@ -163,18 +152,19 @@ def tick(ed: Edition) -> None:
         return
 
     def send(name: str, folder: Path, thumbnail: Path | None = None) -> None:
+        """The owner decided on 2027-01-02: after the corrections it goes out, also when the last look still says no."""
+        if not ed.open(name):
+            return
+        if not generate.YES.match(said := verdict(folder.name)):
+            print(f"{name}: goes out WITHOUT a yes of the last look: {said[:300] or 'nobody looked'}", flush=True)
         title, text, tags = upload.texts(folder)
         ed.step(name, lambda: getattr(upload, name.split("-")[0])(next(folder.glob("*.mp4")), title, text, thumbnail, tags, ahead(slot(ed.day, name))), once=True)
-    if ed.step("approved-long", lambda: approved("long", long_tag)):
-        if "youtube" in on:  # Facebook gets only the reel and the posts
-            send("youtube-long", long_dir, long_dir / "thumbnail.png")
-    if ed.step("approved-reel", lambda: approved("short", reel_tag)):
-        for p in [p for p in on if p != "tiktok"]:
-            send(f"{p}-reel", reel_dir)
-        if "tiktok" in on:  # a draft: the owner chooses the minute
-            ed.step("tiktok-reel", lambda: upload.tiktok(next(reel_dir.glob("*.mp4"))))
-    if not (reel_dir / "CODEX_REVIEW.md").exists():
-        return
+    if "youtube" in on:  # Facebook gets only the reel and the posts
+        send("youtube-long", long_dir, long_dir / "thumbnail.png")
+    for p in [p for p in on if p != "tiktok"]:
+        send(f"{p}-reel", reel_dir)
+    if "tiktok" in on:  # a draft: the owner chooses the minute
+        ed.step("tiktok-reel", lambda: upload.tiktok(next(reel_dir.glob("*.mp4"))))
     posts = good_posts(reel_tag)
     if "facebook" in on:  # one each round at most, also after a delay
         first = datetime.combine(date.fromisoformat(ed.day), POSTS, ZONE)
