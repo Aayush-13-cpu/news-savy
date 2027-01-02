@@ -53,9 +53,10 @@ def countries() -> dict[str, dict]:
             out[p["ISO_A2_EH"]] = {"names": {plain(p[k]) for k in ("NAME", "NAME_EN", "ADMIN", "NAME_LONG")},
                                    "name": p["NAME_EN"], "lat": p["LABEL_Y"], "lon": p["LABEL_X"], "polys": polys}
     for iso, extra in {"US": "us usa america united states", "GB": "uk britain", "AE": "uae", "CD": "dr congo", "TR": "turkey",
-                       "CN": "china", "CZ": "czech republic", "PS": "gaza", "KR": "south korea", "KP": "north korea"}.items():
+                       "CN": "china", "CZ": "czech republic", "PS": "gaza strip", "KR": "south korea", "KP": "north korea"}.items():
         out[iso]["names"] |= {extra, *(extra.split() if iso in ("US", "GB") else [])} - {"united", "states"}
     out["US"]["names"].add("united states")
+    out["PS"]["names"].add("gaza")
     for iso, name in {"US": "United States", "CN": "China", "CD": "DR Congo", "TR": "Turkey", "GB": "United Kingdom"}.items():
         out[iso]["name"] = name
     return out
@@ -72,13 +73,26 @@ def places() -> dict[str, list[dict]]:
     return out
 
 
+@lru_cache
+def states() -> dict[str, list[dict]]:
+    """States and provinces of the large countries: Florida is not a town in Uruguay."""
+    data = json.loads(fetch(NE + "ne_50m_admin_1_states_provinces.geojson", CACHE / "states.geojson").read_text())
+    out: dict[str, list[dict]] = {}
+    for p in (f["properties"] for f in data["features"]):
+        out.setdefault(plain(p["name"] or ""), []).append({"iso_a2": p["iso_a2"], "latitude": p["latitude"], "longitude": p["longitude"], "pop_max": 500_000})  # a larger city of that name wins
+    return out
+
+
+GAZA = {"lat": 31.42, "lon": 34.37}  # the middle of Palestine is in the West Bank
+
+
 def locate(name: str, inside: list[str] = ()) -> dict | None:
     """Coordinates of a country or city. `inside` lists the ISO codes to prefer."""
     key = plain(name)
     for iso, c in countries().items():
         if key in c["names"] or name == iso:
-            return {"name": c["name"], "lat": c["lat"], "lon": c["lon"], "iso": iso, "country": True}
-    found = places().get(key, [])
+            return {"name": c["name"], "lat": c["lat"], "lon": c["lon"], "iso": iso, "country": True} | (GAZA if key.startswith("gaza") else {})
+    found = places().get(key, []) + states().get(key, [])
     found = [p for p in found if p["iso_a2"] in inside] or found
     if not found:
         return None

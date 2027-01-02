@@ -72,6 +72,13 @@ def seen(lat: float, lon: float, y: float, x: float) -> tuple[float, float]:
     return math.degrees(math.cos(b) * math.sin(d)), math.degrees(math.cos(a) * math.sin(b) - math.sin(a) * math.cos(b) * math.cos(d))
 
 
+def covered(here: str, other: str, cam: dict) -> bool:
+    """Would the name in the middle of the other country stand on the name above this one? Belarus is right above Ukraine."""
+    a = seen(cam["lat"], cam["lon"], max(y for y, _ in outline([here])), frame([here])["lon"])
+    b = seen(cam["lat"], cam["lon"], countries()[other]["lat"], countries()[other]["lon"])
+    return abs(a[0] - b[0]) < 0.4 * cam["span"] and -0.04 * cam["span"] < b[1] - a[1] < 0.11 * cam["span"]
+
+
 def country(iso: str, at: float) -> dict:
     c = countries()[iso]
     return {"iso": iso, "lat": c["lat"], "lon": c["lon"], "at": at, "radius": min(80, max(angle((c["lat"], c["lon"]), p) for p in outline([iso])))}
@@ -184,8 +191,9 @@ def build(script: dict) -> dict:
                 area = outline([iso])
                 if iso == here or two and iso in pair:  # above the middle of the country
                     middle = frame([iso])
-                    labels.append({"text": name.upper(), "lat": max(y for y, _ in area) if iso == here else countries()[iso]["lat"], "lon": middle["lon"] if iso == here else countries()[iso]["lon"],
-                                   "at": max(start, shown[iso] + 0.2), "dy": -40 if iso == here else 0, "min": 505 if b.get("claims") else 385})
+                    top = iso == here or covered(here, iso, cam)
+                    labels.append({"text": name.upper(), "lat": max(y for y, _ in area) if top else countries()[iso]["lat"], "lon": middle["lon"] if top else countries()[iso]["lon"],
+                                   "at": max(start, shown[iso] + 0.2), "dy": -40 if top else 0, "min": 505 if b.get("claims") else 385})
             if not place["country"]:
                 labels.append({"text": place["name"].upper(), "city": "bare" if b.get("props") else "pin", "lat": place["lat"], "lon": place["lon"], "at": max(start, when(b["focus"], b["words"], start + 0.5)), "dy": 52 if b.get("props") else 0, "min": 0})
             props = []

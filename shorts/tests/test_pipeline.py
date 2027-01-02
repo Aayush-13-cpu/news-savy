@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from pipeline import clips, footage, media, posts, write
+from pipeline import build, clips, footage, media, posts, write
 from pipeline.audio import spoken
 from pipeline.build import chunks, frame, outline, seen, when
 from pipeline.audio import tidy
@@ -119,6 +119,17 @@ def test_photo_is_from_the_right_washington():
 def meta(lic): return {"LicenseShortName": {"value": lic}, "DateTimeOriginal": {"value": "2013"}, "Artist": {"value": "A"}}
 
 def page(i, name, lic): return {"index": i, "title": f"File:{name}.jpg", "imageinfo": [{"width": 1600, "height": 900, "thumburl": name, "descriptionurl": name, "extmetadata": meta(lic)}]}
+
+
+def test_states_and_gaza_are_where_they_are():
+    florida, gaza = locate("Florida", ["CU", "US"]), locate("Gaza", ["PS", "IL"])
+    assert florida["iso"] == "US" and abs(florida["lat"] - 28) < 2 and abs(florida["lon"] + 82) < 2
+    assert gaza["iso"] == "PS" and gaza["country"] and abs(gaza["lat"] - 31.4) < 0.2 and abs(gaza["lon"] - 34.4) < 0.2
+    assert locate("New York", ["US"])["lat"] < 41 and locate("Gaza City", ["PS"])["lon"] < 34.6 and locate("Georgia")["iso"] == "GE"
+
+
+def test_names_of_neighbours_do_not_stand_on_each_other():
+    assert build.covered("UA", "BY", build.frame(["UA", "BY"])) and not build.covered("BY", "UA", build.frame(["BY", "UA"]))
 
 
 def test_busy_photo_search_falls_back_to_the_article(monkeypatch):

@@ -326,8 +326,8 @@ seen: what is in the picture, in a few words.
 filmed: true if a camera recorded this real scene, also if it is dark, shaky or blurred or has a caption or logo. False for drawings, computer graphics, animations and screenshots.
 lettering: true if the picture is mostly a text card, an article or a chart. Signs, flags and banners held by people do not count.
 talking: true if it only shows a reporter, a presenter or a commentator talking. False for a leader or an official who speaks in public.
-packaged: true if another publisher's design covers a large part of the picture: a big title or button such as "WATCH NOW", a breaking news banner, a studio screen, a split screen. A small logo, a place name or subtitles do not count.
-wounded: true if any of the three shows a dead or bleeding person, a body bag, or a body wrapped in a sheet.
+packaged: true if another publisher's design covers a large part of the picture: a headline written over the footage, a big title or button such as "WATCH NOW", a breaking news banner, a studio screen, a split screen. A small logo, a place name or subtitles do not count.
+wounded: true if any of the three shows a dead or bleeding person, a body bag, or a body wrapped in a sheet. Also true if it shows an attack hitting a person, a car or a home with people in it.
 cheerful: true if people smile, laugh, sing, dance or celebrate.
 best: 1, 2 or 3, the moment that is the best news photo: the event itself or a whole face, clear and bright, without a title or caption over it.
 related: the post says "{text}". True if the scene could belong to this news: {story}
